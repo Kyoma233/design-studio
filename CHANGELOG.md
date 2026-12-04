@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- On a phone, search (⌘K) opens at the top of the screen and its list ends above the keyboard, so you can scroll through every result. Before, it opened a third of the way down, and the keyboard covered most of the list.
+- On a phone, search (⌘K) opens at the top of the screen and its list ends above the keyboard, so you can scroll through every result, and Safari no longer zooms in when the search field is focused. Before, it opened a third of the way down, the keyboard covered most of the list, and the zoom cut part of it off.
 
 ## 0.6.0 (2026-12-03)
 
