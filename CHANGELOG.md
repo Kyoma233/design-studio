@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- On a phone, search (⌘K) opens at the top of the screen and its list ends above the keyboard, so you can scroll through every result, and Safari no longer zooms in when the search field is focused. Before, it opened a third of the way down, the keyboard covered most of the list, and the zoom cut part of it off.
+- On a phone, search (⌘K) is a sheet from the bottom of the screen that knows about the keyboard: its list scrolls clear of it, the page no longer moves or zooms when you type, and you swipe it down to close. Before, it opened as a small dialog the keyboard covered. Module and system authors: `CommandDrawer` is the Command component's phone form.
 
 ## 0.6.0 (2026-12-03)
 
