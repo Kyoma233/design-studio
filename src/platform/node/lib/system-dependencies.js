@@ -11,7 +11,9 @@ export const SHARED_RUNTIME_PACKAGES = ['react', 'react-dom'];
 export const SYSTEM_RUNTIME_PACKAGES = ['react', 'react-dom'];
 export function packageName(source) {
   // #studio/<entry> is a subpath import of the repository itself (package.json "imports"), not a package.
-  if (!source || /^(?:\.|\/|@\/|@module\/|#|\0)/.test(source)) return null;
+  // An absolute path is a file the resolver already found, never a package name: on Windows it would
+  // otherwise read "D:\\..." as one (its drive letter is not one of the prefixes below).
+  if (!source || path.isAbsolute(source) || /^(?:\.|\/|@\/|@module\/|#|\0)/.test(source)) return null;
   return source.startsWith('@') ? source.split('/').slice(0, 2).join('/') : source.split('/')[0];
 }
 export function systemPackage(dir) {
