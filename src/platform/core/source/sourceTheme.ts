@@ -140,7 +140,7 @@ const layout = EditorView.theme({
     opacity: '0',
     transition: 'opacity 120ms',
   },
-  '.cm-gutters:hover .cm-foldGutter span, .cm-foldGutter span[title="Unfold line"]': { opacity: '1' },
+  '.cm-gutters:hover .cm-foldGutter span, .cm-foldGutter span[title="展开"]': { opacity: '1' },
   '.cm-foldGutter span:hover': { color: 'var(--foreground)' },
   '.cm-foldPlaceholder': {
     padding: '0 6px',

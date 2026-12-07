@@ -9,15 +9,15 @@ export default function DocumentationHeader({ reference = false }: { reference?:
   const manualHref = moduleApps.find(({ spec }) => spec.id === 'documentation')?.app.landing?.(manifest);
   return (
     <NavHeader>
-      <NavTitle>Documentation</NavTitle>
-      <NavTabs label='Documentation sections' wrap>
+      <NavTitle>手册</NavTitle>
+      <NavTabs label='手册章节' wrap>
         {manualHref && (
           <Link
             to={manualHref as never}
             aria-current={!reference ? 'page' : undefined}
             className={navTabClass(!reference)}
           >
-            Manual
+            手册
           </Link>
         )}
         <Link

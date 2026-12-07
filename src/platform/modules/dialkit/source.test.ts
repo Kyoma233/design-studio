@@ -71,7 +71,7 @@ test('Apply refuses values it cannot write, and dials from another file', () => 
     applyDials(image, [{ name: 'A', values: { photo: '/a.png' } }]).source,
     /options: \['\/a.png'\], default: '\/a.png' \}/,
   );
-  assert.throws(() => applyDials(view, [{ name: 'Elsewhere', values: {} }]), /not in this view/);
+  assert.throws(() => applyDials(view, [{ name: 'Elsewhere', values: {} }]), /不在当前视图/);
   const computed = view.replace('padding: 32', 'padding: base * 2');
   assert.throws(() => applyDials(computed, [{ name: 'Layout', values: { padding: 10 } }]), /"padding"/);
   const twice = view.replace("useDialKit('Motion'", "useDialKit('Layout'");
@@ -86,11 +86,11 @@ test('Add starts an empty group in the component, and Remove takes it out again'
     `/** @studio-id 0123456789abcdef */\nimport Card from './Card';\nimport { useDialKit } from '@module/dialkit';\n\nexport default function Home() {\n  useDialKit('Home', {});\n  return <Card />;\n}\n`,
   );
   assert.ok(hasDials(added));
-  assert.throws(() => addDials(added, 'Home'), /already has DialKit/);
+  assert.throws(() => addDials(added, 'Home'), /已启用 DialKit/);
   assert.equal(removeDials(added), plain);
   const arrow = `const Page = () => {\n  return null;\n};\nexport default Page;\n`;
   assert.match(addDials(arrow, 'Page'), /const Page = \(\) => \{\n  useDialKit\('Page', \{\}\);\n  return null;/);
-  assert.throws(() => addDials('export default () => null;\n', 'X'), /component/);
+  assert.throws(() => addDials('export default () => null;\n', 'X'), /组件/);
 });
 
 test('Remove turns groups into plain values, using live values when given', () => {

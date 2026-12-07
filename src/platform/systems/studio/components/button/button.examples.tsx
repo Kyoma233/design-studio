@@ -16,7 +16,7 @@ export const Variants = () => (
 export const Sizes = () => (
   <>
     <Button size='sm'>Small</Button>
-    <Button>Default</Button>
+    <Button>默认</Button>
     <Button size='lg'>Large</Button>
     <Button size='icon' aria-label='Add'>
       <HugeiconsIcon icon={Add01Icon} size={16} />

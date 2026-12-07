@@ -13,6 +13,6 @@ export async function documentationRequest<T>(
   });
   const result = await response.json();
   if (response.status === 409) throw new SourceChanged(result.error);
-  if (!response.ok) throw new Error(result.error ?? 'Could not access documentation.');
+  if (!response.ok) throw new Error(result.error ?? '无法访问文档。');
   return result;
 }

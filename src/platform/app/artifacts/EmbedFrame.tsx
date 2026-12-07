@@ -28,7 +28,7 @@ export default function EmbedFrame({
       <span className='truncate font-semibold'>{title}</span>
       <span className='inline-flex shrink-0 items-center gap-1.5 font-medium'>
         <span className='opacity-0 transition-opacity group-hover/open:text-primary group-hover/open:opacity-100 group-focus-visible/open:text-primary group-focus-visible/open:opacity-100'>
-          Open
+          打开
         </span>
         <HugeiconsIcon
           icon={SquareArrowExpand01Icon}

@@ -1,5 +1,5 @@
 // What a new view exports until something is built in it: `export default emptyView`. The platform
-// recognizes it and shows its own "This view is empty" page, with a prompt to hand your agent
+// recognizes it and shows its own "此视图为空" page, with a prompt to hand your agent
 // (src/platform/modules/view/EmptyView.tsx), so the view doesn't have to draw one.
 // Both creation paths use the View file type's template. This entry has no renderer or shell dependencies.
 //

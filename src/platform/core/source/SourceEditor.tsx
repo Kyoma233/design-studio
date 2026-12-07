@@ -221,7 +221,7 @@ export default function SourceEditor({ label, actions, onDirty, source, language
       setConflict(null);
       dirty.current = v.state.doc.toString() !== content;
       setIsDirty(dirty.current);
-      toast.add({ title: 'Saved', timeout: 2000 });
+      toast.add({ title: '已保存', timeout: 2000 });
       // Saved anyway, but a skill out of the format would fail the build: say so now.
       for (const warning of warnings ?? []) toast.add({ type: 'error', title: warning });
     } catch (e) {
@@ -245,7 +245,7 @@ export default function SourceEditor({ label, actions, onDirty, source, language
           </span>
         )}
         <span className='ml-auto shrink-0 text-muted-foreground'>
-          {!editable ? 'Read-only' : isDirty ? 'Unsaved changes' : ''}
+          {!editable ? 'Read-only' : isDirty ? '有未保存的更改' : ''}
         </span>
         {/* Save and the buttons after it sit closer together than the header's other items. */}
         <div className='flex shrink-0 items-center gap-1.5'>
@@ -254,9 +254,9 @@ export default function SourceEditor({ label, actions, onDirty, source, language
               size='sm'
               disabled={!isDirty || saving}
               onClick={() => save.current()}
-              title={`Save (${shortcutLabel('save')})`}
+              title={`保存 (${shortcutLabel('save')})`}
             >
-              {saving ? 'Saving' : 'Save'}
+              {saving ? '保存中…' : '保存'}
             </Button>
           )}
           {actions}
@@ -267,9 +267,9 @@ export default function SourceEditor({ label, actions, onDirty, source, language
           role='alert'
           className='flex shrink-0 items-center gap-3 border-b border-border bg-muted px-4 py-2 text-[12px]'
         >
-          <span className='min-w-0 flex-1'>This file changed on disk while you were editing it.</span>
+          <span className='min-w-0 flex-1'>在你编辑期间，此文件在磁盘上已更改。</span>
           <Button size='sm' variant='outline' onClick={() => takeDisk(conflict)}>
-            Load the new version
+            加载新版本
           </Button>
           <Button
             size='sm'
@@ -279,7 +279,7 @@ export default function SourceEditor({ label, actions, onDirty, source, language
               setConflict(null);
             }}
           >
-            Keep mine
+            保留我的版本
           </Button>
         </div>
       )}
@@ -298,15 +298,15 @@ export default function SourceEditor({ label, actions, onDirty, source, language
       >
         <DialogContent showCloseButton={false}>
           <DialogHeader>
-            <DialogTitle>Discard your changes?</DialogTitle>
+            <DialogTitle>要放弃你的更改吗？</DialogTitle>
             <DialogDescription>You have unsaved changes to {path}. They'll be lost if you leave.</DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant='outline' onClick={() => blocker.reset?.()}>
-              Keep editing
+              继续编辑
             </Button>
             <Button variant='destructive' onClick={() => blocker.proceed?.()}>
-              Discard
+              放弃
             </Button>
           </DialogFooter>
         </DialogContent>

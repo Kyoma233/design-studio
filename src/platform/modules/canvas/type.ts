@@ -14,7 +14,7 @@ export default defineFileType({
   inPrototype: true,
   inSystemContent: false,
   fallback: false,
-  label: 'Canvas',
+  label: '画布',
   identity: canvasIdentity,
   extensions: ['.excalidraw'],
   language: 'json',

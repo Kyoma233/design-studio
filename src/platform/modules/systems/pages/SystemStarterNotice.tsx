@@ -7,10 +7,7 @@ export default function SystemStarterNotice({ label }: { label: string }) {
     <Alert variant='info' role='note' aria-labelledby='system-example' className='mb-6'>
       <HugeiconsIcon icon={InformationCircleIcon} aria-hidden='true' />
       <AlertTitle id='system-example'>{label} is an example system</AlertTitle>
-      <AlertDescription>
-        Use it to explore Studio. Create your own system from the Systems page, or ask your agent to customize this
-        example.
-      </AlertDescription>
+      <AlertDescription>用它来探索工作室。从“系统”页面创建你自己的系统，或让智能体定制此示例。</AlertDescription>
     </Alert>
   );
 }

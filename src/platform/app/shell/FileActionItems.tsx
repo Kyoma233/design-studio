@@ -9,7 +9,7 @@ export function FileActionItems({
   path,
   href,
   edit,
-  sourceLabel = 'Edit source',
+  sourceLabel = '编辑源码',
   sourceShortcut = false,
   open,
   reveal,
@@ -26,9 +26,7 @@ export function FileActionItems({
     setTimeout(() => {
       Promise.resolve()
         .then(action)
-        .catch(error =>
-          toast.add({ type: 'error', title: error instanceof Error ? error.message : 'File action failed.' }),
-        );
+        .catch(error => toast.add({ type: 'error', title: error instanceof Error ? error.message : '文件操作失败。' }));
     });
   const copy = async (value: string, title: string) => {
     await navigator.clipboard.writeText(value);
@@ -44,21 +42,21 @@ export function FileActionItems({
       )}
       {open && (
         <ContextMenuItem onClick={() => run(open)}>
-          <HugeiconsIcon icon={FileEditIcon} /> Open in editor
+          <HugeiconsIcon icon={FileEditIcon} /> 在编辑器中打开
         </ContextMenuItem>
       )}
       {reveal && (
         <ContextMenuItem onClick={() => run(reveal)}>
-          <HugeiconsIcon icon={Folder01Icon} /> Reveal in Finder
+          <HugeiconsIcon icon={Folder01Icon} /> 在 Finder 中显示
         </ContextMenuItem>
       )}
       {href && (
-        <ContextMenuItem onClick={() => run(() => copy(href, 'Link copied'))}>
-          <HugeiconsIcon icon={Link01Icon} /> Copy link
+        <ContextMenuItem onClick={() => run(() => copy(href, '链接已复制'))}>
+          <HugeiconsIcon icon={Link01Icon} /> 复制链接
         </ContextMenuItem>
       )}
-      <ContextMenuItem onClick={() => run(() => copy(path, 'Path copied'))}>
-        <HugeiconsIcon icon={Copy01Icon} /> Copy path
+      <ContextMenuItem onClick={() => run(() => copy(path, '路径已复制'))}>
+        <HugeiconsIcon icon={Copy01Icon} /> 复制路径
       </ContextMenuItem>
     </>
   );

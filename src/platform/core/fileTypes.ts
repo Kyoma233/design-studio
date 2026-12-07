@@ -73,8 +73,7 @@ export function capabilityAvailability(
   supported: boolean,
   ...restrictions: (string | false | undefined)[]
 ): CapabilityAvailability {
-  if (!supported)
-    return { supported: false, available: false, reason: 'This artifact type does not support this operation.' };
+  if (!supported) return { supported: false, available: false, reason: '此制品类型不支持此操作。' };
   const reason = restrictions.find((value): value is string => typeof value === 'string');
   return reason ? { supported: true, available: false, reason } : { supported: true, available: true };
 }
@@ -82,15 +81,15 @@ export function capabilityAvailability(
 // This describes UI availability. The server must still authorize every write.
 export function artifactAvailability(spec: FileTypeSpec | undefined, context: ArtifactAvailabilityContext) {
   const caps = spec?.capabilities;
-  const missing = !context.present && 'This artifact is unavailable.';
-  const local = !context.local && 'This operation is available only in a local studio.';
-  const readonly = !context.editable && 'You do not have permission to change this artifact.';
-  const renderer = !context.renderer && 'The artifact renderer is unavailable.';
+  const missing = !context.present && '此制品不可用。';
+  const local = !context.local && '此操作仅可在本地工作室中使用。';
+  const readonly = !context.editable && '你无权更改此制品。';
+  const renderer = !context.renderer && '制品渲染器不可用。';
   const system = artifactSystemAvailability(spec, context);
   const dependency = system.supported && !system.available && system.reason;
   const scope =
     Boolean(spec && !(context.scope === 'prototype' ? spec.inPrototype : spec.inSystemContent)) &&
-    'This artifact type is unavailable in this scope.';
+    '此制品类型在此作用域中不可用。';
   return {
     view: capabilityAvailability(Boolean(spec), scope, missing, renderer, dependency),
     source: capabilityAvailability(caps?.source === true, scope, missing, local),
@@ -102,7 +101,7 @@ export function artifactAvailability(spec: FileTypeSpec | undefined, context: Ar
       missing,
       local,
       readonly,
-      context.scope !== 'prototype' && 'Fidelity changes apply only to prototype artifacts.',
+      context.scope !== 'prototype' && '保真度更改仅适用于原型制品。',
     ),
     embeds: Object.fromEntries(
       [...new Set<EmbedSurface>(['document', 'canvas', ...(caps?.embeds ?? [])])].map(surface => [
@@ -114,7 +113,7 @@ export function artifactAvailability(spec: FileTypeSpec | undefined, context: Ar
 }
 
 export type FileTypeSpec = {
-  label: string; // "View", "Document"
+  label: string; // "视图", "文档"
   systemUsage: 'assigned' | 'independent';
   // Prototype source identity travels with the file. System content retains paths.
   // No generation during discovery: creation/explicit assignment supplies it.
@@ -277,7 +276,7 @@ const titleOf = (name: string) =>
     .join(' ');
 
 export const markdownFileType: FileTypeSpec = {
-  label: 'Document',
+  label: '文档',
   systemUsage: 'independent',
   identity: markdownIdentity,
   capabilities: { source: true, create: true, fidelity: false, embeds: [], actions: [] },
@@ -288,7 +287,7 @@ export const markdownFileType: FileTypeSpec = {
   language: 'markdown',
 
   template: name =>
-    `---\ntitle: ${titleOf(name) || 'Untitled'}\n---\n\nThis document is empty. Ask your agent to write it: describe what it's for and who will read it.\n`,
+    `---\ntitle: ${titleOf(name) || '未命名'}\n---\n\n这份文档还是空的。让你的智能体来写：说明它用来做什么、给谁看。\n`,
 
   check: ({ source, frontmatter }) => {
     const problems: string[] = [];

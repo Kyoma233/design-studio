@@ -40,7 +40,7 @@ test('declared hosts share scope, permanent identity, relative reference, and av
     const live = inspectArtifact(request(permanent, surface), manifest);
     assert.equal(live.state, 'resolved', JSON.stringify(live));
     assert.equal(live.preview.available, true);
-    assert.equal(live.typeLabel, 'View');
+    assert.equal(live.typeLabel, '视图');
     assert.equal(inspectArtifact(request('../main.tsx', surface), manifest).href, permanent);
     for (const reference of ['../../outside/main.tsx', '../_helpers/main.tsx', 'https://outside.test/main.tsx'])
       assert.notEqual(inspectArtifact(request(reference, surface), manifest).state, 'resolved');

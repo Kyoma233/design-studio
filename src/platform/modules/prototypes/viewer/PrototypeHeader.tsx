@@ -52,7 +52,7 @@ function TitleInput({ initial, onDone }: { initial: string; onDone: (title: stri
     <Input
       ref={ref}
       defaultValue={initial}
-      aria-label='Prototype title'
+      aria-label='原型标题'
       className='h-7 rounded-sm px-1.5 text-sm font-semibold shadow-none'
       onKeyDown={e => {
         if (e.key === 'Enter') {
@@ -96,7 +96,7 @@ export default function PrototypeHeader({ proto }: { proto: Prototype }) {
     [
       local &&
         proto.status !== 'archived' && {
-          label: showAll ? 'Hide other files' : 'Show all files',
+          label: showAll ? '隐藏其他文件' : '显示所有文件',
           icon: showAll ? ViewOffSlashIcon : ViewIcon,
           onSelect: toggleShowAll,
         },
@@ -153,7 +153,7 @@ export default function PrototypeHeader({ proto }: { proto: Prototype }) {
             ) : (
               <h2
                 className='min-w-0 flex-1 truncate text-sm font-semibold leading-tight'
-                title={editable && proto.status !== 'archived' ? 'Double-click to rename' : proto.title}
+                title={editable && proto.status !== 'archived' ? '双击重命名' : proto.title}
                 onDoubleClick={editable && proto.status !== 'archived' ? () => setRenaming(true) : undefined}
               >
                 {proto.title}
@@ -165,14 +165,14 @@ export default function PrototypeHeader({ proto }: { proto: Prototype }) {
                   <TooltipTrigger
                     render={
                       <DropdownMenuTrigger
-                        aria-label='Prototype actions'
+                        aria-label='原型操作'
                         className='inline-flex size-7 shrink-0 items-center justify-center rounded-md text-sidebar-foreground/70 transition-colors hover:bg-sidebar-foreground/5 hover:text-sidebar-accent-foreground'
                       />
                     }
                   >
                     <HugeiconsIcon icon={MoreHorizontalIcon} size={14} />
                   </TooltipTrigger>
-                  <TooltipContent side='bottom'>Prototype actions</TooltipContent>
+                  <TooltipContent side='bottom'>原型操作</TooltipContent>
                 </Tooltip>
                 <DropdownMenuContent align='end' className='min-w-44'>
                   {menuItems(DropdownMenuItem, DropdownMenuSeparator, DropdownMenuShortcut)}
@@ -181,7 +181,7 @@ export default function PrototypeHeader({ proto }: { proto: Prototype }) {
             )}
           </div>
           <div className='mt-1 mb-2 flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground'>
-            <span>System ·</span>
+            <span>设计系统 ·</span>
             {system && downloaded ? (
               <span>{system.label}</span>
             ) : system ? (
@@ -193,18 +193,18 @@ export default function PrototypeHeader({ proto }: { proto: Prototype }) {
                 {system.label} ↗
               </Link>
             ) : proto.system === null ? (
-              <span title='This prototype uses its own components and CSS'>None</span>
+              <span title='此原型使用其自身的组件和 CSS'>无</span>
             ) : (
-              <span title={`Assigned system: ${proto.system}`}>System unavailable</span>
+              <span title={`Assigned system: ${proto.system}`}>设计系统不可用</span>
             )}
           </div>
           <PrototypeRebuildNotice proto={proto} />
           {proto.status === 'archived' && (
             <p
               className='mt-1 flex items-center gap-1.5 text-[12px] text-muted-foreground'
-              title='The deployed site leaves this prototype out'
+              title='已部署的网站未包含此原型'
             >
-              <HugeiconsIcon icon={Archive02Icon} size={12} /> Archived
+              <HugeiconsIcon icon={Archive02Icon} size={12} /> 已归档
             </p>
           )}
         </div>,

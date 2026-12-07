@@ -6,14 +6,14 @@ import { useEffect } from 'react';
 
 // Excalidraw's own labels for the shortcuts we don't support, and why.
 const UNSUPPORTED = new Set([
-  'Toggle grid', // remapped by the platform; the canvas menu shows its shortcut
-  'Insert image', // images are off: they'd be stored inside the canvas file
-  'Crop image',
-  'Finish image cropping',
-  'Reset the canvas', // wiping a canvas isn't offered
+  '切换网格', // remapped by the platform; the canvas menu shows its shortcut
+  '插入图片', // images are off: they'd be stored inside the canvas file
+  '裁剪图片',
+  '完成图片裁剪',
+  '重置画布', // wiping a canvas isn't offered
   'Toggle light/dark theme', // the canvas follows the app's color mode
-  'View mode', // set by the app (a canvas you can't edit is read-only)
-  'Command palette', // Excalidraw's isn't mounted; ⌘K is the app's own
+  '视图模式', // set by the app (a canvas you can't edit is read-only)
+  '命令面板', // Excalidraw's isn't mounted; ⌘K is the app's own
 ]);
 
 function prune() {

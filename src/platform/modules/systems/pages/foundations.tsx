@@ -46,7 +46,7 @@ export function PageHeader({ title, description }: { title: string; description?
 
 // Introduction metadata stays in sync with the system's declared capabilities.
 export function ColorModeSupport({ modes }: { modes: readonly ColorMode[] }) {
-  const label = modes.length === 1 ? `${modes[0] === 'light' ? 'Light' : 'Dark'} only` : 'Light and dark';
+  const label = modes.length === 1 ? `${modes[0] === 'light' ? 'Light' : 'Dark'} only` : '浅色与深色';
   const behavior =
     modes.length === 1
       ? `This system stays in ${modes[0]} mode while Studio follows its global color mode.`
@@ -124,11 +124,11 @@ const KNOWN_ORDER = ['Surfaces', 'Actions', 'Charts', 'Sidebar'];
 function colorGroups(tokens: Pick<ThemeToken, 'name' | 'subgroup'>[]) {
   const groups = new Map<string, string[]>();
   for (const t of tokens) {
-    const heading = t.subgroup ?? 'Other colors';
+    const heading = t.subgroup ?? '其他颜色';
     groups.set(heading, [...(groups.get(heading) ?? []), t.name.slice(2)]);
   }
   const rank = (heading: string) =>
-    KNOWN_ORDER.includes(heading) ? KNOWN_ORDER.indexOf(heading) : heading === 'Other colors' ? 99 : 50;
+    KNOWN_ORDER.includes(heading) ? KNOWN_ORDER.indexOf(heading) : heading === '其他颜色' ? 99 : 50;
   return [...groups].sort(([a], [b]) => rank(a) - rank(b));
 }
 
@@ -189,7 +189,7 @@ export function IconsPage({ icons }: { icons: NonNullable<DesignSystem['icons']>
           rel='noreferrer'
           className='font-medium text-foreground underline underline-offset-4'
         >
-          Browse all icons
+          浏览所有图标
         </a>
       </p>
       <div className='text-foreground'>{icons.grid}</div>

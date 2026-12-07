@@ -1,5 +1,5 @@
 // The canvas's menu and the parts of Excalidraw's UI it keeps. It removes only what would do
-// harm ("Open" replaces the canvas with a file, "Reset the canvas" wipes it) or already has its
+// harm ("Open" replaces the canvas with a file, "重置画布" wipes it) or already has its
 // own control (export; light/dark follows the app's color mode). Help, Undo and Redo live only in
 // this menu (their corner buttons are hidden in canvas.css). A canvas you can't edit keeps only
 // Hide controls: the rest would change it.
@@ -116,21 +116,21 @@ export function CanvasMenu({
   const { grid, snap } = useAlignment(api);
   const hide = (
     <MainMenu.Item onSelect={onToggleControls} shortcut={key('⌘.', 'Ctrl+.')} icon={<EyeIcon off={!controlsHidden} />}>
-      {controlsHidden ? 'Show controls' : 'Hide controls'}
+      {controlsHidden ? '显示控件' : '隐藏控件'}
     </MainMenu.Item>
   );
   if (!editable) return <MainMenu>{hide}</MainMenu>;
   return (
     <MainMenu>
       <MainMenu.Item onSelect={() => pressHistory('button-undo')} shortcut={key('⌘Z', 'Ctrl+Z')} icon={<UndoIcon />}>
-        Undo
+        撤销
       </MainMenu.Item>
       <MainMenu.Item
         onSelect={() => pressHistory('button-redo')}
         shortcut={key('⇧⌘Z', 'Ctrl+Shift+Z')}
         icon={<UndoIcon redo />}
       >
-        Redo
+        重做
       </MainMenu.Item>
       <MainMenu.Separator />
       <MainMenu.Item
@@ -140,7 +140,7 @@ export function CanvasMenu({
         selected={grid}
         aria-pressed={grid}
       >
-        Toggle grid
+        切换网格
       </MainMenu.Item>
       <MainMenu.Item
         onSelect={() => api?.updateScene({ appState: { objectsSnapModeEnabled: !snap, gridModeEnabled: false } })}
@@ -149,7 +149,7 @@ export function CanvasMenu({
         selected={snap}
         aria-pressed={snap}
       >
-        Snap to objects
+        吸附到对象
       </MainMenu.Item>
       <MainMenu.Separator />
       <MainMenu.DefaultItems.Help />

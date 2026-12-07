@@ -14,9 +14,9 @@ export const RightClick = () => (
     </ContextMenuTrigger>
     <ContextMenuContent>
       <ContextMenuItem>
-        Rename<ContextMenuShortcut>F2</ContextMenuShortcut>
+        重命名<ContextMenuShortcut>F2</ContextMenuShortcut>
       </ContextMenuItem>
-      <ContextMenuItem>Copy link</ContextMenuItem>
+      <ContextMenuItem>复制链接</ContextMenuItem>
       <ContextMenuSeparator />
       <ContextMenuItem variant='destructive'>Move to Trash</ContextMenuItem>
     </ContextMenuContent>

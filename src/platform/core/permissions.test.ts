@@ -85,8 +85,8 @@ test('section-level changing needs ownership', () => {
 test('the reason says what to do', () => {
   assert.match(whyNot('owner', null), /not set up/);
   assert.match(whyNot('maintainers', null), /not set up/);
-  assert.match(whyNot('owner', 'abigail'), /belongs to someone else/);
-  assert.match(whyNot('maintainers', 'abigail'), /maintainers/);
+  assert.match(whyNot('owner', 'abigail'), /属于其他人/);
+  assert.match(whyNot('maintainers', 'abigail'), /维护者/);
   assert.match(whyNot('none', 'abigail'), /can't be changed/);
 });
 

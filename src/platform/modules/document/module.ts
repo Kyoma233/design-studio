@@ -4,10 +4,10 @@ import type { ModuleSpec } from '#studio/module';
 export default {
   lib: false,
   id: 'document',
-  label: 'Documents',
+  label: '文档',
   version: '0.1.0',
   requires: '0.1.0',
-  description: 'A .md file in a prototype opens as a written page.',
+  description: '原型中的 .md 文件会作为书面页面打开。',
   optional: true,
   settings: { group: 'prototyping', order: 4 },
   instructions: [{ path: 'skills/write-document/', when: 'asks for a document inside a prototype' }],

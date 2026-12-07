@@ -85,7 +85,7 @@ test('source repair does not require a working renderer or write permission', ()
   assert.equal(state.view.available, false);
   assert.equal(state.editSource.supported, true);
   assert.equal(state.editSource.available, false);
-  assert.match(state.editSource.available ? '' : state.editSource.reason, /permission/);
+  assert.match(state.editSource.available ? '' : state.editSource.reason, /无权/);
 });
 
 test('system-consuming renderers are unavailable without blocking independent artifacts or source repair', () => {
@@ -170,7 +170,7 @@ test('a module can contribute an action, explain refusal, and dispatch without s
   blocked = false;
   await dispatch('fixture.inspect', spec, renderer, actionContext({ local: false, editable: false }));
   assert.equal(runs, 1, 'nonmutating public actions do not acquire write permission');
-  await assert.rejects(() => dispatch('fixture.inspect', fixture(), renderer, actionContext()), /unsupported/);
+  await assert.rejects(() => dispatch('fixture.inspect', fixture(), renderer, actionContext()), /不支持此制品操作/);
   assert.equal(runs, 1);
   assert.throws(() => assertFileTypeModule('fixture', fixture(), renderer), /must match/);
   assert.throws(
@@ -278,10 +278,10 @@ test('dispatch resolves current authority, artifact presence, and supported acti
   const resolve = () => current;
   assert.equal(artifactActions(spec, renderer, current.context)[0].availability.available, true);
   current = { ...current, context: actionContext({ editable: false }) };
-  await assert.rejects(() => runArtifactAction('fixture.change', resolve), /permission/);
+  await assert.rejects(() => runArtifactAction('fixture.change', resolve), /无权/);
   current = undefined;
-  await assert.rejects(() => runArtifactAction('fixture.change', resolve), /unavailable/);
+  await assert.rejects(() => runArtifactAction('fixture.change', resolve), /不可用/);
   current = { spec: fixture(), module: renderer, context: actionContext() };
-  await assert.rejects(() => runArtifactAction('fixture.change', resolve), /unsupported/);
+  await assert.rejects(() => runArtifactAction('fixture.change', resolve), /不支持此制品操作/);
   assert.equal(runs, 0);
 });

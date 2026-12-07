@@ -14,9 +14,8 @@ import { skillFolder } from './skillBundle';
 const Source = import.meta.env.DEV ? lazyRouteComponent(() => import('@/platform/app/source/ArtifactSource')) : null;
 const SkillSource = import.meta.env.DEV ? lazyRouteComponent(() => import('./SkillSource')) : null;
 const explanations: Record<string, string> = {
-  Context: 'Knowledge, principles, and standing requirements shared by people and agents.',
-  Skills:
-    'Procedures for tasks owned by this platform, module, or system. Each skill describes when to use it and how to perform the task.',
+  Context: '由人与智能体共享的知识、原则和固定要求。',
+  Skills: '由该平台、模块或系统负责的任务流程。每项技能都说明了使用场景以及如何执行任务。',
 };
 export type ContentData = {
   type?: FileTypeModule;
@@ -55,7 +54,7 @@ export async function prepareContent(proto: Prototype, slug?: string, mode?: 'so
     });
     if (!state.view.available) throw new Error(state.view.reason);
     const props = type && (await prepareFile(type, { proto, item }));
-    if (!props) throw new Error('This file could not load.');
+    if (!props) throw new Error('此文件无法加载。');
     return { type, props, editing, filePath };
   } catch (error) {
     return { editing, filePath, error: error instanceof Error ? error.message : String(error) };
@@ -91,12 +90,11 @@ export default function SystemContentPage({
         <p className='mt-4 text-muted-foreground'>{explanations[proto.title]}</p>
         <p className='mt-4 text-sm'>
           {proto.artifacts.length
-            ? 'Select a file in navigation to read or edit it.'
-            : 'No files yet. Ask your agent to add useful material.'}
+            ? '在导航栏中选择一个文件进行阅读或编辑。'
+            : '暂无文件。请让你的智能体添加有用的资料。'}
         </p>
         <p className='mt-4 text-sm text-muted-foreground'>
-          Agent instructions must point to the relevant files. Being listed here does not automatically load them into a
-          conversation.
+          智能体说明必须指向相关文件。仅在此列出，并不会自动把它们加载到对话中。
         </p>
       </div>
     );
@@ -110,7 +108,7 @@ export default function SystemContentPage({
             void router.invalidate();
           }}
         >
-          Try again
+          重试
         </Button>
       </div>
     );
@@ -126,7 +124,7 @@ export default function SystemContentPage({
               item={item}
               actions={
                 <Button size='sm' variant='outline' onClick={toggle}>
-                  Done
+                  完成
                 </Button>
               }
             />
@@ -141,7 +139,7 @@ export default function SystemContentPage({
           <data.type.Page {...data.props} />
         </Suspense>
       ) : (
-        <p className='p-8 text-sm'>Loading…</p>
+        <p className='p-8 text-sm'>正在加载…</p>
       )}
     </div>
   );

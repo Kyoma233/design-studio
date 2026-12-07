@@ -1,6 +1,6 @@
 import { ClientError } from '../client-error.ts';
 export class SourceChanged extends ClientError {
-  constructor(message = 'This source changed on disk. Read it again before saving.') {
+  constructor(message = '此源文件在磁盘中已更改。保存前请重新读取。') {
     super('source_changed', message, 409);
     this.name = 'SourceChanged';
   }

@@ -5,10 +5,10 @@ import { ToggleGroup, ToggleGroupItem } from '@/platform/systems/studio/componen
 // Each export named with a capital is one example on the component's page, shown live with its code.
 export const Default = () => (
   <ToggleGroup variant='outline' defaultValue={['cards']}>
-    <ToggleGroupItem value='cards' aria-label='Cards'>
+    <ToggleGroupItem value='cards' aria-label='卡片'>
       <HugeiconsIcon icon={GridViewIcon} />
     </ToggleGroupItem>
-    <ToggleGroupItem value='list' aria-label='List'>
+    <ToggleGroupItem value='list' aria-label='列表'>
       <HugeiconsIcon icon={LeftToRightListBulletIcon} />
     </ToggleGroupItem>
   </ToggleGroup>

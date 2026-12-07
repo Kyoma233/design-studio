@@ -29,7 +29,7 @@ export default function ManualPage({ slug, source, ...props }: Props) {
   const { rendered } = useSourceView(import.meta.env.DEV, Boolean(source));
   if (source && DocumentationEditor)
     return (
-      <Suspense fallback={<p className='p-4 text-sm text-muted-foreground'>Opening source…</p>}>
+      <Suspense fallback={<p className='p-4 text-sm text-muted-foreground'>正在打开源文件…</p>}>
         <DocumentationEditor path={source.path} />
       </Suspense>
     );

@@ -6,8 +6,8 @@ export default {
   settings: { group: 'systems', order: 1 },
   lib: false,
   id: 'text',
-  label: 'Text files',
+  label: '文本文件',
   version: '0.1.0',
   requires: '0.1.0',
-  description: 'Any other text file in the SystemContent opens read-only as its text.',
+  description: 'SystemContent 中的任何其他文本文件都会以只读预览的方式打开，并显示其文本内容。',
 } satisfies ModuleSpec;

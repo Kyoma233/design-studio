@@ -4,7 +4,7 @@
 //   <NavList>
 //     <NavGroup>                          a group with no heading
 //       <Link className={navLinkClass} …>Introduction</Link>
-//     <NavGroup heading="Theme">…
+//     <NavGroup heading="主题">…
 import type { CSSProperties, ReactNode } from 'react';
 import { cn } from '#studio/runtime';
 import { navIndent, navRow, navRowState } from '@/platform/app/shell/nav/navRow';

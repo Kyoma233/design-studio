@@ -10,7 +10,7 @@ export const DESKTOP_BUDGET: LiveBudget = { count: MAX_LIVE, area: Infinity, tap
 // A phone or tablet keeps far less. Each live view is a whole page in a frame, and a mobile browser that runs out of
 // memory kills the tab ("A problem repeatedly occurred"). Area counts as well as number: one full-length page drawn
 // at desktop width can be ten screens tall. About four desktop screens' worth; one view always fits, however large.
-// And only what someone taps goes live (selects, on the canvas). The rest show their name and "Tap to load", so
+// And only what someone taps goes live (selects, on the canvas). The rest show their name and "轻点加载", so
 // opening a canvas of full-length pages costs nothing.
 export const MOBILE_BUDGET: LiveBudget = { count: 2, area: 4 * 1440 * 1000, tap: true };
 /** Whether a view goes live on this device: anything on screen, or on a phone, the one tapped. */

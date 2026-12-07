@@ -51,7 +51,7 @@ export default function DeletePrototypeDialog({ proto, open, onOpenChange }: Pro
         <DialogHeader>
           <DialogTitle>Delete “{proto.title}”?</DialogTitle>
           <DialogDescription>
-            Everything in it moves to the Trash, where you can restore it. Its link stops working until you do.
+            其中的所有内容都会移至“废纸篓”，你可以在那里将其恢复。在你恢复之前，其链接将无法使用。
           </DialogDescription>
         </DialogHeader>
         {error && (
@@ -61,10 +61,10 @@ export default function DeletePrototypeDialog({ proto, open, onOpenChange }: Pro
         )}
         <DialogFooter>
           <Button variant='outline' onClick={() => onOpenChange(false)}>
-            Cancel
+            取消
           </Button>
           <Button variant='destructive' disabled={deleting} onClick={remove}>
-            {deleting ? 'Deleting' : 'Delete prototype'}
+            {deleting ? 'Deleting' : '删除原型'}
           </Button>
         </DialogFooter>
       </DialogContent>

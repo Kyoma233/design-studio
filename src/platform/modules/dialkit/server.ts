@@ -33,7 +33,7 @@ export default {
       if (body.action === 'remove') return { body: { content: removeDials(body.source, panelsOf(body.panels)) } };
       throw new Error('Invalid DialKit request.');
     } catch (error) {
-      return { status: 422, body: { error: error instanceof Error ? error.message : 'Couldn’t change this view.' } };
+      return { status: 422, body: { error: error instanceof Error ? error.message : '无法更改此视图。' } };
     }
   },
 } satisfies ModuleServer;

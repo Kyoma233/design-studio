@@ -87,7 +87,7 @@ test('a missing compilation acknowledgement has a bounded unknown outcome', asyn
   assert.equal(tracker.state.phase, 'preparing');
   await new Promise(done => setTimeout(done, 20));
   assert.equal(tracker.state.phase, 'unknown');
-  assert.match(tracker.state.detail, /could not be verified/);
+  assert.match(tracker.state.detail, /无法验证/);
   tracker.dispose();
 });
 

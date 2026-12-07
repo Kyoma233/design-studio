@@ -29,7 +29,7 @@ export default function SystemSourceEditor({ path, onDone }: { path: string; onD
           onClick={onDone}
           title={`Return to rendered view (${shortcutLabel('source')})`}
         >
-          Done
+          完成
         </Button>
       }
     />

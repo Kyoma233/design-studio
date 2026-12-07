@@ -49,7 +49,7 @@ export default function NewSystemButton() {
         }}
       >
         <HugeiconsIcon icon={Add01Icon} data-icon='inline-start' />
-        New system
+        新建设计系统
       </Button>
       <Dialog
         open={open}
@@ -66,13 +66,13 @@ export default function NewSystemButton() {
             className='grid gap-4'
           >
             <DialogHeader>
-              <DialogTitle>New system</DialogTitle>
+              <DialogTitle>新建设计系统</DialogTitle>
               <DialogDescription>
-                Create a place for your components, theme, assets, and guidance. Then set it up with your agent.
+                为你的组件、主题、资源和指南创建一个位置。然后让你的智能体进行设置。
               </DialogDescription>
             </DialogHeader>
             <label className='grid gap-1.5 text-sm font-medium'>
-              Name
+              名称
               <Input
                 name='name'
                 value={draftName}
@@ -80,7 +80,7 @@ export default function NewSystemButton() {
                 required
                 maxLength={120}
                 autoFocus
-                placeholder='Your product'
+                placeholder='你的产品'
               />
             </label>
             {error && (
@@ -90,10 +90,10 @@ export default function NewSystemButton() {
             )}
             <DialogFooter>
               <Button type='button' variant='outline' disabled={saving} onClick={() => setOpen(false)}>
-                Cancel
+                取消
               </Button>
               <Button type='submit' disabled={saving}>
-                {saving ? 'Creating' : 'Create'}
+                {saving ? '创建中…' : '创建'}
               </Button>
             </DialogFooter>
           </form>

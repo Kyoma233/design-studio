@@ -112,7 +112,7 @@ export function systemProblems(spec: unknown, folder: string, dir = `${TEAM_SYST
     new Set(s.screens.map(screen => screen?.name)).size !== s.screens.length
   )
     problems.push(
-      `${where}: screens must be a nonempty list of uniquely named screens, like { name: 'Desktop', width: 1440 }, with whole-pixel widths from ${MIN_SCREEN} to ${MAX_SCREEN}. The first is the default.`,
+      `${where}: screens must be a nonempty list of uniquely named screens, like { name: '桌面', width: 1440 }, with whole-pixel widths from ${MIN_SCREEN} to ${MAX_SCREEN}. The first is the default.`,
     );
   if (!['tailwind', 'custom'].includes(s.styling ?? ''))
     problems.push(`${where}: styling must be 'tailwind' or 'custom'.`);

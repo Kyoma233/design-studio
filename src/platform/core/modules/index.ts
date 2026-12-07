@@ -28,7 +28,7 @@ export function preferenceProblems(value: unknown, schema: PreferenceSpec): stri
 
 export type ModuleSpec = {
   id: string; // the folder's name
-  label: string; // "Examples"
+  label: string; // "示例"
   version: string; // this module's own version, like "0.1.0"
   description?: string; // one sentence on what it adds, shown when you list or add modules
   // The oldest platform version the module works with, like "0.2.0". Every module declares it. A module that needs

@@ -176,7 +176,7 @@ function Group({ panel }: { panel: PanelConfig }) {
         </>
       ) : (
         // Beside groups that have dials, one without any has nothing to tune, reset or save yet.
-        <p className='studio-dialkit-empty'>No dials yet. Ask your agent to add some to this group.</p>
+        <p className='studio-dialkit-empty'>暂无旋钮。请让你的智能体为此分组添加一些旋钮。</p>
       )}
     </Folder>
   );
@@ -185,24 +185,24 @@ function Group({ panel }: { panel: PanelConfig }) {
 function GettingStarted() {
   return (
     <div className='studio-dialkit-start'>
-      <h3>Ready to tune this view</h3>
+      <h3>已准备好调整此视图</h3>
       <ol>
         <li>
           <span>
-            Ask your agent for dials.
-            <q>Add dials for spacing and radius.</q>
+            向你的智能体索取旋钮。
+            <q>添加用于间距和半径的旋钮。</q>
           </span>
         </li>
         <li>
-          <span>Drag to adjust.</span>
+          <span>拖动以调整。</span>
         </li>
         <li>
           <span className='studio-dialkit-inline'>
-            Press
-            <code aria-label='Save to code'>
+            按
+            <code aria-label='保存到代码'>
               <StatusIcon paths={SAVE_PATHS} />
             </code>
-            to save to code.
+            保存到代码。
           </span>
         </li>
       </ol>
@@ -373,7 +373,7 @@ async function saveToCode(panel: PanelConfig) {
     return true;
   } catch (error) {
     // Studio shows it as a toast (app.tsx).
-    const message = error instanceof Error ? error.message : 'Couldn’t save the dials to code.';
+    const message = error instanceof Error ? error.message : '无法将旋钮保存到代码。';
     new BroadcastChannel(CHANNEL).postMessage({ kind: 'error', message } satisfies ChannelMessage);
     return false;
   } finally {

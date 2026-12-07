@@ -48,12 +48,12 @@ function FontPreview({ asset }: { asset: SystemAsset }) {
   if (!family)
     return (
       <p role='status' className='text-sm text-muted-foreground'>
-        {failed ? 'This font could not be previewed.' : 'Loading font'}
+        {failed ? '此字体无法预览。' : '正在加载字体'}
       </p>
     );
   return (
     <div className='space-y-4 break-words' style={{ fontFamily: family }}>
-      <p className='text-3xl'>The quick brown fox jumps over the lazy dog.</p>
+      <p className='text-3xl'>敏捷的棕色狐狸跃过懒狗。</p>
       <p className='text-lg'>
         ABCDEFGHIJKLMNOPQRSTUVWXYZ
         <br />
@@ -64,6 +64,8 @@ function FontPreview({ asset }: { asset: SystemAsset }) {
     </div>
   );
 }
+
+const KIND_LABEL: Record<SystemAsset['kind'], string> = { Fonts: '字体', Icons: '图标', Images: '图片' };
 
 export default function SystemAssets({
   system,
@@ -89,7 +91,7 @@ export default function SystemAssets({
           to={`${systemPath(system)}/${asset.kind.toLowerCase()}` as never}
           className='mb-4 inline-block text-sm hover:underline'
         >
-          {asset.kind}
+          {KIND_LABEL[asset.kind]}
         </Link>
         <PageHeader title={asset.path.split('/').pop()!} description={asset.path} />
         <div className='rounded-xl border border-border bg-muted/40 p-6'>
@@ -106,34 +108,34 @@ export default function SystemAssets({
   if (!kind) return <NotFound />;
   const items = assets.filter(asset => asset.kind === kind);
   const description = {
-    Fonts: 'Fonts for your system’s typography.',
-    Icons: 'Icons for your system’s interface.',
-    Images: 'Logos and shared images for your prototypes.',
+    Fonts: '用于你设计系统排版的字体。',
+    Icons: '用于你系统界面的图标。',
+    Images: '用于你原型的徽标和共享图片。',
   }[kind];
   const icon = { Fonts: TextFontIcon, Icons: SmileIcon, Images: Image01Icon }[kind];
   const emptyDescription = {
-    Fonts: 'Ask your agent to bring in your product’s font files and connect them to this system’s theme.',
-    Icons: 'Ask your agent to bring in your custom icons for this system’s components.',
-    Images: 'Ask your agent to add logos and shared images for prototypes using this system.',
+    Fonts: '请让智能体引入你产品的字体文件，并将其连接到此系统的主题。',
+    Icons: '请让智能体为此系统的组件引入你的自定义图标。',
+    Images: '请通过此系统，让智能体为原型添加徽标和共享图片。',
   }[kind];
   return (
     <>
-      <PageHeader title={kind} description={description} />
+      <PageHeader title={KIND_LABEL[kind]} description={description} />
       {libraries.length > 0 && (
-        <ul aria-label={`${kind} libraries`} className='mb-6 space-y-2'>
+        <ul aria-label={`${KIND_LABEL[kind]}库`} className='mb-6 space-y-2'>
           {libraries.map(library => (
             <li key={library.id}>
               <Link
                 to={`${systemPath(system)}/libraries` as never}
                 hash={library.id}
-                aria-label={`${library.label} in Libraries`}
+                aria-label={`${library.label}（在组件库中）`}
                 className='flex items-center gap-3 rounded-lg border border-border px-4 py-3 text-sm hover:bg-muted'
               >
                 <HugeiconsIcon icon={icon} aria-hidden='true' className='size-4 shrink-0 text-muted-foreground' />
                 <span className='min-w-0 flex-1'>
                   <span className='font-medium'>{library.label}</span>
                   <span className='ml-2 text-muted-foreground'>
-                    {kind === 'Icons' ? 'Icon library' : kind === 'Fonts' ? 'Font library' : 'Image library'}
+                    {kind === 'Icons' ? '图标库' : kind === 'Fonts' ? '字体库' : '图片库'}
                   </span>
                 </span>
                 <HugeiconsIcon
@@ -153,8 +155,8 @@ export default function SystemAssets({
       )}
       {items.length ? (
         <>
-          <h2 className='mb-2 text-lg font-semibold'>Local {kind.toLowerCase()}</h2>
-          <p className='mb-4 text-sm text-muted-foreground'>Files added directly to this system.</p>
+          <h2 className='mb-2 text-lg font-semibold'>本地{KIND_LABEL[kind]}</h2>
+          <p className='mb-4 text-sm text-muted-foreground'>直接添加到此系统的文件。</p>
           <ul className='space-y-2'>
             {items.map(asset => (
               <li key={asset.path}>
@@ -179,7 +181,7 @@ export default function SystemAssets({
             <EmptyMedia variant='icon' className='border border-border bg-background'>
               <HugeiconsIcon icon={icon} aria-hidden='true' />
             </EmptyMedia>
-            <EmptyTitle>No local {kind.toLowerCase()} added</EmptyTitle>
+            <EmptyTitle>尚未添加本地{KIND_LABEL[kind]}</EmptyTitle>
             <EmptyDescription>{emptyDescription}</EmptyDescription>
           </EmptyHeader>
         </Empty>

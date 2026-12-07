@@ -1,4 +1,4 @@
-// "New skill" in the system content's Skills tab. A skill has to follow the Agent Skills format
+// "新技能" in the system content's Skills tab. A skill has to follow the Agent Skills format
 // (https://agentskills.io/specification): a name in lowercase words joined by hyphens, which is
 // also its folder's name, and a description that says what it does and when to use it. The
 // dialog stays short and shows a rule only when it's broken. Those are checked as you type
@@ -64,10 +64,10 @@ function Form({ onCreate, onCancel }: { onCreate: Props['onCreate']; onCancel: (
       className='grid gap-4'
     >
       <DialogHeader>
-        <DialogTitle>New skill</DialogTitle>
+        <DialogTitle>新技能</DialogTitle>
       </DialogHeader>
       <label className='grid gap-1.5 text-sm font-medium'>
-        Name
+        名称
         <Input
           value={name}
           onChange={e => setName(e.target.value)}
@@ -80,7 +80,7 @@ function Form({ onCreate, onCancel }: { onCreate: Props['onCreate']; onCancel: (
         {nameError && <span className='text-xs font-normal text-destructive'>A skill's name {nameError}</span>}
       </label>
       <label className='grid gap-1.5 text-sm font-medium'>
-        Description
+        描述
         <Textarea
           value={description}
           onChange={e => setDescription(e.target.value)}
@@ -93,7 +93,7 @@ function Form({ onCreate, onCancel }: { onCreate: Props['onCreate']; onCancel: (
             descriptionError ? 'text-xs font-normal text-destructive' : 'text-xs font-normal text-muted-foreground'
           }
         >
-          {descriptionError ? `The description ${descriptionError}` : 'What it does, and when to use it.'}
+          {descriptionError ? `The description ${descriptionError}` : '其功能及适用场景。'}
         </span>
       </label>
       {error && (
@@ -103,10 +103,10 @@ function Form({ onCreate, onCancel }: { onCreate: Props['onCreate']; onCancel: (
       )}
       <DialogFooter>
         <Button type='button' variant='outline' onClick={onCancel}>
-          Cancel
+          取消
         </Button>
         <Button type='submit' disabled={!ready || saving}>
-          {saving ? 'Creating' : 'Create skill'}
+          {saving ? 'Creating' : '创建技能'}
         </Button>
       </DialogFooter>
     </form>

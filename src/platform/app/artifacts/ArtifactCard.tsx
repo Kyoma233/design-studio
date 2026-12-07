@@ -43,26 +43,22 @@ export default function ArtifactCard({
       </span>
       <div className='min-w-0 flex-1'>
         <div className='truncate text-sm font-semibold text-foreground'>
-          {found ? artifactLabel(item.path) : elsewhere ? 'Another prototype' : 'Not found'}
+          {found ? artifactLabel(item.path) : elsewhere ? '另一个原型' : '未找到'}
         </div>
         <div
           className='truncate text-xs text-muted-foreground'
-          title={
-            elsewhere
-              ? 'A canvas shows only its own prototype. Copy the view into this prototype, then link that.'
-              : reason
-          }
+          title={elsewhere ? '画布仅显示其自身的原型。请将视图复制到此原型中，然后进行链接。' : reason}
         >
           {found
             ? (reason ?? FILE_TYPES[item.fileType]?.label ?? 'File')
             : reason
               ? reason
               : elsewhere
-                ? 'A canvas shows only its own prototype. Copy the view here.'
+                ? '画布仅显示其自身的原型。请在此处复制视图。'
                 : // On the deployed site a missing file may be archived work, which it leaves out (src/platform/core/archive.ts).
                   import.meta.env.DEV
-                  ? 'This file was moved or deleted. Ask your agent to fix the link.'
-                  : 'Not on this site. It may be archived. Run the sandbox locally to see it.'}
+                  ? '此文件已被移动或删除。请让你的智能体修复链接。'
+                  : '不在本网站上。它可能已被存档。在本地运行沙盒即可查看。'}
         </div>
       </div>
       {found && (
@@ -71,7 +67,7 @@ export default function ArtifactCard({
           data-open
           className='shrink-0 rounded-md px-2 py-1 text-xs font-medium text-foreground hover:bg-muted'
         >
-          Open
+          打开
         </Link>
       )}
     </div>

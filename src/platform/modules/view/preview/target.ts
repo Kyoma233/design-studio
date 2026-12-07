@@ -32,11 +32,11 @@ export async function resolveTarget(target: Target): Promise<ArtifactContext> {
       ? proto.studioId === target.prototypeId
       : proto.contributorKey === target.contributor && proto.id === target.prototype,
   );
-  if (refs.length !== 1) throw new Error('This prototype is unavailable.');
+  if (refs.length !== 1) throw new Error('此原型不可用。');
   const proto = await withItems(refs[0]);
   const item = target.artifactId
     ? findArtifactByIdentity(proto, target.artifactId)
     : proto.artifacts.find(item => item.path === target.artifact);
-  if (!item || item.fileType !== 'view') throw new Error('This React view is unavailable.');
+  if (!item || item.fileType !== 'view') throw new Error('此 React 视图不可用。');
   return { proto, item };
 }

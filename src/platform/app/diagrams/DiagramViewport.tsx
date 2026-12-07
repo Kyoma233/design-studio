@@ -244,8 +244,8 @@ export function DiagramViewport({ svg, resetKey }: { svg: string; resetKey: stri
           variant='ghost'
           size='icon'
           className='w-10 rounded-r-none'
-          aria-label='Zoom out'
-          title='Zoom out (−)'
+          aria-label='缩小'
+          title='缩小 (−)'
           disabled={view.scale <= MIN_SCALE}
           onClick={() => zoomToward(1 / BUTTON_STEP)}
         >
@@ -258,8 +258,8 @@ export function DiagramViewport({ svg, resetKey }: { svg: string; resetKey: stri
           variant='ghost'
           size='icon'
           className='w-10 rounded-none'
-          aria-label='Zoom in'
-          title='Zoom in (+)'
+          aria-label='放大'
+          title='放大 (+)'
           disabled={view.scale >= MAX_SCALE}
           onClick={() => zoomToward(BUTTON_STEP)}
         >
@@ -269,8 +269,8 @@ export function DiagramViewport({ svg, resetKey }: { svg: string; resetKey: stri
           variant='ghost'
           size='icon'
           className='w-10 rounded-l-none'
-          aria-label='Fit diagram'
-          title='Fit diagram (0)'
+          aria-label='适应图表'
+          title='适应图表 (0)'
           disabled={view.scale <= MIN_SCALE}
           onClick={() => commit(FITTED)}
         >

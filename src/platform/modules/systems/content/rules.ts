@@ -4,7 +4,7 @@
 // in skills. This file has no imports beyond skills.ts, so Node scripts can load it directly.
 import { SKILL_FILE, nameProblem } from './skills.ts';
 
-// What "New" can make in a folder.
+// What "新建" can make in a folder.
 export type NewKind = 'document' | 'folder' | 'skill' | 'file';
 
 const depth = (path: string) => (path ? path.split('/').length : 0);

@@ -22,7 +22,7 @@ export type PaletteContext = {
 
 // One entry a module adds to a prototype's "…" menu (on its card and in its navigation).
 // `display` marks one that changes how the open prototype shows rather than the prototype itself: it appears only in
-// the prototype's own navigation menu, beside "Hide other files", with its keyboard `shortcut` if it has one.
+// the prototype's own navigation menu, beside "隐藏其他文件", with its keyboard `shortcut` if it has one.
 export type PrototypeAction = {
   label: string;
   icon: IconSvgElement;

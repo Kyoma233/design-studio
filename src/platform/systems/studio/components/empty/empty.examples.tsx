@@ -17,11 +17,11 @@ export const Default = () => (
       <EmptyMedia variant='icon'>
         <HugeiconsIcon icon={Layers01Icon} />
       </EmptyMedia>
-      <EmptyTitle>No prototypes yet</EmptyTitle>
-      <EmptyDescription>Prototypes your team makes will show up here.</EmptyDescription>
+      <EmptyTitle>暂无原型</EmptyTitle>
+      <EmptyDescription>你的团队创建的原型将显示在此处。</EmptyDescription>
     </EmptyHeader>
     <EmptyContent>
-      <Button size='sm'>New prototype</Button>
+      <Button size='sm'>新原型</Button>
     </EmptyContent>
   </Empty>
 );

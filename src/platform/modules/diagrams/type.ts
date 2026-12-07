@@ -7,7 +7,7 @@ export default defineFileType({
   inPrototype: true,
   inSystemContent: false,
   fallback: false,
-  label: 'Diagram',
+  label: '图表',
   identity: diagramIdentity,
   extensions: ['.mermaid', '.mmd'],
   language: 'mermaid',

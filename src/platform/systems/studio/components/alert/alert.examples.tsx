@@ -4,7 +4,7 @@ import { Archive02Icon } from '@hugeicons/core-free-icons';
 export const Info = () => (
   <Alert variant='info' role='note'>
     <HugeiconsIcon icon={Archive02Icon} />
-    <AlertTitle>This system is archived</AlertTitle>
+    <AlertTitle>此设计系统已存档</AlertTitle>
     <AlertDescription>Files are kept locally and excluded from deployment.</AlertDescription>
   </Alert>
 );

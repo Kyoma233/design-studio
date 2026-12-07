@@ -12,9 +12,9 @@ export const Default = () => (
     <Table>
       <TableHeader>
         <TableRow className='hover:bg-transparent'>
-          <TableHead>Prop</TableHead>
-          <TableHead>Type</TableHead>
-          <TableHead>Default</TableHead>
+          <TableHead>属性</TableHead>
+          <TableHead>类型</TableHead>
+          <TableHead>默认</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>

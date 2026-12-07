@@ -115,13 +115,13 @@ export default function MainNav({ sectionNav, phone, standalone }: MainNavProps)
         </RailLink>
       ));
   const settingsLink = import.meta.env.DEV && (
-    <RailLink to={'/settings' as never} label='Studio settings' active={pathname === '/settings'}>
+    <RailLink to={'/settings' as never} label='工作室设置' active={pathname === '/settings'}>
       <HugeiconsIcon icon={Settings01Icon} size={16} />
     </RailLink>
   );
   const menuButton = sectionNav && (
     <RailButton
-      label={`${sectionNav.open ? 'Hide' : 'Show'} navigation`}
+      label={`${sectionNav.open ? '隐藏' : '显示'}导航`}
       onClick={sectionNav.toggle}
       expanded={sectionNav.open}
     >
@@ -132,7 +132,7 @@ export default function MainNav({ sectionNav, phone, standalone }: MainNavProps)
     return phone && menuButton ? (
       <TooltipSide.Provider value='bottom'>
         <nav
-          aria-label='Main'
+          aria-label='主导航'
           data-testid='main-nav'
           className='flex h-12 shrink-0 items-center justify-end border-b border-sidebar-border bg-sidebar px-2 [&_button]:size-10'
         >
@@ -144,7 +144,7 @@ export default function MainNav({ sectionNav, phone, standalone }: MainNavProps)
     return (
       <TooltipSide.Provider value='bottom'>
         <nav
-          aria-label='Main'
+          aria-label='主导航'
           data-testid='main-nav'
           className='flex h-12 shrink-0 items-center gap-1 border-b border-sidebar-border bg-sidebar px-2 [&_a]:size-10 [&_button]:size-10'
         >
@@ -156,7 +156,7 @@ export default function MainNav({ sectionNav, phone, standalone }: MainNavProps)
             {moduleLinks('bottom')}
             {settingsLink}
           </div>
-          <RailButton label='Search' onClick={openPalette}>
+          <RailButton label='搜索' onClick={openPalette}>
             <HugeiconsIcon icon={Search01Icon} size={16} />
           </RailButton>
           {menuButton}
@@ -165,14 +165,14 @@ export default function MainNav({ sectionNav, phone, standalone }: MainNavProps)
     );
   return (
     <nav
-      aria-label='Main'
+      aria-label='主导航'
       data-testid='main-nav'
       className='flex w-12 shrink-0 flex-col items-center gap-1 border-r border-sidebar-border bg-sidebar py-3'
     >
       <RailLink to='/' label={APP_NAME} className='active:scale-95'>
         <Logo className='h-3.5 w-auto' />
       </RailLink>
-      <RailButton label='Search (⌘K)' onClick={openPalette}>
+      <RailButton label='搜索 (⌘K)' onClick={openPalette}>
         <HugeiconsIcon icon={Search01Icon} size={16} />
       </RailButton>
       <div className='h-2' />
@@ -184,7 +184,7 @@ export default function MainNav({ sectionNav, phone, standalone }: MainNavProps)
       <div className='mt-auto' />
       {sectionNav && (
         <RailButton
-          label={`${sectionNav.open ? 'Hide' : 'Show'} navigation (⌘;)`}
+          label={`${sectionNav.open ? '隐藏' : '显示'}导航 (⌘;)`}
           onClick={sectionNav.toggle}
           expanded={sectionNav.open}
         >

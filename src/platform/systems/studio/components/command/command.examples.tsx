@@ -24,8 +24,8 @@ export const Dialog = () => {
           <CommandList>
             <CommandEmpty>No results.</CommandEmpty>
             <CommandGroup heading='Pages'>
-              <CommandItem onSelect={() => setOpen(false)}>Prototypes</CommandItem>
-              <CommandItem onSelect={() => setOpen(false)}>Systems</CommandItem>
+              <CommandItem onSelect={() => setOpen(false)}>原型</CommandItem>
+              <CommandItem onSelect={() => setOpen(false)}>设计系统</CommandItem>
             </CommandGroup>
             <CommandSeparator />
             <CommandGroup heading='Settings'>

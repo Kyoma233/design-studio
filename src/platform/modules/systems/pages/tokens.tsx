@@ -73,7 +73,7 @@ export function TypographyTokens({ tokens }: Props) {
   return (
     <div className={styles.sections}>
       {families.length > 0 && (
-        <Section title='Font families'>
+        <Section title='字体族'>
           <div className={styles.families}>
             {families.map(t => (
               <FontFamily key={t.name} token={t} />
@@ -81,7 +81,7 @@ export function TypographyTokens({ tokens }: Props) {
           </div>
         </Section>
       )}
-      <Section title='Sizes'>
+      <Section title='尺寸'>
         <Lines>
           {sizes.map(t => (
             <TokenLine
@@ -92,15 +92,15 @@ export function TypographyTokens({ tokens }: Props) {
                   className={styles.typeSample}
                   style={{ fontSize: ref(t), lineHeight: `var(${t.name}--line-height, normal)` }}
                 >
-                  Quick brown fox
+                  敏捷的棕色狐狸
                 </span>
               }
             />
           ))}
         </Lines>
-        {sizes.length === 0 && <p className={styles.note}>This system does not declare font sizes in its theme.</p>}
+        {sizes.length === 0 && <p className={styles.note}>此设计系统的主题中未声明字体大小。</p>}
       </Section>
-      <Section title='Weights'>
+      <Section title='字重'>
         <Lines>
           {weights.map(t => (
             <TokenLine
@@ -114,10 +114,10 @@ export function TypographyTokens({ tokens }: Props) {
             />
           ))}
         </Lines>
-        {weights.length === 0 && <p className={styles.note}>This system does not declare font weights in its theme.</p>}
+        {weights.length === 0 && <p className={styles.note}>此设计系统的主题中未声明字体粗细。</p>}
       </Section>
       {rest.length > 0 && (
-        <Section title='Other'>
+        <Section title='其他'>
           <Lines>
             {rest.map(t => (
               <TokenLine key={t.name} token={t} />
@@ -154,7 +154,7 @@ export function ShadowTokens({ tokens }: Props) {
             token={t}
             sample={
               t.name.startsWith('--text-shadow') ? (
-                <span style={{ textShadow: ref(t) }}>Quick brown fox</span>
+                <span style={{ textShadow: ref(t) }}>敏捷的棕色狐狸</span>
               ) : (
                 <div
                   className={styles.shadowSample}
@@ -178,7 +178,7 @@ export function SpacingTokens({ tokens }: Props) {
   return (
     <div className={styles.sections}>
       {spacing.length > 0 && (
-        <Section title='Spacing'>
+        <Section title='间距'>
           <Lines>
             {spacing.map(t => (
               <TokenLine
@@ -191,8 +191,8 @@ export function SpacingTokens({ tokens }: Props) {
         </Section>
       )}
       {widths.length > 0 && (
-        <Section title='Container widths'>
-          <p className={styles.note}>Maximum widths for content and layouts, separate from the spacing scale.</p>
+        <Section title='容器宽度'>
+          <p className={styles.note}>内容与布局的最大宽度，独立于间距标尺。</p>
           <Lines>
             {widths.map(t => (
               <TokenLine key={t.name} token={t} />

@@ -2,10 +2,10 @@ import type { ModuleSpec } from '#studio/module';
 
 export default {
   id: 'onboarding',
-  label: 'Welcome',
+  label: '欢迎',
   version: '0.1.0',
   requires: '0.1.0',
-  description: 'A first-run welcome that helps people explore their studio and start their first prototype.',
+  description: '首次运行欢迎界面，帮助用户探索其工作室并开始制作第一个原型。',
   optional: true,
   settings: { group: 'team', order: 0 },
   lib: false,

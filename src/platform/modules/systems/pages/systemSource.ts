@@ -5,7 +5,7 @@ import { contentParts } from '@/platform/core/roots';
 
 function target(path: string) {
   const entry = Object.values(SYSTEM_SPECS).find(spec => path.startsWith(spec.dir));
-  if (!entry) throw new ClientError('unavailable', 'This system source is unavailable.');
+  if (!entry) throw new ClientError('unavailable', '此设计系统源不可用。');
   return { systemId: entry.studioId, path: path.slice(entry.dir.length) };
 }
 export async function systemSourceRequest<T>(

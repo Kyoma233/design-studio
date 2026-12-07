@@ -21,6 +21,6 @@ export const prototypeFileTreePolicy: FileTreePolicy = {
           }).create.available,
       )
       .map(type => ({ target: type.id, label: `New ${type.label.toLowerCase()}`, icon: type.icon })),
-    { target: 'folder', label: 'New folder', icon: FolderAddIcon },
+    { target: 'folder', label: '新建文件夹', icon: FolderAddIcon },
   ],
 };

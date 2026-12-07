@@ -105,9 +105,9 @@ function PropsTable({ props }: { props: PropDoc[] }) {
       <Table className='table-fixed text-[13px]'>
         <TableHeader>
           <TableRow className='bg-muted/50 hover:bg-muted/50'>
-            <TableHead className='w-[28%] px-3 text-xs text-muted-foreground'>Prop</TableHead>
-            <TableHead className='w-[52%] px-3 text-xs text-muted-foreground'>Type</TableHead>
-            <TableHead className='w-[20%] px-3 text-xs text-muted-foreground'>Default</TableHead>
+            <TableHead className='w-[28%] px-3 text-xs text-muted-foreground'>属性</TableHead>
+            <TableHead className='w-[52%] px-3 text-xs text-muted-foreground'>类型</TableHead>
+            <TableHead className='w-[20%] px-3 text-xs text-muted-foreground'>默认</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -135,7 +135,7 @@ function PropsTable({ props }: { props: PropDoc[] }) {
                   p.name
                 )}
                 {p.required && (
-                  <span className='text-destructive' title='Required'>
+                  <span className='text-destructive' title='必填'>
                     {' '}
                     *
                   </span>
@@ -214,7 +214,7 @@ export function ComponentDocPage({
       </div>
       {errors.length > 0 && (
         <div role='alert' className='space-y-2 rounded-md border border-border p-3 text-sm'>
-          <p>Some component files couldn't load.</p>
+          <p>部分组件文件无法加载。</p>
           {errors.map(error => (
             <p key={error} className='text-muted-foreground'>
               {error}
@@ -228,7 +228,7 @@ export function ComponentDocPage({
               void router.invalidate();
             }}
           >
-            Try again
+            重试
           </Button>
         </div>
       )}
@@ -243,16 +243,15 @@ export function ComponentDocPage({
       ) : (
         !doc && (
           <Note>
-            No page yet. Add <code>{stem}.md</code> next to the component to describe it and say when to use it.
+            暂无页面。在组件旁添加 <code>{stem}.md</code>，说明它是什么、什么时候使用。
           </Note>
         )
       )}
 
-      <Section title='Examples'>
+      <Section title='示例'>
         {!examples ? (
           <Note>
-            No examples yet. Add <code>{stem}.examples.tsx</code> next to the component: each export named with a
-            capital is one example.
+            暂无示例。在组件旁添加 <code>{stem}.examples.tsx</code>：每个首字母大写的导出就是一个示例。
           </Note>
         ) : (
           loaded.examples && (
@@ -279,7 +278,7 @@ export function ComponentDocPage({
                       size={14}
                       className='text-muted-foreground transition-transform group-not-data-panel-open:-rotate-90'
                     />
-                    Show code
+                    显示代码
                   </CollapsibleTrigger>
                   <CollapsibleContent className='mt-2'>
                     <CodeBlock>{loaded.source}</CodeBlock>
@@ -292,7 +291,7 @@ export function ComponentDocPage({
       </Section>
 
       {filePath && (
-        <Section title='Source'>
+        <Section title='源码'>
           <div className='flex items-start gap-3 rounded-lg border border-border p-4'>
             {/* The library icon belongs to a credit; a component from the team's own code shows only its file. */}
             {credited && (
@@ -339,7 +338,7 @@ export function ComponentDocPage({
                   rel='noreferrer'
                   className='ml-auto inline-flex items-center gap-1 text-sm underline underline-offset-4 hover:text-muted-foreground'
                 >
-                  Component docs <HugeiconsIcon icon={LinkSquare02Icon} aria-hidden='true' className='size-3.5' />
+                  组件文档 <HugeiconsIcon icon={LinkSquare02Icon} aria-hidden='true' className='size-3.5' />
                 </a>
               )}
               <p className='w-full break-all font-mono text-xs text-muted-foreground'>
@@ -362,7 +361,7 @@ export function ComponentDocPage({
                   size={16}
                   className='text-muted-foreground transition-transform group-not-data-panel-open:-rotate-90'
                 />
-                <span className='text-lg font-semibold tracking-tight'>Props</span>
+                <span className='text-lg font-semibold tracking-tight'>属性</span>
                 <span className='text-xs text-muted-foreground'>
                   {loaded.props.length} {loaded.props.length === 1 ? 'component' : 'components'} · {propCount}{' '}
                   {propCount === 1 ? 'prop' : 'props'}
@@ -377,9 +376,9 @@ export function ComponentDocPage({
                     {c.props.length > 0 && <PropsTable props={c.props} />}
                     <p className={`text-sm text-muted-foreground ${c.props.length > 0 ? 'mt-2' : ''}`}>
                       {c.props.length === 0 && !c.native
-                        ? 'No props.'
+                        ? '无属性。'
                         : c.native
-                          ? `${c.props.length ? 'Also accepts' : 'Accepts'} every native attribute of the element it renders.`
+                          ? `${c.props.length ? '还接受' : 'Accepts'} every native attribute of the element it renders.`
                           : null}
                     </p>
                   </div>

@@ -31,7 +31,7 @@ test('settings restart ends with a recoverable error instead of remaining disabl
       pause: async () => {},
       request: async () => ({ runtimeId: 'old', restarting: false }),
     }),
-    /settings were saved.*not finished restarting/,
+    /设置已保存.*尚未完成重启/,
   );
 });
 

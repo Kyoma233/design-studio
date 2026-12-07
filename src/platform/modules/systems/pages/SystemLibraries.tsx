@@ -10,18 +10,16 @@ export default function SystemLibraries({ system, label }: { system: string; lab
   const libraries = inventory?.libraries ?? [];
   return (
     <>
-      <PageHeader title='Libraries' description={`The sources and tools behind ${label}.`} />
+      <PageHeader title='库' description={`The sources and tools behind ${label}.`} />
       {!libraries.length && (
         <div className='rounded-xl border border-border bg-muted/40 p-6'>
           <HugeiconsIcon icon={LibraryIcon} aria-hidden='true' className='mb-3 size-5 text-muted-foreground' />
-          <h2 className='font-medium'>No libraries added yet</h2>
-          <p className='mt-2 text-sm text-muted-foreground'>
-            Ask your agent to add a library when your system needs more capabilities.
-          </p>
+          <h2 className='font-medium'>暂无已添加的库</h2>
+          <p className='mt-2 text-sm text-muted-foreground'>当你的系统需要更多功能时，请让智能体添加一个库。</p>
         </div>
       )}
       {libraries.length > 0 && (
-        <ul aria-label='System libraries' className='space-y-3'>
+        <ul aria-label='设计系统库' className='space-y-3'>
           {libraries.map(library => {
             const icon = library.assets?.includes('icons')
               ? SmileIcon
@@ -47,13 +45,13 @@ export default function SystemLibraries({ system, label }: { system: string; lab
                       <h2 className='text-sm font-semibold'>{library.label}</h2>
                       {(library.version || library.kind === 'package') && (
                         <span className='text-xs text-muted-foreground'>
-                          {library.version ? `v${library.version}` : 'Not installed'}
+                          {library.version ? `v${library.version}` : '未安装'}
                         </span>
                       )}
                     </div>
                     {library.kind === 'package' && !library.version && (
                       <p role='status' className='mt-1 text-xs text-muted-foreground'>
-                        Ask your agent to install this dependency.
+                        请让智能体安装此依赖项。
                       </p>
                     )}
                     <p className='mt-1 text-sm text-muted-foreground'>{library.description}</p>
@@ -64,7 +62,7 @@ export default function SystemLibraries({ system, label }: { system: string; lab
                         to={`${systemPath(system)}/typography` as never}
                         className='underline underline-offset-4 hover:text-muted-foreground'
                       >
-                        Typography
+                        字体排印
                       </Link>
                     )}
                     {library.assets?.map(asset => (
@@ -95,7 +93,7 @@ export default function SystemLibraries({ system, label }: { system: string; lab
                       aria-label={`${library.label} documentation`}
                       className='inline-flex items-center gap-1 underline underline-offset-4 hover:text-muted-foreground'
                     >
-                      Docs <HugeiconsIcon icon={LinkSquare02Icon} aria-hidden='true' className='size-3.5' />
+                      文档 <HugeiconsIcon icon={LinkSquare02Icon} aria-hidden='true' className='size-3.5' />
                     </a>
                   </div>
                 </div>

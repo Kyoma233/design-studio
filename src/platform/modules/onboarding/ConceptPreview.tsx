@@ -6,57 +6,55 @@ import { ArtifactSketch, SystemSketch, StorySketch, ScopeDiagram } from './Illus
 
 const systemParts = [
   {
-    title: 'Theme & components',
+    title: '主题与组件',
     kind: 'toolkit',
-    description: 'Start with an available system, or ask your agent to bring in your team’s components and theme.',
+    description: '从一个可用的系统开始，或让你的智能体引入你团队的组件和主题。',
   },
   {
-    title: 'Context',
+    title: '上下文',
     kind: 'context',
-    description: 'Give your agent product knowledge and design principles so its decisions fit your audience.',
+    description: '向你的智能体提供产品知识和设计原则，使其决策更符合你的受众。',
   },
-  { title: 'Skills', kind: 'skills', description: 'Skills teach your agent how to do repeatable tasks.' },
+  { title: '技能', kind: 'skills', description: '技能可指导你的智能体执行可重复任务。' },
 ];
 const artifacts = [
   {
     module: 'diagrams',
-    title: 'Diagram',
+    title: '图表',
     kind: 'diagrams',
-    description: 'Map a journey or decision flow with your agent.',
+    description: '使用你的智能体规划流程或决策路径。',
   },
   {
     module: 'view',
-    title: 'Lo-fi wireframe',
+    title: '低保真线框图',
     kind: 'lofi',
-    description: 'Explore layout and navigation with a simple wireframe.',
+    description: '通过一个简单的线框图探索布局和导航。',
   },
   {
     module: 'view',
-    title: 'Hi-fi prototype',
+    title: '高保真原型',
     kind: 'view',
-    description: 'Try the interactions, then refine them with your agent.',
+    description: '请尝试这些交互，然后用你的智能体对其进行优化。',
   },
   {
     module: 'canvas',
-    title: 'Canvas',
+    title: '画布',
     kind: 'canvas',
-    description: 'Arrange screens, flows, and notes to connect your ideas.',
+    description: '排列屏幕、流程和笔记，将你的想法连接起来。',
   },
 ].filter(type => CONFIG.modules[type.module] === true);
 const collaboration = [
   {
-    title: 'Share the source',
+    title: '分享源代码',
     kind: 'source',
-    description:
-      'Share the repository so teammates and their agents can adapt the code and continue the work with its context.',
+    description: '分享仓库，以便团队成员及其智能体可以调整代码，并基于其上下文继续工作。',
   },
   ...(CONFIG.modules.contributors
     ? [
         {
-          title: 'Contributor permissions',
+          title: '协作者权限',
           kind: 'permissions',
-          description:
-            'In Team mode, each contributor’s agent keeps work scoped to their own prototypes by default. Admins can grant broader editing permissions.',
+          description: '在团队模式下，每位协作者的智能体默认仅处理其专属的原型。管理员可授予更广泛的编辑权限。',
         },
       ]
     : []),
@@ -109,16 +107,12 @@ function ConceptPreview({
   );
 }
 export const SystemPreview = () => (
-  <ConceptPreview choices={systemParts} label='Explore the parts of a system' id='onboarding-system-preview' system />
+  <ConceptPreview choices={systemParts} label='探索系统的组成部分' id='onboarding-system-preview' system />
 );
 export const ArtifactPreview = () => (
-  <ConceptPreview choices={artifacts} label='Explore prototype artifacts' id='onboarding-artifact-preview' />
+  <ConceptPreview choices={artifacts} label='浏览原型中的制品' id='onboarding-artifact-preview' />
 );
 
 export const CollaborationPreview = () => (
-  <ConceptPreview
-    choices={collaboration}
-    label='Explore ways to build together'
-    id='onboarding-collaboration-preview'
-  />
+  <ConceptPreview choices={collaboration} label='探索协同构建的方式' id='onboarding-collaboration-preview' />
 );

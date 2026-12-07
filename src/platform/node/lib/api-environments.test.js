@@ -44,7 +44,7 @@ test('Node-safe public entries load and perform representative work in a fresh N
     const entries = ${JSON.stringify(entries)};
     for (const entry of entries) await import('#studio/' + entry);
     const { defineFileType, markdownFileType } = await import('#studio/files');
-    assert.equal(defineFileType(markdownFileType).label, 'Document');
+    assert.equal(defineFileType(markdownFileType).label, '文档');
     const { digestText, initialLifecycle } = await import('#studio/lifecycle');
     assert.equal((await digestText('evidence')).length, 64);
     assert.ok(initialLifecycle);

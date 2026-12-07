@@ -18,9 +18,9 @@ import { ColorModeContext, usePhone, type ColorPreference } from '@/platform/app
 
 // Appearance: Studio follows the device unless you pick light or dark here.
 const APPEARANCE: { preference: ColorPreference; label: string; keywords: string }[] = [
-  { preference: 'system', label: 'Match device appearance', keywords: 'system automatic' },
-  { preference: 'light', label: 'Light mode', keywords: 'bright' },
-  { preference: 'dark', label: 'Dark mode', keywords: 'night' },
+  { preference: 'system', label: '匹配设备外观', keywords: 'system automatic' },
+  { preference: 'light', label: '浅色模式', keywords: 'bright' },
+  { preference: 'dark', label: '深色模式', keywords: 'night' },
 ];
 
 const rootApi = getRouteApi('__root__');
@@ -80,20 +80,20 @@ export default function CommandPaletteDialog({
   };
   const palette = (
     <Command className={phone ? 'min-h-0 flex-1 rounded-none!' : undefined}>
-      <CommandInput placeholder='Search the studio' />
+      <CommandInput placeholder='搜索工作室内容' />
       <CommandList>
-        <CommandEmpty>No results found.</CommandEmpty>
+        <CommandEmpty>未找到结果。</CommandEmpty>
 
-        <CommandGroup heading='Places'>
+        <CommandGroup heading='位置'>
           <CommandItem value='home overview' disabled={onHome} onSelect={() => go({ to: '/' })}>
-            Home
+            首页
           </CommandItem>
           {import.meta.env.DEV && (
             <CommandItem
               value='studio settings configuration modules contributors admins'
               onSelect={() => go({ to: '/settings' } as never)}
             >
-              Studio settings
+              工作室设置
             </CommandItem>
           )}
           {moduleApps.map(({ spec, app }) => app.places && <app.places key={spec.id} {...context} />)}
@@ -110,7 +110,7 @@ export default function CommandPaletteDialog({
               ),
           )}
 
-        <CommandGroup heading='Appearance'>
+        <CommandGroup heading='外观'>
           {APPEARANCE.map(option => (
             <CommandItem
               key={option.preference}
@@ -123,7 +123,7 @@ export default function CommandPaletteDialog({
             >
               {option.label}
               {preference === option.preference && (
-                <span className='ml-auto shrink-0 text-xs text-muted-foreground'>Current</span>
+                <span className='ml-auto shrink-0 text-xs text-muted-foreground'>当前</span>
               )}
             </CommandItem>
           ))}

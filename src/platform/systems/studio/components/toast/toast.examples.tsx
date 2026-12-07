@@ -2,7 +2,7 @@ import { Button } from '@/platform/systems/studio/components/button';
 import { toast } from '@/platform/systems/studio/components/toast';
 
 export const Message = () => (
-  <Button variant='outline' onClick={() => toast.add({ title: 'Link copied' })}>
+  <Button variant='outline' onClick={() => toast.add({ title: '链接已复制' })}>
     Message
   </Button>
 );

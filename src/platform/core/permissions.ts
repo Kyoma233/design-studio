@@ -45,8 +45,8 @@ export const canChange = (policy: Policy, subject: Subject) => canOwn(policy, su
 export function whyNot(policy: Policy, me: string | null): string {
   if (policy === 'none') return "This can't be changed from the app.";
   if (!me) return "You're not set up as a contributor yet. Ask your agent to add you.";
-  if (policy === 'maintainers') return 'Only its maintainers can change it.';
-  return 'This prototype belongs to someone else. You can change only your own.';
+  if (policy === 'maintainers') return '只有维护者可以修改。';
+  return '此原型属于其他人。你只能更改自己的原型。';
 }
 
 import { studioRole as roleOf, type StudioConfig } from './config.ts';

@@ -118,7 +118,7 @@ export async function revealInFinder(p: PrototypeInfo, file: string) {
 export const preloadIdentity = () =>
   (meRequest ??= fetch('/__studio/me')
     .then(r => {
-      if (!r.ok) throw new Error('Identity unavailable');
+      if (!r.ok) throw new Error('身份不可用');
       return r.json() as Promise<Who>;
     })
     .catch(() => ({ key: null, name: null }))
@@ -257,8 +257,7 @@ export async function writeSource(p: PrototypeInfo, path: string, content: strin
 type PrototypeMutationResult = { contributor: string; prototype: string; prototypeId: ResourceId; manifest: Manifest };
 function prototypeResult(reply: PrototypeMutationResult, contributor: string) {
   const proto = findPrototype(reply.manifest, contributor, reply.prototype);
-  if (!proto?.studioId)
-    throw new ClientError('invalid_response', 'Studio mutation reply is missing the prototype identity.');
+  if (!proto?.studioId) throw new ClientError('invalid_response', '工作室变更回复缺少原型标识。');
   return { ...reply, contributor, prototypeId: resourceId(proto.studioId) };
 }
 

@@ -27,14 +27,13 @@ export default function DocumentationEditor({ path }: { path: string }) {
       title={`Return to rendered view (${shortcutLabel('source')})`}
       onClick={() => navigate({ to: '.', search: ((previous: object) => ({ ...previous, mode: undefined })) as never })}
     >
-      Done
+      完成
     </Button>
   );
   return (
     <div className='flex h-full min-h-0 flex-col'>
       <p className='shrink-0 border-b border-border bg-muted px-4 py-2 text-xs text-muted-foreground'>
-        Shared platform documentation. Changes affect the studio and may also change its Manual chapter. Source access
-        follows your contributor permissions.
+        共享平台文档。更改会影响工作室，并可能更改其《手册》章节。源访问权限遵循你的协作者权限设置。
       </p>
       <SourceEditor key={path} language='markdown' source={source} actions={done} />
     </div>

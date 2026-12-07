@@ -32,7 +32,7 @@ export default function DiagramEmbed({ proto, item, width, height }: EmbedProps)
         <Diagram {...loaded} compact />
       ) : (
         <p role={error ? 'alert' : 'status'} className='p-4 text-xs text-muted-foreground'>
-          {error ? 'This diagram could not load. Open it to inspect its source.' : 'Loading diagram…'}
+          {error ? '此图表无法加载。请打开它以检查其来源。' : '正在加载图表…'}
         </p>
       )}
     </div>

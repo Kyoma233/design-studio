@@ -95,10 +95,10 @@ export default function MarkdownPage({
       </ErrorBoundary>
       {file && (freshness(lifecycle) === 'stale' || lifecycle.detail) && (
         <p role='status' className='absolute inset-x-0 bottom-0 bg-background p-3 text-sm'>
-          {freshness(lifecycle) === 'stale' ? 'This document is out of date. ' : ''}
+          {freshness(lifecycle) === 'stale' ? '此文档已过时。 ' : ''}
           {lifecycle.phase === 'error'
-            ? 'The latest changes could not render. Give the error to your agent.'
-            : lifecycle.detail || 'Updating document…'}
+            ? '最新更改无法渲染。请将错误信息告知你的智能体。'
+            : lifecycle.detail || '正在更新文档…'}
         </p>
       )}
     </div>

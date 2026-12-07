@@ -101,7 +101,7 @@ function FittedCanvas({ proto, item, width, height, loadingStartedAt }: EmbedPro
   if (error || (text !== undefined && !scene))
     return (
       <p role='alert' className='p-4 text-sm'>
-        This canvas could not load. Open it to inspect its source.
+        此画布无法加载。请打开它以检查其来源。
       </p>
     );
   return (

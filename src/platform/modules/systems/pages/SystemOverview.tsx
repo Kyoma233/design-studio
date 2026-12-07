@@ -39,8 +39,8 @@ export default function SystemOverview({
   const platform = system === PLATFORM_ID;
   const spec = SYSTEM_SPECS[system];
   const guidance = [
-    { id: 'context', label: 'Context documents' },
-    { id: 'skills', label: 'Skills' },
+    { id: 'context', label: '上下文文档' },
+    { id: 'skills', label: '技能' },
   ].map(section => {
     const proto = manifest.systemContent.find(proto => proto.id === contentId(system, section.id));
     const artifacts =
@@ -56,7 +56,7 @@ export default function SystemOverview({
   if (blank && spec.status === 'active' && import.meta.env.DEV)
     return (
       <>
-        <PageHeader title={sys.label} description='This system is empty. Choose how you want to build it.' />
+        <PageHeader title={sys.label} description='此设计系统为空。请选择你希望构建它的方式。' />
         <SystemReferenceNotice system={system} />
         <SystemSetup key={system} system={system} label={sys.label} />
       </>
@@ -69,13 +69,13 @@ export default function SystemOverview({
       {spec.status === 'archived' && (
         <Alert variant='info' role='note' className='mb-6 p-4'>
           <HugeiconsIcon icon={Archive02Icon} />
-          <AlertTitle>This system is archived</AlertTitle>
+          <AlertTitle>此设计系统已存档</AlertTitle>
           <AlertDescription>
-            Files are kept locally and excluded from deployment. Choose Restore from the system menu to use it again.
+            文件会保存在本地，并且不会包含在部署中。从系统菜单中选择“恢复”即可再次使用。
           </AlertDescription>
         </Alert>
       )}
-      {platform && <p className='mb-6 text-[13px] text-muted-foreground'>Required application system</p>}
+      {platform && <p className='mb-6 text-[13px] text-muted-foreground'>必填的应用设计系统</p>}
       {sys.overview?.starter && <SystemStarterNotice label={sys.label} />}
       {!platform &&
         spec.status === 'active' &&
@@ -83,7 +83,7 @@ export default function SystemOverview({
         !sys.overview?.curation &&
         !sys.overview?.starter && (
           <details className='mb-6'>
-            <summary className='cursor-pointer text-sm font-medium'>Curate or bring in a system</summary>
+            <summary className='cursor-pointer text-sm font-medium'>挑选或引入设计系统</summary>
             <div className='mt-4'>
               <SystemSetup system={system} label={sys.label} />
             </div>
@@ -96,26 +96,24 @@ export default function SystemOverview({
           aria-labelledby='system-guidance'
         >
           <h2 id='system-guidance' className={sectionHeading}>
-            Instructions
+            说明
           </h2>
           <Metrics items={guidance.map(section => ({ label: section.label, count: section.artifacts.length }))} />
           {sys.overview?.guidance ? (
             <p className='text-sm leading-6 text-foreground/80'>{sys.overview.guidance}</p>
           ) : (
-            !guidanceCount && (
-              <p className='text-sm leading-6 text-foreground/80'>No system instructions have been added yet.</p>
-            )
+            !guidanceCount && <p className='text-sm leading-6 text-foreground/80'>尚未添加任何系统说明。</p>
           )}
         </section>
         <section className='min-w-0 rounded-xl border border-border/50 bg-muted/40 p-6' aria-labelledby='system-code'>
           <h2 id='system-code' className={sectionHeading}>
-            Toolkit
+            工具箱
           </h2>
           <Metrics
             items={[
-              { label: 'Components', count: components.length },
-              { label: 'Theme tokens', count: new Set(tokens.map(token => token.name)).size },
-              { label: 'Local assets', count: systemAssets(system).length },
+              { label: '组件', count: components.length },
+              { label: '主题令牌', count: new Set(tokens.map(token => token.name)).size },
+              { label: '本地资源', count: systemAssets(system).length },
             ]}
           />
           {sys.overview?.code && <p className='text-sm leading-6 text-foreground/80'>{sys.overview.code}</p>}
@@ -128,15 +126,14 @@ export default function SystemOverview({
       <section className='rounded-xl border border-border/50 bg-muted/40 p-6' aria-labelledby='system-usage'>
         <div className='min-w-0'>
           <h2 id='system-usage' className={sectionHeading}>
-            Where it’s used
+            使用位置
           </h2>
-          {!platform && <Metrics items={[{ label: 'Active prototypes', count: usage.count }]} />}
+          {!platform && <Metrics items={[{ label: '活动原型', count: usage.count }]} />}
         </div>
         <div className='min-w-0'>
           {platform ? (
             <p className='text-sm leading-6 text-foreground/80'>
-              Studio’s navigation, menus, editors, and documentation use this system. It is maintained with platform
-              releases and is unavailable as a prototype system.
+              工作室的导航、菜单、编辑器和文档均使用此系统。该系统随平台版本一同维护，无法作为原型系统使用。
             </p>
           ) : usage.count ? (
             <>
@@ -159,7 +156,7 @@ export default function SystemOverview({
                 search={{ system } as never}
                 className='mt-3 inline-flex items-center gap-1 text-sm hover:underline'
               >
-                View prototypes using this system
+                查看使用此设计系统的原型
                 <HugeiconsIcon icon={ArrowUpRight01Icon} aria-hidden className='size-3.5' />
               </Link>
             </>

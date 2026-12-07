@@ -13,6 +13,6 @@ export const Vertical = () => (
   <div className='flex h-5 items-center gap-3 text-sm'>
     <span>Docs</span>
     <Separator orientation='vertical' />
-    <span>Source</span>
+    <span>源码</span>
   </div>
 );

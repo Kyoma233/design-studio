@@ -48,28 +48,28 @@ export default function RenamePrototypeDialog({ proto, open, onOpenChange }: Pro
         {/* key: reset the fields to the saved values each time it opens */}
         <form key={String(open)} action={save} className='grid gap-4'>
           <DialogHeader>
-            <DialogTitle>Rename prototype</DialogTitle>
+            <DialogTitle>重命名原型</DialogTitle>
             <DialogDescription>
               {policyFor(proto.contributorKey, MODULES) !== 'owner'
-                ? 'Its link stays the same when its title changes.'
-                : 'A new title renames the folder, so the link changes.'}
+                ? '当标题更改时，其链接保持不变。'
+                : '新标题会重命名文件夹，因此链接也会改变。'}
             </DialogDescription>
           </DialogHeader>
           <label className='grid gap-1.5 text-sm font-medium'>
-            Title
+            标题
             <Input name='title' defaultValue={proto.title} required autoFocus />
           </label>
           {(proto.contributor || proto.created) && (
             <dl className='grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm text-muted-foreground'>
               {proto.contributor && (
                 <>
-                  <dt>Contributor</dt>
+                  <dt>协作者</dt>
                   <dd>{proto.contributor}</dd>
                 </>
               )}
               {proto.created && (
                 <>
-                  <dt>Created</dt>
+                  <dt>已创建</dt>
                   <dd>{formatDate(proto.created)}</dd>
                 </>
               )}
@@ -82,10 +82,10 @@ export default function RenamePrototypeDialog({ proto, open, onOpenChange }: Pro
           )}
           <DialogFooter>
             <Button type='button' variant='outline' onClick={() => onOpenChange(false)}>
-              Cancel
+              取消
             </Button>
             <Button type='submit' disabled={saving}>
-              {saving ? 'Renaming' : 'Rename'}
+              {saving ? 'Renaming' : '重命名'}
             </Button>
           </DialogFooter>
         </form>

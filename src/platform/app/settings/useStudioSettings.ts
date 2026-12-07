@@ -26,7 +26,7 @@ type Snapshot = {
   restarting: boolean;
 };
 
-export function useStudioSettings(fields: readonly (keyof StudioConfig)[], successTitle = 'Settings saved') {
+export function useStudioSettings(fields: readonly (keyof StudioConfig)[], successTitle = '设置已保存') {
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const [draft, setDraft] = useState<StudioConfig | null>(null);
   const [error, setError] = useState('');
@@ -62,7 +62,7 @@ export function useStudioSettings(fields: readonly (keyof StudioConfig)[], succe
       } else setRestartFrom(null);
     } catch (cause) {
       finishSettingsTransition();
-      setError(cause instanceof Error ? cause.message : 'Settings could not load.');
+      setError(cause instanceof Error ? cause.message : '无法加载设置。');
     }
   }
   useEffect(() => {
@@ -77,9 +77,7 @@ export function useStudioSettings(fields: readonly (keyof StudioConfig)[], succe
         if (controller.signal.aborted) return;
         setRestartFrom(null);
         finishSettingsTransition();
-        setError(
-          cause instanceof Error ? cause.message : 'The studio could not restart. Reload settings to check again.',
-        );
+        setError(cause instanceof Error ? cause.message : '工作室无法重启。请重新加载设置以再次检查。');
       });
     return () => controller.abort();
   }, [restartFrom]);
@@ -115,7 +113,7 @@ export function useStudioSettings(fields: readonly (keyof StudioConfig)[], succe
       }
     } catch (cause) {
       setConflict(cause instanceof ClientError && cause.status === 409);
-      setError(cause instanceof Error ? cause.message : 'Settings could not save.');
+      setError(cause instanceof Error ? cause.message : '无法保存设置。');
     } finally {
       setSaving(false);
     }

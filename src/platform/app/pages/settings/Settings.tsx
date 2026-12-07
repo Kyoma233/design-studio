@@ -28,10 +28,10 @@ import { useStudioSettings } from '@/platform/app/settings/useStudioSettings';
 // Presentation groups do not change ownership or availability. A module names its group and place in module.ts
 // (`settings`); modules without one are listed under Other modules.
 const moduleGroups = [
-  { id: 'prototyping', title: 'Prototype tools' },
-  { id: 'systems', title: 'System resources' },
-  { id: 'team', title: 'Studio & team' },
-  { id: 'extensions', title: 'Other modules' },
+  { id: 'prototyping', title: '原型工具' },
+  { id: 'systems', title: '设计系统资源' },
+  { id: 'team', title: '工作室与团队' },
+  { id: 'extensions', title: '其他模块' },
 ];
 
 const fields = ['name', 'tagline', 'usage', 'defaultSystem', 'assetLimitKB', 'modules', 'admins'] as const;
@@ -82,14 +82,14 @@ export default function Settings() {
     <main className='mx-auto w-full max-w-3xl shrink-0 space-y-6 px-4 py-8 sm:px-8 sm:py-10'>
       <header className='space-y-2'>
         <div className='flex flex-wrap items-center justify-between gap-3'>
-          <h1 className='text-2xl font-semibold tracking-tight'>Studio settings</h1>
+          <h1 className='text-2xl font-semibold tracking-tight'>工作室设置</h1>
           {snapshot && (
             <Badge variant='secondary'>
-              {snapshot.role === 'admin' ? 'Admin' : snapshot.role === 'contributor' ? 'Contributor' : 'Not registered'}
+              {snapshot.role === 'admin' ? '管理员' : snapshot.role === 'contributor' ? '协作者' : '未注册'}
             </Badge>
           )}
         </div>
-        <p className='text-sm text-muted-foreground'>Configure your studio and choose its capabilities.</p>
+        <p className='text-sm text-muted-foreground'>配置你的工作室并选择其功能。</p>
       </header>
       {error && (
         <Alert variant='destructive' className='space-y-3 p-4'>
@@ -97,17 +97,17 @@ export default function Settings() {
           <Button
             variant='outline'
             onClick={() => {
-              if (!dirty || window.confirm('Discard unsaved settings and reload?')) void load();
+              if (!dirty || window.confirm('要放弃未保存的设置并重新加载吗？')) void load();
             }}
           >
-            Reload settings
+            重新加载设置
           </Button>
         </Alert>
       )}
       {!snapshot || !draft ? (
         !error && (
           <p role='status' className='text-sm text-muted-foreground'>
-            Loading settings
+            正在加载设置
           </p>
         )
       ) : (
@@ -115,8 +115,8 @@ export default function Settings() {
           {!editable && (
             <Alert role='note' className='p-4'>
               {snapshot.role
-                ? 'You can view these settings. An Admin can change them.'
-                : 'Ask your agent to register your contributor identity before editing settings.'}
+                ? '你可以查看这些设置。管理员可以更改这些设置。'
+                : '在编辑设置前，请让你的智能体注册你的协作者身份。'}
             </Alert>
           )}
           <form
@@ -132,16 +132,16 @@ export default function Settings() {
                 <AlertDescription>
                   Manage your team’s studio and system assignments on the{' '}
                   <Link to={'/contributors' as never} className='underline underline-offset-4'>
-                    Contributors page
+                    协作者页面
                   </Link>
                   .
                 </AlertDescription>
               </Alert>
             )}
-            <Section id='general' title='General' description='The shared identity and defaults for your studio.'>
+            <Section id='general' title='常规' description='你工作室的共享标识和默认设置。'>
               <fieldset disabled={disabled} className='grid gap-5'>
                 <div className='space-y-2'>
-                  <Label htmlFor='studio-name'>Studio name</Label>
+                  <Label htmlFor='studio-name'>工作室名称</Label>
                   <Input
                     id='studio-name'
                     value={draft.name}
@@ -150,7 +150,7 @@ export default function Settings() {
                   />
                 </div>
                 <div className='space-y-2'>
-                  <Label htmlFor='studio-tagline'>Tagline</Label>
+                  <Label htmlFor='studio-tagline'>标语</Label>
                   <Input
                     id='studio-tagline'
                     aria-describedby='tagline-description'
@@ -159,15 +159,15 @@ export default function Settings() {
                     onChange={event => update({ tagline: event.target.value })}
                   />
                   <p id='tagline-description' className='text-xs text-muted-foreground'>
-                    An optional introduction on the published Home. Up to 140 characters.
+                    可选的已发布主页简介。最多 140 个字符。
                   </p>
                 </div>
                 <div className='space-y-2'>
-                  <Label htmlFor='studio-use'>Studio use</Label>
+                  <Label htmlFor='studio-use'>工作室用途</Label>
                   <Select
                     items={[
-                      { value: 'personal', label: 'Personal' },
-                      { value: 'team', label: 'Team' },
+                      { value: 'personal', label: '个人' },
+                      { value: 'team', label: '团队' },
                     ]}
                     value={draft.usage}
                     disabled={disabled}
@@ -188,25 +188,23 @@ export default function Settings() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value='personal'>Personal</SelectItem>
+                      <SelectItem value='personal'>个人</SelectItem>
                       <SelectItem
                         value='team'
                         disabled={!snapshot.modules.some(module => module.id === 'contributors')}
                       >
-                        Team
+                        团队
                       </SelectItem>
                     </SelectContent>
                   </Select>
                   <p id='usage-description' className='text-xs text-muted-foreground'>
                     {draft.usage === 'personal'
-                      ? 'You have full access to your studio.'
-                      : 'Contributors work within their assigned scopes. Admins manage the studio.'}
+                      ? '你对工作室拥有完整访问权限。'
+                      : '协作者在其分配的范围内工作。管理员管理工作室。'}
                   </p>
                   {draft.usage === 'team' && snapshot.config.usage === 'personal' && (
                     <p className='text-xs text-muted-foreground'>
-                      {snapshot.config.admins?.length
-                        ? 'Your existing Admins stay assigned.'
-                        : 'You’ll become the first Admin.'}
+                      {snapshot.config.admins?.length ? '你现有的管理员保持不变。' : '你将成为首位管理员。'}
                     </p>
                   )}
                   {!snapshot.modules.some(module => module.id === 'contributors') && (
@@ -216,7 +214,7 @@ export default function Settings() {
                   )}
                 </div>
                 <div className='space-y-2'>
-                  <Label htmlFor='default-system'>Default design system</Label>
+                  <Label htmlFor='default-system'>默认设计系统</Label>
                   <Select
                     items={snapshot.systems
                       .filter(system => system.status === 'active')
@@ -241,11 +239,11 @@ export default function Settings() {
                     </SelectContent>
                   </Select>
                   <p id='system-description' className='text-xs text-muted-foreground'>
-                    Existing prototypes keep their current system when you change this default.
+                    当你更改此默认设置时，现有原型会保留其当前系统。
                   </p>
                 </div>
                 <div className='space-y-2'>
-                  <Label htmlFor='asset-limit'>Largest file size (KB)</Label>
+                  <Label htmlFor='asset-limit'>单个文件大小上限（KB）</Label>
                   <Input
                     id='asset-limit'
                     type='number'
@@ -257,24 +255,20 @@ export default function Settings() {
                     onChange={event => update({ assetLimitKB: event.target.valueAsNumber })}
                   />
                   <p id='asset-limit-description' className='text-xs text-muted-foreground'>
-                    Commits and CI block larger files, which make every clone slower. New studios start at{' '}
-                    {ASSET_LIMIT_KB} KB. For video and other large media, see{' '}
+                    提交与 CI 会阻止过大的文件，它们会拖慢每一次克隆。新工作室默认从 {ASSET_LIMIT_KB} KB
+                    起步。视频等大文件请参阅{' '}
                     <Link
                       to={'/documentation/context/platform.core/context/assets#large-files' as never}
                       className='underline underline-offset-4'
                     >
-                      Large files
+                      大文件
                     </Link>
                     .
                   </p>
                 </div>
               </fieldset>
             </Section>
-            <Section
-              id='modules'
-              title='Modules'
-              description='Turn optional capabilities on or off. Disabling a module keeps its files and content.'
-            >
+            <Section id='modules' title='模块' description='开启或关闭可选功能。禁用模块会保留其文件和内容。'>
               <div className='space-y-10'>
                 {moduleGroups.map(group => {
                   const modules =
@@ -304,9 +298,7 @@ export default function Settings() {
                                 </Label>
                                 {(!module.optional || (module.id === 'contributors' && draft.usage === 'team')) && (
                                   <Badge variant='secondary' className='text-xs font-normal'>
-                                    {module.id === 'contributors' && draft.usage === 'team'
-                                      ? 'Required for teams'
-                                      : 'Required'}
+                                    {module.id === 'contributors' && draft.usage === 'team' ? '团队模式必填' : '必填'}
                                   </Badge>
                                 )}
                               </div>
@@ -316,9 +308,7 @@ export default function Settings() {
                               >
                                 {module.description}
                               </p>
-                              {!module.compatible && (
-                                <p className='mt-1 text-sm text-destructive'>Incompatible with this platform</p>
-                              )}
+                              {!module.compatible && <p className='mt-1 text-sm text-destructive'>与此平台不兼容</p>}
                             </div>
                             <Switch
                               id={`module-${module.id}`}
@@ -346,23 +336,23 @@ export default function Settings() {
             {editable && (
               <div className='space-y-3'>
                 <p className='text-xs text-muted-foreground'>
-                  Changes save locally.{draft.usage === 'team' && ' Share them with your team through Git.'}
+                  Changes save locally.{draft.usage === 'team' && ' 通过 Git 与团队共享。'}
                 </p>
                 {adminProblems(
                   draft,
                   snapshot.contributors.map(person => person.key),
                 ).length > 0 && (
                   <p role='alert' className='text-sm text-destructive'>
-                    Team use requires at least one registered Admin.
+                    团队使用至少需要一名已注册的管理员。
                   </p>
                 )}
                 <div className='flex flex-wrap items-center justify-between gap-3'>
                   <p role='status' className='text-sm text-muted-foreground'>
                     {restarting
-                      ? 'Restarting the studio'
+                      ? '正在重启工作室'
                       : dirty
-                        ? 'Unsaved changes. Saving restarts the studio.'
-                        : 'Your settings are up to date.'}
+                        ? '未保存的更改。保存后将重启工作室。'
+                        : '你的设置已是最新。'}
                   </p>
                   <div className='flex gap-2'>
                     <Button
@@ -373,7 +363,7 @@ export default function Settings() {
                         discard();
                       }}
                     >
-                      Discard
+                      放弃
                     </Button>
                     <Button
                       type='submit'
@@ -388,7 +378,7 @@ export default function Settings() {
                         ).length > 0
                       }
                     >
-                      {saving ? 'Saving' : 'Save changes'}
+                      {saving ? 'Saving' : '保存更改'}
                     </Button>
                   </div>
                 </div>
@@ -405,14 +395,14 @@ export default function Settings() {
       >
         <DialogContent showCloseButton={false}>
           <DialogHeader>
-            <DialogTitle>Discard your changes?</DialogTitle>
-            <DialogDescription>You have unsaved settings. They’ll be lost if you leave.</DialogDescription>
+            <DialogTitle>要放弃你的更改吗？</DialogTitle>
+            <DialogDescription>你有未保存的设置。离开后这些设置将会丢失。</DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant='outline' onClick={() => blocker.reset?.()}>
-              Keep editing
+              继续编辑
             </Button>
-            <Button onClick={() => blocker.proceed?.()}>Discard and leave</Button>
+            <Button onClick={() => blocker.proceed?.()}>放弃并退出</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

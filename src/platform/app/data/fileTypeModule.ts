@@ -95,12 +95,12 @@ export function artifactActions(
   ].map(action => {
     const base = capabilityAvailability(
       true,
-      !env.present && 'This artifact is unavailable.',
-      !env.renderer && 'The artifact renderer is unavailable.',
+      !env.present && '此制品不可用。',
+      !env.renderer && '制品渲染器不可用。',
       Boolean(spec && !(env.scope === 'prototype' ? spec.inPrototype : spec.inSystemContent)) &&
-        'This artifact type is unavailable in this scope.',
-      action.localOnly && !env.local && 'This operation is available only in a local studio.',
-      action.mutates && (!env.local || !env.editable) && 'You do not have permission to change this artifact.',
+        '此制品类型在此作用域中不可用。',
+      action.localOnly && !env.local && '此操作仅可在本地工作室中使用。',
+      action.mutates && (!env.local || !env.editable) && '你无权更改此制品。',
     );
     if (!base.available) return { action, availability: base };
     try {
@@ -130,11 +130,11 @@ export type ArtifactActionTarget = {
 // Resolve current state after the menu closes; handlers still need server-authorized writes.
 export async function runArtifactAction(id: string, resolve: () => ArtifactActionTarget | undefined) {
   const target = resolve();
-  if (!target) throw new Error('This artifact is unavailable.');
+  if (!target) throw new Error('此制品不可用。');
   const entry = artifactActions(target.spec, target.module, target.context, target.contributed).find(
     ({ action }) => action.id === id,
   );
-  if (!entry) throw new Error('This artifact action is unsupported.');
+  if (!entry) throw new Error('不支持此制品操作。');
   if (!entry.availability.available) throw new Error(entry.availability.reason);
   return entry.action.run(target.context);
 }

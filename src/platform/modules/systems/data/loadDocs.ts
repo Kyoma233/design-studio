@@ -123,7 +123,7 @@ export async function loadComponentPage(system: string, component: SystemCompone
     requests.map(async ([key, load]) => {
       try {
         const value = await load();
-        if (value === undefined) throw new Error('The file is missing.');
+        if (value === undefined) throw new Error('文件缺失。');
         Object.assign(data, { [key]: value });
       } catch (error) {
         data.errors.push(`${key}: ${error instanceof Error ? error.message : String(error)}`);

@@ -14,7 +14,7 @@ export const WithIcon = () => (
     <InputGroupAddon>
       <HugeiconsIcon icon={Search01Icon} size={16} />
     </InputGroupAddon>
-    <InputGroupInput placeholder='Search prototypes' />
+    <InputGroupInput placeholder='搜索原型' />
   </InputGroup>
 );
 
@@ -31,7 +31,7 @@ export const WithButton = () => (
   <InputGroup className='w-xs'>
     <InputGroupInput defaultValue='localhost:5173/samples/hello-world' readOnly />
     <InputGroupAddon align='inline-end'>
-      <InputGroupButton aria-label='Copy link'>
+      <InputGroupButton aria-label='复制链接'>
         <HugeiconsIcon icon={Copy01Icon} size={14} />
       </InputGroupButton>
     </InputGroupAddon>

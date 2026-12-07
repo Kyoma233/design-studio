@@ -19,7 +19,7 @@ type GallerySearch = { q?: string; system?: string };
 function PrototypesPlaces({ go }: PaletteContext) {
   return (
     <CommandItem value='prototypes gallery' onSelect={() => go({ to: '/prototypes' } as never)}>
-      Prototypes
+      原型
     </CommandItem>
   );
 }
@@ -30,7 +30,7 @@ function PrototypesPalette({ manifest, current, go }: PaletteContext) {
   return (
     <>
       <CommandSeparator />
-      <CommandGroup heading='Prototypes'>
+      <CommandGroup heading='原型'>
         {prototypes.map(p => (
           <CommandItem
             key={`${p.contributorKey}/${p.id}`}
@@ -68,14 +68,14 @@ function Overview({ manifest }: { manifest: Manifest }) {
   );
   if (!live.length && !(import.meta.env.DEV && me))
     return (
-      <HomeSection title='Prototypes' to='/prototypes'>
-        <HomeHint>Nothing published yet.</HomeHint>
+      <HomeSection title='原型' to='/prototypes'>
+        <HomeHint>尚未发布任何内容。</HomeHint>
       </HomeSection>
     );
   return (
     <>
       {me && (
-        <HomeSection title='Your prototypes' to='/prototypes'>
+        <HomeSection title='你的原型' to='/prototypes'>
           {mine.length ? (
             rows(mine.slice(0, shown), false)
           ) : (
@@ -86,7 +86,7 @@ function Overview({ manifest }: { manifest: Manifest }) {
         </HomeSection>
       )}
       {latest.length > 0 && (
-        <HomeSection title={me ? 'Latest from the team' : 'Latest prototypes'} to='/prototypes'>
+        <HomeSection title={me ? 'Latest from the team' : '最新原型'} to='/prototypes'>
           {rows(latest, true)}
         </HomeSection>
       )}

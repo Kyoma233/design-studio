@@ -95,7 +95,7 @@ function OpenCanvas({ proto, item, text, version }: Props) {
 function CanvasError({ message }: { message: string }) {
   return (
     <div role='alert' className='max-w-2xl space-y-3 p-8'>
-      <p className='text-sm font-medium'>This canvas couldn't be opened. Ask your agent to fix the file.</p>
+      <p className='text-sm font-medium'>此画布无法打开。请让你的智能体修复该文件。</p>
       <pre className='overflow-auto rounded-md bg-muted p-3 text-sm whitespace-pre-wrap text-muted-foreground'>
         {message}
       </pre>
@@ -408,15 +408,15 @@ function Editor({
             className='absolute right-3 bottom-3 z-10 flex items-center gap-2 rounded-md border border-border bg-background px-3 py-1.5 text-xs text-muted-foreground'
           >
             {saveState === 'saved'
-              ? 'Saved'
+              ? '已保存'
               : saveState === 'saving'
                 ? 'Saving…'
                 : saveState === 'failed'
                   ? "Couldn't save"
-                  : 'Unsaved changes'}
+                  : '有未保存的更改'}
             {saveState === 'failed' && (
               <Button size='sm' variant='outline' onClick={retry}>
-                Retry
+                重试
               </Button>
             )}
           </div>
@@ -425,11 +425,11 @@ function Editor({
       {empty && revealed && hintReady && (
         <div className='pointer-events-none absolute inset-0 flex items-center justify-center p-8 duration-300 animate-in fade-in'>
           <div className='max-w-sm rounded-xl border border-dashed border-border bg-background/80 px-8 py-8 text-center'>
-            <p className='text-sm font-medium text-foreground'>This canvas is empty</p>
+            <p className='text-sm font-medium text-foreground'>此画布为空</p>
             <p className='mt-1.5 text-sm text-muted-foreground'>
               {editable
                 ? 'Drag a view or document from the navigation onto this canvas, press N for a sticky note, or ask your agent to lay it out for you.'
-                : 'Nothing has been put on it yet.'}
+                : '上面尚未添加任何内容。'}
             </p>
           </div>
         </div>
@@ -443,14 +443,12 @@ function Editor({
       >
         <DialogContent showCloseButton={false}>
           <DialogHeader>
-            <DialogTitle>This canvas has unsaved changes</DialogTitle>
-            <DialogDescription>
-              Saving hasn't finished. Keep the canvas open to retry, or discard the unsaved changes.
-            </DialogDescription>
+            <DialogTitle>此画布有未保存的更改</DialogTitle>
+            <DialogDescription>保存尚未完成。请保持画布打开以便重试，或放弃未保存的更改。</DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant='outline' onClick={() => blocker.reset?.()}>
-              Keep editing
+              继续编辑
             </Button>
             <Button
               variant='destructive'
@@ -459,7 +457,7 @@ function Editor({
                 blocker.proceed?.();
               }}
             >
-              Discard
+              放弃
             </Button>
           </DialogFooter>
         </DialogContent>

@@ -60,7 +60,7 @@ export function usePrototypeActions(proto: PrototypeInfo) {
   async function setArchived(archived: boolean) {
     try {
       await fileOp(proto, { op: 'meta', status: archived ? 'archived' : 'active' });
-      toast.add({ title: archived ? 'Archived. The deployed site leaves it out.' : 'Restored' });
+      toast.add({ title: archived ? '已归档。已部署的站点会将其排除在外。' : 'Restored' });
     } catch (e) {
       toast.add({ type: 'error', title: (e as Error).message });
     }
@@ -70,8 +70,8 @@ export function usePrototypeActions(proto: PrototypeInfo) {
   const download = () =>
     void toast
       .promise(downloadPrototype(proto), {
-        loading: { title: 'Downloading', type: 'loading' },
-        success: { title: 'Download ready' },
+        loading: { title: '正在下载', type: 'loading' },
+        success: { title: '下载就绪' },
         error: (e: unknown) => ({
           title: e instanceof Error ? e.message : "Couldn't download this prototype.",
           type: 'error',
@@ -82,46 +82,46 @@ export function usePrototypeActions(proto: PrototypeInfo) {
   const copyLink = () => {
     const href = router.buildLocation(prototypeLink(proto)).href;
     navigator.clipboard.writeText(new URL(href, location.origin).href);
-    toast.add({ title: 'Link copied' });
+    toast.add({ title: '链接已复制' });
   };
 
   // The groups of a menu, in the order they appear (see menuGroups.ts): reach it; change it; delete it, last and alone.
   const groups: (Action | false)[][] = archived
     ? [
         [],
-        [editable && { label: 'Restore', icon: ArchiveRestoreIcon, onSelect: () => setArchived(false) }],
-        [editable && { label: 'Delete', icon: Delete02Icon, onSelect: () => setDeleting(true), destructive: true }],
+        [editable && { label: '恢复', icon: ArchiveRestoreIcon, onSelect: () => setArchived(false) }],
+        [editable && { label: '删除', icon: Delete02Icon, onSelect: () => setDeleting(true), destructive: true }],
       ]
     : [
         [
-          local && { label: 'Open in editor', icon: FileEditIcon, onSelect: () => openInEditor(proto, '') },
-          local && { label: 'Reveal in Finder', icon: Folder01Icon, onSelect: () => revealInFinder(proto, '') },
+          local && { label: '在编辑器中打开', icon: FileEditIcon, onSelect: () => openInEditor(proto, '') },
+          local && { label: '在 Finder 中显示', icon: Folder01Icon, onSelect: () => revealInFinder(proto, '') },
           // A downloaded prototype has no address to share.
-          !downloaded && { label: 'Copy link', icon: Link01Icon, onSelect: copyLink },
+          !downloaded && { label: '复制链接', icon: Link01Icon, onSelect: copyLink },
           local && {
-            label: 'Copy path',
+            label: '复制路径',
             icon: Copy01Icon,
             onSelect: () => {
               navigator.clipboard.writeText(repoPath(proto, ''));
-              toast.add({ title: 'Path copied' });
+              toast.add({ title: '路径已复制' });
             },
           },
           // Anyone running Studio can download any prototype; it needs the dev server, not ownership.
           import.meta.env.DEV &&
-            !isSectionKey(proto.contributorKey) && { label: 'Download', icon: Download01Icon, onSelect: download },
+            !isSectionKey(proto.contributorKey) && { label: '下载', icon: Download01Icon, onSelect: download },
         ],
         [
-          editable && { label: 'Rename', icon: PencilEdit02Icon, onSelect: () => setRenaming(true) },
+          editable && { label: '重命名', icon: PencilEdit02Icon, onSelect: () => setRenaming(true) },
           editable &&
             proto.contributorKey === me && {
-              label: 'Duplicate',
+              label: '创建副本',
               icon: Copy01Icon,
               onSelect: () => setDuplicating(true),
             },
-          editable && { label: 'Archive', icon: Archive02Icon, onSelect: () => setArchived(true) },
+          editable && { label: '存档', icon: Archive02Icon, onSelect: () => setArchived(true) },
           ...contributed.filter(action => !action.display),
         ],
-        [editable && { label: 'Delete', icon: Delete02Icon, onSelect: () => setDeleting(true), destructive: true }],
+        [editable && { label: '删除', icon: Delete02Icon, onSelect: () => setDeleting(true), destructive: true }],
       ];
 
   // The dialogs those actions open. Render them anywhere under the menu.

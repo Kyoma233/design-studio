@@ -97,7 +97,7 @@ export default function KnowledgePage() {
   ];
   const ownerTree = (navOwner: (typeof owners)[number]) => {
     const ownerMatch =
-      matches(navOwner.label) || matches(navOwner.root) || (navOwner.kind === 'module' && matches('Modules'));
+      matches(navOwner.label) || matches(navOwner.root) || (navOwner.kind === 'module' && matches('模块'));
     const groupId = navOwner.kind === 'platform' ? 'core' : navOwner.id.slice('module.'.length);
     const docs = (manifest.platformReferences.find(group => group.id === groupId)?.references ?? []).filter(
       r => ownerMatch || matches(r.title) || matches(r.source),
@@ -106,12 +106,12 @@ export default function KnowledgePage() {
       .filter(proto => proto.owner?.id === navOwner.id)
       .flatMap(proto =>
         proto.artifacts
-          .filter(a => proto.title !== 'Skills' || /^[^/]+\/SKILL\.md$/.test(a.path))
+          .filter(a => proto.title !== '技能' || /^[^/]+\/SKILL\.md$/.test(a.path))
           .map(item => ({
             proto,
             item,
             label: artifactLabel(item.path, proto),
-            kind: proto.title === 'Skills' ? 'Skill' : 'Context',
+            kind: proto.title === '技能' ? '技能' : '上下文',
           })),
       )
       .filter(
@@ -131,11 +131,11 @@ export default function KnowledgePage() {
             icon={
               <HugeiconsIcon icon={File01Icon} aria-hidden='true' className='size-3.5 shrink-0 text-muted-foreground' />
             }
-            detail='Document'
+            detail='文档'
           />
         ))}
         {entries.map(({ proto, item, label, kind }) => {
-          const icon = kind === 'Skill' ? MagicWand01Icon : Notebook01Icon;
+          const icon = kind === '技能' ? MagicWand01Icon : Notebook01Icon;
           return (
             <FileNavItem
               key={proto.id + '/' + item.path}
@@ -180,17 +180,17 @@ export default function KnowledgePage() {
     .filter(Boolean);
   return (
     <div className='flex min-h-0 flex-1'>
-      <SectionNav label='Documentation'>
+      <SectionNav label='手册'>
         <DocumentationHeader reference />
         <div className='shrink-0 px-3 pt-3'>
           <div className='flex h-7 items-center justify-between pl-2'>
-            <p className='text-[12px] font-semibold'>Resources</p>
+            <p className='text-[12px] font-semibold'>资源</p>
             <Tooltip>
               <TooltipTrigger
                 render={
                   <button
                     type='button'
-                    aria-label='Search'
+                    aria-label='搜索'
                     aria-pressed={searchOpen}
                     onClick={() => {
                       setSearchOpen(open => !open);
@@ -202,15 +202,15 @@ export default function KnowledgePage() {
               >
                 <HugeiconsIcon icon={Search01Icon} className='size-3.5' />
               </TooltipTrigger>
-              <TooltipContent>Search</TooltipContent>
+              <TooltipContent>搜索</TooltipContent>
             </Tooltip>
           </div>
           {searchOpen && (
             <div className='relative mt-1'>
               <Input
                 ref={searchRef}
-                aria-label='Search context and skills'
-                placeholder='Search context and skills'
+                aria-label='搜索上下文和技能'
+                placeholder='搜索上下文和技能'
                 value={query}
                 onChange={event => setQuery(event.target.value)}
                 onKeyDown={event => {
@@ -225,7 +225,7 @@ export default function KnowledgePage() {
               {query && (
                 <button
                   type='button'
-                  aria-label='Clear search'
+                  aria-label='清除搜索'
                   onClick={() => {
                     setQuery('');
                     searchRef.current?.focus();
@@ -240,9 +240,9 @@ export default function KnowledgePage() {
         </div>
         <NavList>
           {platformBranches}
-          {moduleBranches.length > 0 && <GuidanceSection label='Modules'>{moduleBranches}</GuidanceSection>}
+          {moduleBranches.length > 0 && <GuidanceSection label='模块'>{moduleBranches}</GuidanceSection>}
           {!platformBranches.length && !moduleBranches.length && (
-            <p className='px-3 py-2 text-[13px] text-muted-foreground'>No matching resources</p>
+            <p className='px-3 py-2 text-[13px] text-muted-foreground'>无匹配资源</p>
           )}
         </NavList>
       </SectionNav>
@@ -275,7 +275,7 @@ export function KnowledgeDocument() {
         <h1 className='text-3xl font-semibold'>{owner.label}</h1>
         <p className='mt-3 text-muted-foreground'>
           {owner.kind === 'platform'
-            ? 'Shared knowledge and workflows for operating Design Studio.'
+            ? '用于操作 Design Studio 的共享知识和工作流程。'
             : `Knowledge and workflows supplied by this ${owner.kind}.`}
         </p>
         {Object.entries(SYSTEM_CONTENT_SECTIONS).map(([section, spec]) => {

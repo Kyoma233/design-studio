@@ -2,10 +2,10 @@ import type { ModuleSpec } from '#studio/module';
 
 export default {
   id: 'contributors',
-  label: 'Contributors & Permissions',
+  label: '协作者与权限',
   version: '0.1.0',
   requires: '0.1.0',
-  description: 'Manage team contributors, Admin access, and permissions to maintain systems.',
+  description: '管理团队协作者、管理员访问权限和系统维护权限。',
   optional: true,
   settings: { group: 'team', order: 2 },
   lib: false,

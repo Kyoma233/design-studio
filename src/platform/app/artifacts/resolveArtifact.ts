@@ -47,31 +47,30 @@ const same = (a: PrototypeRef, b: PrototypeRef) =>
   a.contributorKey === b.contributorKey && a.id === b.id && a.studioId === b.studioId;
 function locate(request: ArtifactRequest, manifest: Manifest) {
   const origin = allPrototypes(manifest).find(p => same(p, request.origin.proto));
-  if (!origin) return { error: unavailable('unavailable', 'The origin prototype is unavailable.') };
+  if (!origin) return { error: unavailable('unavailable', '该源生原型不可用。') };
   const scope: 'prototype' | 'systemContent' = isSectionKey(origin.contributorKey) ? 'systemContent' : 'prototype';
   const host = hosts.find(h => h.id === request.surface);
-  if (!host) return { error: unavailable('unsupported_surface', 'This artifact host is unavailable.') };
-  if (!host.scopes.includes(scope))
-    return { error: unavailable('unsupported_scope', 'This host does not support this content scope.') };
+  if (!host) return { error: unavailable('unsupported_surface', '此制品主机不可用。') };
+  if (!host.scopes.includes(scope)) return { error: unavailable('unsupported_scope', '此主机不支持此内容作用域。') };
   if (!origin.artifacts) return { pending: origin };
   const originItem = origin.artifacts.find(
     i => i.studioId === request.origin.item.studioId && i.path === request.origin.item.path,
   );
-  if (!originItem) return { error: unavailable('unavailable', 'The origin artifact is unavailable.') };
+  if (!originItem) return { error: unavailable('unavailable', '该源生制品不可用。') };
   const path = parsePrototypeAddress(request.reference)?.artifactId ? request.reference : appPathOf(request.reference);
   if (path) {
     const address = parsePrototypeAddress(path);
     if (address && address.prototypeId !== origin.studioId)
-      return { error: unavailable('unsupported_scope', 'Choose an artifact inside this prototype.') };
+      return { error: unavailable('unsupported_scope', '在此原型内选择一个制品。') };
     const target = resolveArtifactPath(manifest, path);
     if (target && !same(target.proto, origin))
-      return { error: unavailable('unsupported_scope', 'Choose an artifact inside this prototype.') };
+      return { error: unavailable('unsupported_scope', '在此原型内选择一个制品。') };
     return { target, origin, scope };
   }
   const folder = originItem.path.includes('/') ? originItem.path.slice(0, originItem.path.lastIndexOf('/')) : '';
   const base = `/prototypes/${origin.contributorKey}/${origin.id}${folder ? '/' + folder : ''}`;
   const reference = artifactReference(request.reference, base);
-  if (!reference) return { error: unavailable('invalid_reference', 'Choose a file inside this prototype.') };
+  if (!reference) return { error: unavailable('invalid_reference', '在此原型内选择一个文件。') };
   const item = origin.artifacts.find(i => i.path === reference.path);
   return { target: item ? { proto: origin as Prototype, item } : null, origin, scope };
 }
@@ -80,12 +79,12 @@ export function inspectArtifact(request: ArtifactRequest, manifest: Manifest): A
   if (found.error) return found.error;
   if (found.pending) return { state: 'pending', reason: 'inventory' };
   const target = found.target;
-  if (!target) return unavailable('unavailable', 'File unavailable. Check its path and whether its module is enabled.');
+  if (!target) return unavailable('unavailable', '文件不可用。请检查其路径以及所属模块是否已启用。');
   const spec = FILE_TYPES[target.item.fileType];
   if (!spec)
     return unavailable(
       MODULES.some(m => m.id === target.item.fileType) ? 'inactive_format' : 'unavailable',
-      'This artifact format is unavailable.',
+      '此制品格式不可用。',
     );
   const state = artifactAvailability(spec, {
     local: false,
@@ -110,7 +109,7 @@ export function inspectArtifact(request: ArtifactRequest, manifest: Manifest): A
       : {
           available: false,
           code,
-          message: state && !state.available ? state.reason : 'This artifact does not support this host.',
+          message: state && !state.available ? state.reason : '此制品不支持此主机。',
         },
   };
 }

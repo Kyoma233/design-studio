@@ -107,12 +107,12 @@ export const setSections = (keys: Iterable<string>) => {
 // each is checked by src/platform/modules/systems/content/node/content-check.js.
 export const SYSTEM_CONTENT_SECTIONS = {
   context: {
-    title: 'Context',
-    description: 'Context for people and agents: principles, personas, and anything worth writing down once.',
+    title: '上下文',
+    description: '为人员和智能体提供的上下文：原则、角色以及任何值得记录一次的内容。',
   },
   skills: {
-    title: 'Skills',
-    description: 'Procedures your agent follows when you ask, one folder each, in the Agent Skills format.',
+    title: '技能',
+    description: '当你发出请求时，你的智能体所遵循的流程，每个流程一个文件夹，采用智能体技能格式。',
   },
 } as const;
 

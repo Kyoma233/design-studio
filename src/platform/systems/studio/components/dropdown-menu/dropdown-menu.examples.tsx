@@ -16,10 +16,10 @@ import {
 
 export const Actions = () => (
   <DropdownMenu>
-    <DropdownMenuTrigger render={<Button variant='outline' />}>New</DropdownMenuTrigger>
+    <DropdownMenuTrigger render={<Button variant='outline' />}>新建</DropdownMenuTrigger>
     <DropdownMenuContent>
-      <DropdownMenuItem>New document</DropdownMenuItem>
-      <DropdownMenuItem>New folder</DropdownMenuItem>
+      <DropdownMenuItem>新建文档</DropdownMenuItem>
+      <DropdownMenuItem>新建文件夹</DropdownMenuItem>
       <DropdownMenuSeparator />
       <DropdownMenuItem>
         Import<DropdownMenuShortcut>⌘I</DropdownMenuShortcut>
@@ -33,7 +33,7 @@ export const Checkboxes = () => {
   const [sorted, setSorted] = useState(true);
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant='outline' />}>View</DropdownMenuTrigger>
+      <DropdownMenuTrigger render={<Button variant='outline' />}>视图</DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuCheckboxItem checked={sorted} onCheckedChange={setSorted}>
           Sort by name
@@ -56,7 +56,7 @@ export const Radio = () => {
           <DropdownMenuLabel>Density</DropdownMenuLabel>
           <DropdownMenuRadioGroup value={density} onValueChange={setDensity}>
             <DropdownMenuRadioItem value='compact'>Compact</DropdownMenuRadioItem>
-            <DropdownMenuRadioItem value='default'>Default</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value='default'>默认</DropdownMenuRadioItem>
             <DropdownMenuRadioItem value='comfortable'>Comfortable</DropdownMenuRadioItem>
           </DropdownMenuRadioGroup>
         </DropdownMenuGroup>

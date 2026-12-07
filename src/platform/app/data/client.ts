@@ -5,12 +5,7 @@ export async function requestJson<T>(url: string, init?: RequestInit): Promise<T
   try {
     response = await fetch(url, init);
   } catch (cause) {
-    throw new ClientError(
-      'unavailable',
-      'Studio could not be reached. Check that the dev server is running.',
-      undefined,
-      cause,
-    );
+    throw new ClientError('unavailable', '无法连接到工作室。请检查开发服务器是否正在运行。', undefined, cause);
   }
   let reply: unknown;
   try {

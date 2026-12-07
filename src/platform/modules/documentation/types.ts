@@ -3,7 +3,7 @@ export type ManualPage = {
   slug: string; // its address, /documentation/manual/<slug>: the file name without .md, e.g. "prototypes"
   title: string;
   description: string;
-  section: string | null; // sidebar heading, e.g. "Core concepts"
+  section: string | null; // sidebar heading, e.g. "核心概念"
   source?: string; // the chapter’s source, like "/platform/modules/documentation/pages/prototypes.md"
 };
 

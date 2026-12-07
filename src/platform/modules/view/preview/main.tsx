@@ -59,7 +59,7 @@ function LoadingStatus({ retained }: { retained: boolean }) {
   }, []);
   return visible ? (
     <p role='status' className='pointer-events-none absolute inset-x-0 bottom-0 bg-background p-3 text-sm'>
-      {retained ? 'Opening view' : 'Loading preview'}
+      {retained ? '正在打开视图' : '正在加载预览'}
     </p>
   ) : null;
 }
@@ -115,7 +115,7 @@ function RuntimeView() {
       .then(loadView)
       .then(result => {
         if (!live) return;
-        if (!result) throw new Error('This React view could not load.');
+        if (!result) throw new Error('此 React 视图无法加载。');
         document.title = result.prototype.title + ' preview';
         setLoaded({ identity, selector, value: result });
       })
@@ -150,7 +150,7 @@ function RuntimeView() {
   if (error?.identity === identity)
     return (
       <div role='alert' className='p-8 text-sm'>
-        <p>This page could not load. Give the error to your agent.</p>
+        <p>此页面无法加载。请将错误信息告知你的智能体。</p>
         <pre className='mt-4 whitespace-pre-wrap'>{error.detail}</pre>
       </div>
     );
@@ -481,5 +481,5 @@ try {
 } catch (error) {
   const root = document.getElementById('root')!;
   root.setAttribute('role', 'alert');
-  root.textContent = error instanceof Error ? error.message : 'This preview could not start.';
+  root.textContent = error instanceof Error ? error.message : '无法启动此预览。';
 }

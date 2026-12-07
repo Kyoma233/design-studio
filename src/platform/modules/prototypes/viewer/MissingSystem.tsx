@@ -15,7 +15,7 @@ export default function MissingSystem({ label }: { label: string }) {
           <EmptyMedia variant='icon'>
             <HugeiconsIcon icon={Shapes01Icon} />
           </EmptyMedia>
-          <EmptyTitle>Rebuild needed</EmptyTitle>
+          <EmptyTitle>需要重建</EmptyTitle>
           <EmptyDescription>
             The {label} system was deleted. Your prototype’s files are preserved. Copy the rebuild instructions from the
             sidebar to get started with another system.

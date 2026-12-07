@@ -56,10 +56,9 @@ const ICONS = {
 };
 
 export default {
-  summary: 'The system used to build Design Studio’s interface, maintained by the platform.',
+  summary: '用于构建 Design Studio 界面的系统，由平台维护。',
   overview: {
-    guidance:
-      'Defines Studio’s interface writing conventions. Platform and module context and skills are maintained with their owning capabilities.',
+    guidance: '定义了工作室的界面编写规范。平台和模块的上下文及技能由其所属能力维护。',
     code: 'Supplies Studio’s interface through its vendored shadcn/ui components and neutral theme, including typography, spacing, colors, and motion.',
   },
   icons: {

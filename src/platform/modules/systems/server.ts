@@ -12,7 +12,7 @@ const route =
     } catch (error) {
       const status =
         error instanceof Error && 'status' in error && typeof error.status === 'number' ? error.status : 400;
-      return { status, body: { error: error instanceof Error ? error.message : 'Could not access Systems.' } };
+      return { status, body: { error: error instanceof Error ? error.message : '无法访问设计系统。' } };
     }
   };
 export default {
@@ -25,7 +25,7 @@ export default {
     } catch (error) {
       const status =
         error instanceof Error && 'status' in error && typeof error.status === 'number' ? error.status : 400;
-      return { status, body: { error: error instanceof Error ? error.message : 'Could not update the system.' } };
+      return { status, body: { error: error instanceof Error ? error.message : '无法更新系统。' } };
     }
   },
   create: async ({ me, body }) => {
@@ -34,7 +34,7 @@ export default {
     } catch (error) {
       const status =
         error instanceof Error && 'status' in error && typeof error.status === 'number' ? error.status : 400;
-      return { status, body: { error: error instanceof Error ? error.message : 'Could not create the system.' } };
+      return { status, body: { error: error instanceof Error ? error.message : '无法创建系统。' } };
     }
   },
 } satisfies ModuleServer;

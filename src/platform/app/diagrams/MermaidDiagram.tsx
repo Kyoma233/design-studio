@@ -54,7 +54,7 @@ export function MermaidDiagram({
     if (!environment.width) return;
     const deadline = setTimeout(() => {
       active = false;
-      controller.unknown('Diagram rendering took too long. Repair the source or reload this view.');
+      controller.unknown('图表渲染耗时过长。请修复源文件或重新加载此视图。');
       setResult(previous => ({ svg: previous.svg }));
     }, 15000);
     void (async () => {
@@ -72,7 +72,7 @@ export function MermaidDiagram({
       }
       if (!active) return;
       try {
-        if (source.length > 50000) throw new Error('Diagram source is longer than the limit of 50000 characters.');
+        if (source.length > 50000) throw new Error('图表源码超过了 50000 字符的上限。');
         await Promise.allSettled([
           document.fonts.load(`14px ${environment.fontFamily}`, source),
           document.fonts.load(`14px ${environment.fontFamilyMono}`, source),
@@ -137,7 +137,7 @@ export function MermaidDiagram({
     >
       {(lifecycle.detail || (result.svg && freshness(lifecycle) === 'stale')) && (
         <figcaption role='status' className={`text-xs text-muted-foreground ${zooms ? 'relative z-20' : ''}`}>
-          {lifecycle.detail || 'Updating diagram…'}
+          {lifecycle.detail || '正在更新图表…'}
         </figcaption>
       )}
       {result.svg ? (
@@ -155,12 +155,12 @@ export function MermaidDiagram({
         )
       ) : result.error ? (
         <div role='alert' className='min-h-0 overflow-auto'>
-          <p className='text-sm font-medium'>Unable to render Mermaid diagram.</p>
+          <p className='text-sm font-medium'>无法渲染 Mermaid 图表。</p>
           <pre className='mt-2 overflow-x-auto whitespace-pre-wrap text-xs text-muted-foreground'>{result.error}</pre>
         </div>
       ) : (
         <p role='status' className={statusVisible ? 'text-sm text-muted-foreground' : 'sr-only'}>
-          Rendering diagram…
+          正在渲染图表…
         </p>
       )}
     </figure>

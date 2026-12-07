@@ -4,7 +4,7 @@
 //   button/button.tsx            the component (listed, with its props)
 //   button/button.examples.tsx   live examples: each export named with a capital is one example
 //   button/index.ts              re-exports it, so it's imported as .../components/button (not a component file)
-//   button/button.md             front matter (title, description) and a "When to use" section, then
+//   button/button.md             front matter (title, description) and a "适用场景" section, then
 //                         anything else the team wants to write
 //   button/button-icon.tsx       any other file in a folder with an index file is an internal part of that
 //                         component, unless it has docs or examples of its own
@@ -139,7 +139,7 @@ export function componentProblems(
     return [
       `has no examples or description yet. Add ${stem}.examples.tsx and ${stem}.md, or move it into the folder of the component it belongs to`,
     ];
-  if (!files.doc) problems.push(`has no ${stem}.md yet (a title, a description, and a "When to use" section)`);
+  if (!files.doc) problems.push(`has no ${stem}.md yet (a title, a description, and a "适用场景" section)`);
   else if (text.doc) {
     const file = baseName(files.doc);
     const fm = text.doc.frontmatter ?? {};
@@ -148,7 +148,7 @@ export function componentProblems(
         problems.push(`${file} needs a "${field}" in its front matter`);
     }
     if (!/^#{2,3}[ \t]+when to use[ \t]*$/im.test(prose(text.doc.body)))
-      problems.push(`${file} needs a "When to use" section (a ## heading)`);
+      problems.push(`${file} needs a "适用场景" section (a ## heading)`);
   }
   if (!files.examples) problems.push(`has no ${stem}.examples.tsx yet (at least one example)`);
   else if (text.examples !== null && exampleNames(text.examples).length === 0) {

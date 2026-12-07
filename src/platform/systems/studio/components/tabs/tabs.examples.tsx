@@ -4,7 +4,7 @@ export const Default = () => (
   <Tabs defaultValue='overview' className='w-xs'>
     <TabsList>
       <TabsTrigger value='overview'>Overview</TabsTrigger>
-      <TabsTrigger value='views'>Views</TabsTrigger>
+      <TabsTrigger value='views'>视图</TabsTrigger>
       <TabsTrigger value='notes'>Notes</TabsTrigger>
     </TabsList>
     <TabsContent value='overview' className='text-muted-foreground'>

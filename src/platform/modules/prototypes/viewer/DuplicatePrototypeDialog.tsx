@@ -24,7 +24,7 @@ import {
 } from '@/platform/systems/studio/components/dialog';
 
 export const systemLabel = (id: string | null) =>
-  id === null ? 'No system — custom styling' : (ACTIVE_PROTOTYPE_SYSTEMS[id]?.label ?? id);
+  id === null ? '无系统 — 自定义样式' : (ACTIVE_PROTOTYPE_SYSTEMS[id]?.label ?? id);
 
 type Props = { proto: PrototypeInfo; open: boolean; onOpenChange: (open: boolean) => void };
 export default function DuplicatePrototypeDialog({ proto, open, onOpenChange }: Props) {
@@ -67,11 +67,9 @@ export default function DuplicatePrototypeDialog({ proto, open, onOpenChange }: 
       <DialogContent>
         <form action={submit} className='grid gap-4'>
           <DialogHeader>
-            <DialogTitle>{confirming ? 'Create a copy for a system rebuild?' : 'Duplicate prototype'}</DialogTitle>
+            <DialogTitle>{confirming ? '为设计系统重建创建一个副本？' : '创建原型副本'}</DialogTitle>
             <DialogDescription>
-              {confirming
-                ? 'The original prototype stays unchanged. Rebuilding the copy requires your coding agent.'
-                : 'Create a separate copy to explore another direction.'}
+              {confirming ? '原始原型保持不变。重建副本需要你的编码智能体。' : '创建一个独立的副本以探索其他方向。'}
             </DialogDescription>
           </DialogHeader>
           {confirming ? (
@@ -81,29 +79,23 @@ export default function DuplicatePrototypeDialog({ proto, open, onOpenChange }: 
                 <br />
                 {systemLabel(proto.system)} → {systemLabel(target)}
               </p>
-              <p>
-                Components and styles usually do not translate directly. Your agent will need to reconstruct the copy,
-                and some details or behavior may change.
-              </p>
-              <p>
-                The copy keeps its current system until the rebuild is complete. You can copy the rebuild instructions
-                from its sidebar.
-              </p>
+              <p>组件和样式通常无法直接转换。你的智能体需要重建副本，部分细节或行为可能会发生变化。</p>
+              <p>在重建完成前，副本将保留其当前系统。你可以从其侧边栏复制重建说明。</p>
             </div>
           ) : (
             <>
               <label className='grid gap-1.5 text-sm font-medium'>
-                Title
+                标题
                 <Input value={title} onChange={e => setTitle(e.target.value)} required autoFocus />
               </label>
               <div className='grid gap-1.5'>
                 <label id='duplicate-system-label' className='text-sm font-medium'>
-                  System
+                  设计系统
                 </label>
                 <Select
                   items={[
                     ...Object.entries(ACTIVE_PROTOTYPE_SYSTEMS).map(([value, spec]) => ({ value, label: spec.label })),
-                    { value: '__none', label: 'No system — custom styling' },
+                    { value: '__none', label: '无系统 — 自定义样式' },
                   ]}
                   value={system}
                   onValueChange={value => {
@@ -119,13 +111,13 @@ export default function DuplicatePrototypeDialog({ proto, open, onOpenChange }: 
                         {spec.label}
                       </SelectItem>
                     ))}
-                    <SelectItem value='__none'>No system — custom styling</SelectItem>
+                    <SelectItem value='__none'>无系统 — 自定义样式</SelectItem>
                   </SelectContent>
                 </Select>
                 <p className='text-xs text-muted-foreground'>
                   {rebuild
-                    ? 'Choosing a different system creates a copy for your agent to rebuild. It does not convert the existing code.'
-                    : 'Copies the existing artifacts, components, and styles.'}
+                    ? '选择不同的设计系统会创建一个副本，供你的智能体重建。这不会转换现有代码。'
+                    : '复制现有的制品、组件和样式。'}
                 </p>
               </div>
             </>
@@ -142,10 +134,10 @@ export default function DuplicatePrototypeDialog({ proto, open, onOpenChange }: 
               disabled={saving}
               onClick={() => (confirming ? setConfirming(false) : onOpenChange(false))}
             >
-              {confirming ? 'Back' : 'Cancel'}
+              {confirming ? '返回' : '取消'}
             </Button>
             <Button type='submit' disabled={saving || !title.trim()}>
-              {saving ? 'Creating' : confirming ? 'Create rebuild copy' : rebuild ? 'Continue' : 'Duplicate'}
+              {saving ? '创建中…' : confirming ? '创建重建副本' : rebuild ? '继续' : '创建副本'}
             </Button>
           </DialogFooter>
         </form>

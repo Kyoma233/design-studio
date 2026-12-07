@@ -20,7 +20,7 @@ export async function readRevision(file: {
 }): Promise<RevisionSnapshot> {
   const query = new URLSearchParams(file);
   const response = await fetch('/__studio/revision?' + query, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
-  if (!response.ok) throw new Error('Preview inputs could not be verified.');
+  if (!response.ok) throw new Error('无法验证预览输入。');
   const body = (await response.json()) as RevisionSnapshot;
   const hash = (value: unknown) => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
   if (

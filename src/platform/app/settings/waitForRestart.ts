@@ -8,7 +8,7 @@ export async function waitForRestart(
         cache: 'no-store',
         signal: AbortSignal.any([signal, AbortSignal.timeout(1500)]),
       });
-      if (!response.ok) throw new Error('Studio is not ready.');
+      if (!response.ok) throw new Error('工作室尚未就绪。');
       return response.json();
     },
     pause = () => new Promise<void>(resolve => setTimeout(resolve, 500)),
@@ -32,7 +32,5 @@ export async function waitForRestart(
       // Disconnections and incomplete responses are expected while the server restarts.
     }
   }
-  throw new Error(
-    'Your settings were saved, but the studio has not finished restarting. Reload settings to check again.',
-  );
+  throw new Error('你的设置已保存，但工作室尚未完成重启。请重新加载设置以再次检查。');
 }

@@ -4,10 +4,10 @@ import type { ModuleSpec } from '#studio/module';
 export default {
   lib: false,
   id: 'documentation',
-  label: 'Documentation',
+  label: '手册',
   version: '0.1.0',
   requires: '0.1.0',
-  description: 'Documentation: a human Manual alongside the shared Context and Skills browser.',
+  description: '手册：与共享的上下文和技能浏览器并列的人工撰写手册。',
   optional: true,
   settings: { group: 'team', order: 1 },
   instructions: [{ path: 'skills/write-manual/', when: 'asks to add or change the human Manual' }],

@@ -55,14 +55,14 @@ function SearchBox({ value, system }: { value: string; system?: string }) {
         <InputGroupInput
           name='q'
           inputMode='search'
-          aria-label='Search prototypes'
-          placeholder='Search'
+          aria-label='搜索原型'
+          placeholder='搜索'
           value={value}
           onChange={e => set(e.target.value)}
         />
         {value && (
           <InputGroupAddon align='inline-end'>
-            <InputGroupButton size='icon-xs' aria-label='Clear search' onClick={() => set('')}>
+            <InputGroupButton size='icon-xs' aria-label='清除搜索' onClick={() => set('')}>
               <HugeiconsIcon icon={Cancel01Icon} />
             </InputGroupButton>
           </InputGroupAddon>
@@ -75,7 +75,7 @@ function SearchBox({ value, system }: { value: string; system?: string }) {
 function SystemFilter({ value, search }: { value?: string; search: string }) {
   const navigate = useNavigate();
   const items = [
-    { value: '__all', label: 'All systems' },
+    { value: '__all', label: '所有设计系统' },
     ...Object.entries(PROTOTYPE_SYSTEMS).map(([value, spec]) => ({ value, label: spec.label })),
   ];
   if (value && !PROTOTYPE_SYSTEMS[value]) items.push({ value, label: value });
@@ -83,8 +83,8 @@ function SystemFilter({ value, search }: { value?: string; search: string }) {
     <Popover.Root>
       <Popover.Trigger
         render={<Button variant='outline' size='icon' className='relative' />}
-        aria-label={value ? 'Filters, 1 active' : 'Filters'}
-        title='Filters'
+        aria-label={value ? '筛选器，1 个已启用' : '筛选器'}
+        title='筛选器'
       >
         <HugeiconsIcon icon={FilterIcon} aria-hidden />
         {value && <span aria-hidden className='absolute top-1 right-1 size-1.5 rounded-full bg-primary' />}
@@ -92,9 +92,9 @@ function SystemFilter({ value, search }: { value?: string; search: string }) {
       <Popover.Portal>
         <Popover.Positioner align='end' sideOffset={8} className='isolate z-50'>
           <Popover.Popup className='w-64 rounded-lg bg-popover p-4 text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none'>
-            <Popover.Title className='mb-4 text-sm font-semibold'>Filters</Popover.Title>
+            <Popover.Title className='mb-4 text-sm font-semibold'>筛选器</Popover.Title>
             <label id='gallery-system-filter-label' className='mb-2 block text-sm font-medium'>
-              System
+              设计系统
             </label>
             <Select
               items={items}
@@ -146,7 +146,7 @@ export default function Gallery() {
           <EmptyMedia variant='icon'>
             <HugeiconsIcon icon={CursorInWindowIcon} />
           </EmptyMedia>
-          <EmptyTitle>No prototypes yet</EmptyTitle>
+          <EmptyTitle>暂无原型</EmptyTitle>
           <EmptyDescription>A working sketch of an idea: real screens you can click through.</EmptyDescription>
         </EmptyHeader>
       </Empty>
@@ -156,8 +156,8 @@ export default function Gallery() {
           <EmptyMedia variant='icon'>
             <HugeiconsIcon icon={CursorInWindowIcon} />
           </EmptyMedia>
-          <EmptyTitle>No prototypes yet</EmptyTitle>
-          <EmptyDescription>Prototypes your team makes will show up here.</EmptyDescription>
+          <EmptyTitle>暂无原型</EmptyTitle>
+          <EmptyDescription>你的团队创建的原型将显示在此处。</EmptyDescription>
         </EmptyHeader>
       </Empty>
     );
@@ -189,10 +189,10 @@ export default function Gallery() {
       </>
     ) : (
       <div className='py-16 text-center'>
-        <p className='mb-2 text-lg font-semibold text-foreground'>No matches</p>
-        <p className='mb-4 text-sm text-muted-foreground'>Try a different search or system.</p>
+        <p className='mb-2 text-lg font-semibold text-foreground'>无匹配项</p>
+        <p className='mb-4 text-sm text-muted-foreground'>试试其他搜索词或设计系统。</p>
         <Link to={'/prototypes' as never} className='text-sm text-primary hover:underline'>
-          View all prototypes
+          查看全部原型
         </Link>
       </div>
     );
@@ -201,12 +201,10 @@ export default function Gallery() {
   return (
     <main className='mx-auto w-full max-w-5xl px-6 pt-12 pb-8'>
       <header className='mb-6'>
-        <h1 className='text-2xl font-semibold tracking-tight text-foreground'>Prototypes</h1>
+        <h1 className='text-2xl font-semibold tracking-tight text-foreground'>原型</h1>
         {/* The subtitle's line is as tall as the controls (32px), so all of them centre on the same line. */}
         <div className='mt-0.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-3'>
-          <p className='min-w-0 truncate text-sm leading-8 text-muted-foreground'>
-            Interactive ideas and the thinking behind them.
-          </p>
+          <p className='min-w-0 truncate text-sm leading-8 text-muted-foreground'>交互式想法及其背后的思路。</p>
           <div className='flex flex-wrap items-center gap-2 max-sm:w-full max-sm:flex-nowrap'>
             {!empty && <SearchBox value={search} system={system} />}
             <SystemFilter value={system} search={search} />

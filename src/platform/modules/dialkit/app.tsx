@@ -85,26 +85,26 @@ export default {
       return [
         {
           id: 'dialkit.add',
-          label: 'Add DialKit',
+          label: '添加 DialKit',
           icon: SlidersHorizontalIcon,
           localOnly: true,
           mutates: true,
           async run({ proto, item }) {
             await rewrite(proto, item.path, { action: 'add', group: artifactLabel(item.path) });
-            toast.add({ title: 'DialKit added' });
+            toast.add({ title: '已添加 DialKit' });
           },
         },
       ];
     return [
       {
         id: 'dialkit.remove',
-        label: 'Remove DialKit',
+        label: '移除 DialKit',
         icon: SlidersHorizontalIcon,
         localOnly: true,
         mutates: true,
         async run({ proto, item }) {
           await rewrite(proto, item.path, { action: 'remove', panels: await liveValues(proto, item.path) });
-          toast.add({ title: 'DialKit removed. Values kept.' });
+          toast.add({ title: '已移除 DialKit。数值已保留。' });
         },
       },
     ];
@@ -117,7 +117,7 @@ export default {
     if (!views?.some(view => view.startsWith(repoPath(proto as Prototype, '')))) return [];
     return [
       {
-        label: hidden ? 'Show DialKit' : 'Hide DialKit',
+        label: hidden ? '显示 DialKit' : '隐藏 DialKit',
         icon: hidden ? ViewIcon : ViewOffSlashIcon,
         onSelect: () => setHidden(!hidden),
         display: true,

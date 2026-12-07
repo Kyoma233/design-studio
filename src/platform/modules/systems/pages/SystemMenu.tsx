@@ -139,12 +139,12 @@ export default function SystemMenu({
         JSON.stringify({
           title:
             action === 'rename'
-              ? 'System renamed. References updated.'
+              ? '系统已重命名。引用已更新。'
               : action === 'archive'
-                ? 'System and associated prototypes archived.'
+                ? '系统及关联原型已存档。'
                 : action === 'restore'
-                  ? 'System restored.'
-                  : 'System deleted. Associated prototypes need a rebuild.',
+                  ? '系统已恢复。'
+                  : '系统已删除。关联原型需要重建。',
         }),
       );
       // Deletion's configuration restart opens the updated index behind the transition.
@@ -166,27 +166,27 @@ export default function SystemMenu({
       await navigator.clipboard.writeText(
         new URL(import.meta.env.BASE_URL.replace(/\/$/, '') + systemPath(system), location.origin).href,
       );
-      toast.add({ title: 'Link copied' });
+      toast.add({ title: '链接已复制' });
     } catch {
-      toast.add({ type: 'error', title: 'Could not copy the link.' });
+      toast.add({ type: 'error', title: '无法复制链接。' });
     }
   }
   async function copyPath() {
     try {
       await navigator.clipboard.writeText(`src/${systemFolder(system)}/`);
-      toast.add({ title: 'Path copied' });
+      toast.add({ title: '路径已复制' });
     } catch {
-      toast.add({ type: 'error', title: 'Could not copy the path.' });
+      toast.add({ type: 'error', title: '无法复制路径。' });
     }
   }
   // Match prototype menus: reach it; change it; delete it, last and alone.
   const groups = menuGroups<Action>(
     spec.status === 'archived'
       ? [
-          [editable && { label: 'Restore', icon: ArchiveRestoreIcon, onSelect: () => void openAction('restore') }],
+          [editable && { label: '恢复', icon: ArchiveRestoreIcon, onSelect: () => void openAction('restore') }],
           [
             editable && {
-              label: 'Delete',
+              label: '删除',
               icon: Delete02Icon,
               onSelect: () => void openAction('delete'),
               destructive: true,
@@ -195,14 +195,14 @@ export default function SystemMenu({
         ]
       : [
           [
-            local && { label: 'Open in editor', icon: FileEditIcon, onSelect: () => void run('open') },
-            local && { label: 'Reveal in Finder', icon: Folder01Icon, onSelect: () => void run('reveal') },
-            { label: 'Copy link', icon: Link01Icon, onSelect: () => void copyLink() },
-            local && { label: 'Copy path', icon: Copy01Icon, onSelect: () => void copyPath() },
+            local && { label: '在编辑器中打开', icon: FileEditIcon, onSelect: () => void run('open') },
+            local && { label: '在 Finder 中显示', icon: Folder01Icon, onSelect: () => void run('reveal') },
+            { label: '复制链接', icon: Link01Icon, onSelect: () => void copyLink() },
+            local && { label: '复制路径', icon: Copy01Icon, onSelect: () => void copyPath() },
           ],
           [
             maintain && {
-              label: 'Rename',
+              label: '重命名',
               icon: PencilEdit02Icon,
               onSelect: () => {
                 setError('');
@@ -210,16 +210,16 @@ export default function SystemMenu({
               },
             },
             editable && {
-              label: system === DEFAULT_SYSTEM ? 'Default system' : 'Set as default',
+              label: system === DEFAULT_SYSTEM ? '默认设计系统' : '设为默认',
               icon: StarIcon,
               disabled: system === DEFAULT_SYSTEM,
               onSelect: () => void run('default'),
             },
-            editable && { label: 'Archive', icon: Archive02Icon, onSelect: () => void openAction('archive') },
+            editable && { label: '存档', icon: Archive02Icon, onSelect: () => void openAction('archive') },
           ],
           [
             editable && {
-              label: 'Delete',
+              label: '删除',
               icon: Delete02Icon,
               onSelect: () => void openAction('delete'),
               destructive: true,
@@ -272,11 +272,11 @@ export default function SystemMenu({
               }}
             >
               <DialogHeader>
-                <DialogTitle>Rename system</DialogTitle>
-                <DialogDescription>Enter the new name.</DialogDescription>
+                <DialogTitle>重命名设计系统</DialogTitle>
+                <DialogDescription>输入新名称。</DialogDescription>
               </DialogHeader>
               <label className='grid gap-1.5 text-sm font-medium'>
-                Name
+                名称
                 <Input name='name' defaultValue={spec.label} required maxLength={120} autoFocus />
               </label>
               {error && (
@@ -286,10 +286,10 @@ export default function SystemMenu({
               )}
               <DialogFooter>
                 <Button type='button' variant='outline' disabled={busy} onClick={() => setDialog(null)}>
-                  Cancel
+                  取消
                 </Button>
                 <Button type='submit' disabled={busy}>
-                  {busy ? 'Saving' : 'Save'}
+                  {busy ? '保存中…' : '保存'}
                 </Button>
               </DialogFooter>
             </form>
@@ -309,7 +309,7 @@ export default function SystemMenu({
                 <>
                   {checking && (
                     <p role='status' className='text-sm text-muted-foreground'>
-                      Checking dependencies
+                      正在检查依赖
                     </p>
                   )}
                   {error && (
@@ -337,11 +337,11 @@ export default function SystemMenu({
               )}
               <DialogFooter>
                 <Button variant='outline' disabled={busy} onClick={() => setDialog(null)}>
-                  {defaultArchive ? 'Close' : 'Cancel'}
+                  {defaultArchive ? '关闭' : 'Cancel'}
                 </Button>
                 {!defaultArchive && (
                   <Button disabled={busy || checking || !allowed} onClick={() => void save()}>
-                    {busy ? 'Archiving' : 'Archive system'}
+                    {busy ? 'Archiving' : '存档设计系统'}
                   </Button>
                 )}
               </DialogFooter>
@@ -350,28 +350,22 @@ export default function SystemMenu({
             <>
               <DialogHeader>
                 <DialogTitle>
-                  {dialog === 'restore' ? 'Restore' : 'Delete'} {spec.label}?
+                  {dialog === 'restore' ? '恢复' : '删除'} {spec.label}?
                 </DialogTitle>
                 {dialog === 'restore' ? (
-                  <DialogDescription>
-                    Make this system available for new prototypes again. Choose whether to restore the prototypes
-                    archived with it.
-                  </DialogDescription>
+                  <DialogDescription>再次将此系统用于新原型。选择是否恢复随其一起归档的原型。</DialogDescription>
                 ) : (
                   <DialogDescription render={<div />} className='space-y-3'>
-                    <p>This permanently deletes the system’s files. Studio cannot undo this.</p>
+                    <p>此操作将永久删除系统的文件。工作室无法撤销此操作。</p>
                     {dependents.length > 0 && (
-                      <p>
-                        Associated prototypes keep their files, but won’t work or deploy until rebuilt with another
-                        system.
-                      </p>
+                      <p>关联的原型会保留其文件，但除非使用其他系统重建，否则无法运行或部署。</p>
                     )}
                   </DialogDescription>
                 )}
               </DialogHeader>
               {checking && (
                 <p role='status' className='text-sm text-muted-foreground'>
-                  Checking system dependencies
+                  正在检查设计系统依赖
                 </p>
               )}
               {error && (
@@ -403,23 +397,23 @@ export default function SystemMenu({
                       disabled={busy || checking || !allowed}
                       onClick={() => void save(undefined, false)}
                     >
-                      Restore system only
+                      仅恢复设计系统
                     </Button>
                     <Button disabled={busy || checking || !allowed} onClick={() => void save(undefined, true)}>
-                      {busy ? 'Restoring' : 'Restore system and prototypes'}
+                      {busy ? 'Restoring' : '恢复设计系统与原型'}
                     </Button>
                   </>
                 ) : (
                   <>
                     <Button variant='outline' disabled={busy} onClick={() => setDialog(null)}>
-                      Cancel
+                      取消
                     </Button>
                     <Button
                       variant='destructive'
                       disabled={busy || checking || !allowed}
                       onClick={() => void save(undefined, false)}
                     >
-                      {busy ? 'Working' : 'Delete system'}
+                      {busy ? 'Working' : '删除设计系统'}
                     </Button>
                   </>
                 )}

@@ -25,7 +25,7 @@ export default function NavigationProgress() {
       className='pointer-events-none fixed right-4 bottom-4 z-50 flex items-center gap-2 rounded-md border border-border bg-background px-3 py-2 text-xs text-muted-foreground shadow-sm'
     >
       <HugeiconsIcon icon={Loading03Icon} aria-hidden className='size-3.5 animate-spin motion-reduce:animate-none' />
-      Opening page
+      正在打开页面
     </div>
   );
 }

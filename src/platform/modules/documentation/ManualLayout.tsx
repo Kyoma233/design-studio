@@ -24,7 +24,7 @@ export default function ManualLayout() {
   const manual = manualPages(rootApi.useLoaderData());
   return (
     <div className='flex h-full min-h-0'>
-      <SectionNav label='Documentation'>
+      <SectionNav label='手册'>
         <DocumentationHeader />
         <NavList>
           {groupBySection(manual).map((g, i) => (

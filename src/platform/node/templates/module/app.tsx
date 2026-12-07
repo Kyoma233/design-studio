@@ -10,7 +10,7 @@ function Page() {
   return (
     <div className="space-y-2 p-8">
       <h1 className="text-lg font-semibold text-foreground">__LABEL__</h1>
-      <p className="text-sm text-muted-foreground">This page is in src/modules/__ID__/app.tsx. Change it, or replace it.</p>
+      <p className="text-sm text-muted-foreground">此页面位于 src/modules/__ID__/app.tsx。请修改或替换该文件。</p>
     </div>
   );
 }

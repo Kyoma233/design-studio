@@ -10,20 +10,20 @@ import { ItemGrid } from './ItemGrid';
 export function ArchivedHeading() {
   return (
     <h2 className='mb-3 flex items-center gap-0.5 text-sm font-semibold text-foreground'>
-      Archived
+      已归档
       <Tooltip>
         <TooltipTrigger
           render={
             <button
               type='button'
-              aria-label='About archived items'
+              aria-label='关于已存档的项目'
               className='inline-flex size-5 items-center justify-center rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring'
             />
           }
         >
           <HugeiconsIcon icon={InformationCircleIcon} size={14} />
         </TooltipTrigger>
-        <TooltipContent>Archived items are excluded from the deployed site.</TooltipContent>
+        <TooltipContent>已存档的项目不会包含在已部署的网站中。</TooltipContent>
       </Tooltip>
     </h2>
   );
@@ -60,7 +60,7 @@ export function ViewToggle() {
     <ToggleGroup
       variant='outline'
       spacing={0}
-      aria-label='View as'
+      aria-label='查看方式'
       value={[view]}
       // Pressing the choice that is already on turns it off; the view stays as it is.
       onValueChange={next => {
@@ -68,10 +68,10 @@ export function ViewToggle() {
         if (choice === 'cards' || choice === 'list') setView(choice);
       }}
     >
-      <ToggleGroupItem value='cards' aria-label='Cards' title='Cards'>
+      <ToggleGroupItem value='cards' aria-label='卡片' title='卡片'>
         <HugeiconsIcon icon={GridViewIcon} />
       </ToggleGroupItem>
-      <ToggleGroupItem value='list' aria-label='List' title='List'>
+      <ToggleGroupItem value='list' aria-label='列表' title='列表'>
         <HugeiconsIcon icon={LeftToRightListBulletIcon} />
       </ToggleGroupItem>
     </ToggleGroup>

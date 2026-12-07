@@ -1,4 +1,4 @@
-// "New prototype" on the Prototypes page, in dev: the same as pnpm new, from the app.
+// "新原型" on the Prototypes page, in dev: the same as pnpm new, from the app.
 // It creates the folder in your space (src/platform/modules/prototypes/node/create.js) and opens it.
 import { useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
@@ -67,7 +67,7 @@ function NewPrototype() {
           setOpen(true);
         }}
       >
-        <HugeiconsIcon icon={Add01Icon} data-icon='inline-start' /> New prototype
+        <HugeiconsIcon icon={Add01Icon} data-icon='inline-start' /> 新原型
       </Button>
       <Dialog
         open={open}
@@ -79,21 +79,21 @@ function NewPrototype() {
         <DialogContent>
           <form key={String(open)} action={create} className='grid gap-4'>
             <DialogHeader>
-              <DialogTitle>New prototype</DialogTitle>
-              <DialogDescription>Give your idea a name and choose its design system.</DialogDescription>
+              <DialogTitle>新原型</DialogTitle>
+              <DialogDescription>为你的创意命名并选择其设计系统。</DialogDescription>
             </DialogHeader>
             <label className='grid gap-1.5 text-sm font-medium'>
-              Title
-              <Input name='title' required autoFocus placeholder='Agent Config' />
+              标题
+              <Input name='title' required autoFocus placeholder='智能体配置' />
             </label>
             <div className='grid gap-1.5'>
               <label id='prototype-system-label' className='text-sm font-medium'>
-                System
+                设计系统
               </label>
               <Select
                 items={[
                   ...Object.entries(ACTIVE_PROTOTYPE_SYSTEMS).map(([value, spec]) => ({ value, label: spec.label })),
-                  { value: '__none', label: 'No system — custom styling' },
+                  { value: '__none', label: '无系统 — 自定义样式' },
                 ]}
                 value={system}
                 onValueChange={value => {
@@ -109,13 +109,13 @@ function NewPrototype() {
                       {spec.label}
                     </SelectItem>
                   ))}
-                  <SelectItem value='__none'>No system — custom styling</SelectItem>
+                  <SelectItem value='__none'>无系统 — 自定义样式</SelectItem>
                 </SelectContent>
               </Select>
               <p className='text-xs text-muted-foreground'>
                 {system === '__none'
-                  ? 'Start with your own components and CSS. No existing system library or theme is assigned.'
-                  : 'Provides components, styles, and guidance for this prototype.'}
+                  ? '从你自己的组件和 CSS 开始。未分配任何现有的设计系统库或主题。'
+                  : '为此原型提供组件、样式和指导。'}
               </p>
             </div>
             {error && (
@@ -125,10 +125,10 @@ function NewPrototype() {
             )}
             <DialogFooter>
               <Button type='button' variant='outline' onClick={() => setOpen(false)}>
-                Cancel
+                取消
               </Button>
               <Button type='submit' disabled={saving}>
-                {saving ? 'Creating' : 'Create'}
+                {saving ? '创建中…' : '创建'}
               </Button>
             </DialogFooter>
           </form>

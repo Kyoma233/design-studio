@@ -3,7 +3,7 @@
   "formatVersion": 1,
   "name": "Design Studio",
   "usage": "personal",
-  "tagline": "A prototype sandbox for you and your team",
+  "tagline": "为你和团队准备的原型沙盒",
   "modules": {
     "canvas": true,
     "diagrams": true,

@@ -44,7 +44,7 @@ export default function SkillSource({ proto, item, onDone }: { proto: Prototype;
       value={path}
       onValueChange={selectFile}
     >
-      <SelectTrigger aria-label='Skill source file' className='w-64 min-w-0'>
+      <SelectTrigger aria-label='技能源文件' className='w-64 min-w-0'>
         <SelectValue className='truncate' />
       </SelectTrigger>
       <SelectContent>
@@ -58,7 +58,7 @@ export default function SkillSource({ proto, item, onDone }: { proto: Prototype;
   );
   const done = (
     <Button size='sm' variant='outline' onClick={onDone}>
-      Done
+      完成
     </Button>
   );
 
@@ -75,10 +75,10 @@ export default function SkillSource({ proto, item, onDone }: { proto: Prototype;
           </div>
           <div className='grid flex-1 place-items-center p-8'>
             <div className='max-w-sm text-center'>
-              <p className='text-sm text-muted-foreground'>This supporting file cannot be edited as text in Studio.</p>
+              <p className='text-sm text-muted-foreground'>此支持文件无法在工作室中以文本形式编辑。</p>
               <p className='my-3 break-all font-mono text-[12px]'>{repoPath(proto, path)}</p>
               <Button variant='outline' onClick={() => openInEditor(proto, path)}>
-                Open in editor
+                在编辑器中打开
               </Button>
             </div>
           </div>
@@ -92,14 +92,14 @@ export default function SkillSource({ proto, item, onDone }: { proto: Prototype;
       >
         <DialogContent showCloseButton={false}>
           <DialogHeader>
-            <DialogTitle>Discard your changes?</DialogTitle>
+            <DialogTitle>要放弃你的更改吗？</DialogTitle>
             <DialogDescription>
               You have unsaved changes to {path.slice(folder.length + 1)}. They'll be lost if you switch files.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant='outline' onClick={() => setPending(null)}>
-              Keep editing
+              继续编辑
             </Button>
             <Button
               variant='destructive'
@@ -109,7 +109,7 @@ export default function SkillSource({ proto, item, onDone }: { proto: Prototype;
                 setDirty(false);
               }}
             >
-              Discard
+              放弃
             </Button>
           </DialogFooter>
         </DialogContent>

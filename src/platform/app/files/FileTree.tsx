@@ -1,6 +1,6 @@
 import { FileActionItems } from '@/platform/app/shell/FileActionItems';
 // The prototype's files, in its navigation: a filterable tree with expand/collapse all, and a
-// "Edit source" in a file's menu, which opens its text in place of its page (the shared platform SourceEditor).
+// "编辑源码" in a file's menu, which opens its text in place of its page (the shared platform SourceEditor).
 //
 // In `pnpm dev`, it's the prototype's real files and folders, live from the dev server
 // (data/files.ts). It shows what you open and organize: items (views, at any depth; see
@@ -200,7 +200,7 @@ function NameInput({
       <Input
         ref={ref}
         defaultValue={initial}
-        aria-label='Name'
+        aria-label='名称'
         className='h-6 rounded-sm px-1.5 text-[12px] shadow-none'
         onKeyDown={e => {
           if (e.key === 'Enter') {
@@ -459,7 +459,7 @@ export default function FileTree({
           title: `Moved “${deleted}” to ${result.trashedTo === 'the Trash' ? 'the Trash' : `${result.trashedTo} (no Trash on this computer)`}`,
         });
       } else if (result.relinkedFiles?.length) {
-        toast.add({ title: op.op === 'rename' ? 'Renamed. References updated.' : 'Moved. References updated.' });
+        toast.add({ title: op.op === 'rename' ? '已重命名。引用已更新。' : '已移动。引用已更新。' });
       }
       return result;
     } catch (e) {
@@ -601,7 +601,7 @@ export default function FileTree({
               e.preventDefault();
               setEditing({ kind: 'rename', path: node.path });
             }
-            if (e.key === 'Delete' || (e.key === 'Backspace' && e.metaKey)) {
+            if (e.key === '删除' || (e.key === 'Backspace' && e.metaKey)) {
               e.preventDefault();
               setConfirmDelete(node);
             }
@@ -674,7 +674,7 @@ export default function FileTree({
                     : undefined
                 }
                 sourceShortcut
-                sourceLabel={available.editSource.available ? 'Edit source' : 'View source'}
+                sourceLabel={available.editSource.available ? '编辑源码' : '查看源码'}
                 open={local && !node.dir ? () => openInEditor(proto, node.path) : undefined}
                 reveal={local ? () => revealInFinder(proto, node.path) : undefined}
               />,
@@ -685,7 +685,8 @@ export default function FileTree({
                   key='lofi'
                   onClick={() => setTimeout(() => setLofi(items.get(node.path)!, !items.get(node.path)!.lofi))}
                 >
-                  <HugeiconsIcon icon={PaintBoardIcon} /> {items.get(node.path)?.lofi ? 'Make hi-fi' : 'Make lo-fi'}
+                  <HugeiconsIcon icon={PaintBoardIcon} />{' '}
+                  {items.get(node.path)?.lofi ? '制作高保真版本' : '制作低保真版本'}
                 </ContextMenuItem>
               ),
               ...actions.map(({ action, availability }) => (
@@ -709,7 +710,7 @@ export default function FileTree({
                         .catch(error =>
                           toast.add({
                             type: 'error',
-                            title: error instanceof Error ? error.message : 'Artifact action failed.',
+                            title: error instanceof Error ? error.message : '制品操作失败。',
                           }),
                         );
                     });
@@ -723,7 +724,7 @@ export default function FileTree({
                   key='rename'
                   onClick={() => setTimeout(() => setEditing({ kind: 'rename', path: node.path }))}
                 >
-                  <HugeiconsIcon icon={PencilEdit02Icon} /> Rename
+                  <HugeiconsIcon icon={PencilEdit02Icon} /> 重命名
                 </ContextMenuItem>
               ),
             ],
@@ -734,7 +735,7 @@ export default function FileTree({
                   variant='destructive'
                   onClick={() => setTimeout(() => setConfirmDelete(node))}
                 >
-                  <HugeiconsIcon icon={Delete02Icon} /> Delete
+                  <HugeiconsIcon icon={Delete02Icon} /> 删除
                 </ContextMenuItem>
               ),
             ],
@@ -928,7 +929,7 @@ export default function FileTree({
             node,
             <button
               type='button'
-              title='Open in editor'
+              title='在编辑器中打开'
               onClick={() => openInEditor(proto, node.path)}
               draggable={false}
               {...keyProps(node)}
@@ -980,7 +981,7 @@ export default function FileTree({
           </button>
         ) : (
           <p className='min-w-0 flex-1 truncate text-[12px] font-semibold leading-none'>
-            {showAll || policy.noun === 'files' ? 'Files' : 'Artifacts'}
+            {showAll || policy.noun === 'files' ? '文件' : '制品'}
           </p>
         )}
         {/* Shown while the pointer is over the list or focus is in it, so the heading stays quiet. */}
@@ -992,7 +993,7 @@ export default function FileTree({
             )}
           >
             <IconButton
-              label='Filter'
+              label='筛选'
               pressed={filterOpen}
               onClick={() => {
                 setExpanded(true);
@@ -1004,7 +1005,7 @@ export default function FileTree({
             </IconButton>
             {dirs.length > 0 && (
               <IconButton
-                label={allOpen ? 'Collapse all' : 'Expand all'}
+                label={allOpen ? '全部折叠' : '全部展开'}
                 onClick={() => setClosed(allOpen ? new Set(dirs) : new Set())}
               >
                 <HugeiconsIcon icon={allOpen ? UnfoldLessIcon : UnfoldMoreIcon} size={14} />
@@ -1021,7 +1022,7 @@ export default function FileTree({
             const options = newOptions('');
             if (options.length === 1) {
               return (
-                <IconButton label='New' onClick={() => startCreate('', options[0].target)}>
+                <IconButton label='新建' onClick={() => startCreate('', options[0].target)}>
                   <HugeiconsIcon icon={Add01Icon} size={14} />
                 </IconButton>
               );
@@ -1029,10 +1030,10 @@ export default function FileTree({
             return (
               <DropdownMenu>
                 <Tooltip>
-                  <TooltipTrigger render={<DropdownMenuTrigger aria-label='New' className={iconButton} />}>
+                  <TooltipTrigger render={<DropdownMenuTrigger aria-label='新建' className={iconButton} />}>
                     <HugeiconsIcon icon={Add01Icon} size={14} />
                   </TooltipTrigger>
-                  <TooltipContent side='bottom'>New</TooltipContent>
+                  <TooltipContent side='bottom'>新建</TooltipContent>
                 </Tooltip>
                 <DropdownMenuContent align='end' className='min-w-40'>
                   {options.map(o => (
@@ -1065,7 +1066,7 @@ export default function FileTree({
             {filter && (
               <button
                 type='button'
-                aria-label='Clear filter'
+                aria-label='清除筛选'
                 onClick={() => setFilter('')}
                 className='absolute top-1/2 right-3 inline-flex size-5 -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground hover:text-sidebar-foreground'
               >
@@ -1080,7 +1081,7 @@ export default function FileTree({
           className={cn('flex min-h-0 flex-1 flex-col gap-0.5 rounded-md', overTop && 'bg-sidebar-foreground/5')}
         >
           {branch && !q && !shown.length && !editing && (
-            <p className='px-3 py-1 text-[12px] text-muted-foreground'>Empty folder</p>
+            <p className='px-3 py-1 text-[12px] text-muted-foreground'>空文件夹</p>
           )}
           {q && shown.length === 0 && (
             <p className='px-2.5 py-1 text-[12px] text-muted-foreground'>No matching {noun}.</p>
@@ -1110,8 +1111,7 @@ export default function FileTree({
               ”?
             </DialogTitle>
             <DialogDescription>
-              {confirmDelete?.dir ? 'The folder and everything in it move' : 'It moves'} to the Trash, where you can
-              restore it.
+              {confirmDelete?.dir ? '文件夹及其中的所有内容将移动' : '它会移动'} to the Trash, where you can restore it.
               {confirmDelete?.dir &&
                 !showAll &&
                 (() => {
@@ -1125,7 +1125,7 @@ export default function FileTree({
           </DialogHeader>
           <DialogFooter>
             <Button variant='outline' onClick={() => setConfirmDelete(null)}>
-              Cancel
+              取消
             </Button>
             <Button
               variant='destructive'
@@ -1135,7 +1135,7 @@ export default function FileTree({
                 if (node) run({ op: 'delete', path: node.path });
               }}
             >
-              Delete
+              删除
             </Button>
           </DialogFooter>
         </DialogContent>

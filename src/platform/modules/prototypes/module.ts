@@ -15,9 +15,9 @@ export default {
     },
   ],
   id: 'prototypes',
-  label: 'Prototypes',
+  label: '原型',
   version: '0.1.0',
   requires: '0.1.0',
-  description: 'What your team is designing, one folder each: screens, notes and canvases.',
+  description: '你的团队正在设计的内容，每个文件夹对应一类：屏幕、便签和画布。',
   section: { key: 'prototypes', folder: 'src/prototypes', items: 'prototypes', byPerson: true },
 } satisfies ModuleSpec;

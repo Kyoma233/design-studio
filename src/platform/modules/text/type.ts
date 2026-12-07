@@ -9,7 +9,7 @@ export default defineFileType({
   inPrototype: false,
   inSystemContent: true,
   fallback: true,
-  label: 'Text file',
+  label: '文本文件',
   extensions: [],
   language: 'text',
 });

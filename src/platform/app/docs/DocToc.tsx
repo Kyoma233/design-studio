@@ -3,7 +3,7 @@ import { cn } from '#studio/runtime';
 
 type Heading = { id: string; text: string; level: 2 | 3 };
 
-// "On this page": the document's h2 and h3 headings, highlighting the one you've
+// "本页内容": the document's h2 and h3 headings, highlighting the one you've
 // scrolled to. Headings get their ids from rehype-slug.
 export function DocToc({ contentRef, watch }: { contentRef: RefObject<HTMLElement | null>; watch: unknown }) {
   const [headings, setHeadings] = useState<Heading[]>([]);
@@ -29,8 +29,8 @@ export function DocToc({ contentRef, watch }: { contentRef: RefObject<HTMLElemen
 
   if (headings.length < 2) return null;
   return (
-    <nav aria-label='On this page' className='sticky top-12 hidden w-48 shrink-0 xl:block'>
-      <p className='mb-2 text-xs font-semibold text-foreground'>On this page</p>
+    <nav aria-label='本页内容' className='sticky top-12 hidden w-48 shrink-0 xl:block'>
+      <p className='mb-2 text-xs font-semibold text-foreground'>本页内容</p>
       <ul className='border-l border-border'>
         {headings.map(h => (
           <li key={h.id}>

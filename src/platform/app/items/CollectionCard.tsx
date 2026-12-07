@@ -40,7 +40,7 @@ export function CollectionCard({
               <div className='text-sm font-semibold leading-snug text-foreground'>{title}</div>
               {description !== undefined && (
                 <p className='line-clamp-2 text-xs leading-relaxed text-muted-foreground'>
-                  {description || 'No description'}
+                  {description || '暂无描述'}
                 </p>
               )}
             </div>

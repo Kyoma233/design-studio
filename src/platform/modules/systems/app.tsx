@@ -32,7 +32,7 @@ const systemsTitle = (...parts: (string | undefined)[]) =>
           ? SYSTEM_SPECS[systemKeyFromIdentity(p)!].label
           : artifactLabel(p!),
       ),
-    'Systems',
+    '设计系统',
     APP_NAME,
   ].join(' — ');
 
@@ -76,11 +76,11 @@ function SystemsPlaces({ go }: PaletteContext) {
       {Object.entries(PROTOTYPE_SYSTEMS).map(([id, system]) => (
         <CommandItem
           key={id}
-          value={`${system.label} system components`}
+          value={`${system.label} 设计系统`}
           disabled={on(id)}
           onSelect={() => go({ to: systemPath(id) } as never)}
         >
-          {system.label} system
+          {system.label} 设计系统
         </CommandItem>
       ))}
     </>
@@ -92,7 +92,7 @@ function SystemsPalette(context: PaletteContext) {
   return (
     <>
       <CommandSeparator />
-      <CommandGroup heading='Systems'>
+      <CommandGroup heading='设计系统'>
         <SystemsPlaces {...context} />
       </CommandGroup>
     </>
@@ -105,7 +105,7 @@ function Overview() {
   const systems = Object.entries(PROTOTYPE_SYSTEMS).slice(0, 3);
   if (!systems.length) return null;
   return (
-    <HomeSection title='Systems' to='/systems'>
+    <HomeSection title='设计系统' to='/systems'>
       <ul>
         {systems.map(([id, s]) => (
           <ItemRow key={id} link={{ to: systemPath(id) }} icon={Shapes01Icon} title={s.label} />

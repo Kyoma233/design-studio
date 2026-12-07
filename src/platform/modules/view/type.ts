@@ -27,7 +27,7 @@ export default defineFileType({
   inPrototype: true,
   inSystemContent: false,
   fallback: false,
-  label: 'View',
+  label: '视图',
   identity: viewIdentity,
   extensions: ['.tsx', '.jsx'],
   language: 'tsx',

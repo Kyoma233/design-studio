@@ -20,10 +20,8 @@ export default function EmptyView({ path }: { path: string | null }) {
     <div className='flex min-h-full items-center justify-center p-8'>
       <Empty className='max-w-md flex-none border py-10'>
         <EmptyHeader>
-          <EmptyTitle>This view is empty</EmptyTitle>
-          <EmptyDescription>
-            Ask your agent to build something here. Describe what it's for and who it's for.
-          </EmptyDescription>
+          <EmptyTitle>此视图为空</EmptyTitle>
+          <EmptyDescription>请让智能体在此处构建一些东西。描述其用途和适用对象。</EmptyDescription>
         </EmptyHeader>
         {path && (
           <EmptyContent className='max-w-none flex-row items-center gap-2 rounded-lg bg-muted py-1.5 pr-1.5 pl-3 text-left'>
@@ -45,7 +43,7 @@ export default function EmptyView({ path }: { path: string | null }) {
                 setTimeout(() => setCopied(false), 1500);
               }}
             >
-              {copied ? 'Copied' : 'Copy prompt'}
+              {copied ? 'Copied' : '复制提示词'}
             </Button>
           </EmptyContent>
         )}

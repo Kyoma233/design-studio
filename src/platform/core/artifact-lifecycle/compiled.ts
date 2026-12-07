@@ -51,8 +51,7 @@ export function createCompiledTracker(
           timer = undefined;
           clearRetry();
           ++serial; // A read still in flight must not restart the deadline.
-          if (live)
-            lifecycle.unknown('The latest preview could not be verified. Repair the files or reload this view.');
+          if (live) lifecycle.unknown('最新预览无法验证。请修复文件或重新加载此视图。');
         }, timeout);
         // After a commit, a module the view loads lazily (an import() in an effect) records its
         // compiled inputs later, with no further commit to announce it. Look again until the deadline.
@@ -67,7 +66,7 @@ export function createCompiledTracker(
     } catch (error) {
       if (live && request === serial) {
         clearDeadline();
-        lifecycle.unknown(error instanceof Error ? error.message : 'Preview inputs could not be verified.');
+        lifecycle.unknown(error instanceof Error ? error.message : '无法验证预览输入。');
         if (failure) lifecycle.error(failure.detail, failure.retained);
       }
     }
@@ -133,7 +132,7 @@ export function compiledLifecycle(file: ArtifactFile, publish: (state: ArtifactL
     const marker = id?.lastIndexOf('/src/');
     const path = id && marker !== undefined && marker >= 0 ? id.slice(marker + 4) : id;
     if (path && (path === entry || tracker.includes(path)))
-      void tracker.compilationFailed(err.message ?? 'The latest code could not compile.');
+      void tracker.compilationFailed(err.message ?? '最新代码无法编译。');
   };
   import.meta.hot?.on('vite:error', compileError);
   // A compiled-module notification does not prove a React commit. Only renderer ready()

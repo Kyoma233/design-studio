@@ -4,10 +4,10 @@ import type { ModuleSpec } from '#studio/module';
 export default {
   lib: false,
   id: 'canvas',
-  label: 'Canvases',
+  label: '画布',
   version: '0.1.0',
   requires: '0.1.0',
-  description: 'An .excalidraw file opens as a page to arrange views, documents, and notes on.',
+  description: '一个 .excalidraw 文件会作为页面打开，用于在上面排列视图、文档和笔记。',
   optional: true,
   hosts: [{ id: 'canvas', scopes: ['prototype'], references: 'same-prototype' }],
   settings: { group: 'prototyping', order: 2 },

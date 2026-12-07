@@ -38,7 +38,7 @@ export default function SystemSetup({ system, label }: Props) {
       setCopied(true);
       setError('');
     } catch {
-      setError('Could not copy. Select the prompt below and paste it into your agent’s chat.');
+      setError('无法复制。请选中下方的提示词，粘贴到你的智能体对话中。');
     }
   }
   const block = 'min-w-0 rounded-xl border border-border/50 bg-muted/40 p-6';
@@ -48,23 +48,23 @@ export default function SystemSetup({ system, label }: Props) {
       <Tabs value={path} onValueChange={value => setPath(value as typeof path)} className='gap-4'>
         <section className={block} aria-labelledby='system-starting-point'>
           <h2 id='system-starting-point' className={heading}>
-            1. Choose your system foundation
+            1. 选择你的系统基础
           </h2>
-          <TabsList aria-label='System starting point' className='max-w-full overflow-x-auto'>
-            <TabsTrigger value='shadcn'>Curate from shadcn</TabsTrigger>
-            <TabsTrigger value='import'>Bring your own</TabsTrigger>
+          <TabsList aria-label='设计系统起始模板' className='max-w-full overflow-x-auto'>
+            <TabsTrigger value='shadcn'>从 shadcn 挑选</TabsTrigger>
+            <TabsTrigger value='import'>自带</TabsTrigger>
           </TabsList>
         </section>
         <section className={block} aria-labelledby='system-choices'>
           <h2 id='system-choices' className={heading}>
-            2. Add your setup details
+            2. 添加你的设置详情
           </h2>
           {(['shadcn', 'import'] as const).map(id => (
             <TabsContent key={id} value={id} className='space-y-4'>
               {id === 'shadcn' ? (
                 <>
                   <p className='text-sm leading-6 text-muted-foreground'>
-                    Bring a preset from shadcn’s builder, a DESIGN.md, or both.
+                    从 shadcn 的构建器、一个 DESIGN.md 文件或两者中引入一个预设。
                   </p>
                   <a
                     href='https://ui.shadcn.com/create'
@@ -72,31 +72,29 @@ export default function SystemSetup({ system, label }: Props) {
                     rel='noreferrer'
                     className={buttonVariants({ variant: 'default', size: 'sm' })}
                   >
-                    Open shadcn builder
+                    打开 shadcn 构建器
                     <HugeiconsIcon icon={ArrowUpRight01Icon} className='size-3' aria-hidden />
                   </a>
                   <div>
                     <div className='mb-2 flex items-center gap-2'>
                       <label htmlFor='curation-preset' className='text-sm font-medium'>
-                        Paste your preset here
+                        在此处粘贴你的预设
                       </label>
                       <Tooltip>
                         <TooltipTrigger
-                          render={
-                            <Button variant='ghost' size='icon-sm' aria-label='Where to find your shadcn preset' />
-                          }
+                          render={<Button variant='ghost' size='icon-sm' aria-label='在哪里找到你的 shadcn 预设' />}
                         >
                           <HugeiconsIcon icon={HelpCircleIcon} className='size-4' aria-hidden />
                         </TooltipTrigger>
                         <TooltipContent side='top' className='block max-w-64 p-3'>
                           <p className='mb-3 leading-5'>
-                            Find <strong>--preset</strong> at the bottom of shadcn’s sidebar. Paste that code here.
+                            在 shadcn 侧边栏底部找到 <strong>--preset</strong> 对应的代码，粘贴到这里。
                           </p>
                           <img
                             src={presetHelpImage}
                             width={192}
                             height={194}
-                            alt='Bottom of shadcn’s builder sidebar showing the --preset b0 control above Open Preset and Shuffle.'
+                            alt='shadcn 构建器侧边栏底部，显示“打开预设”和“随机”上方的 --preset b0 控件。'
                             className='mx-auto rounded-md'
                           />
                         </TooltipContent>
@@ -105,7 +103,7 @@ export default function SystemSetup({ system, label }: Props) {
                     <Input
                       id='curation-preset'
                       value={preset}
-                      placeholder='Preset code or builder link'
+                      placeholder='预设代码或构建器链接'
                       onChange={event => setPreset(event.target.value)}
                     />
                   </div>
@@ -116,20 +114,19 @@ export default function SystemSetup({ system, label }: Props) {
                     <Input
                       id='curation-design-md'
                       value={designMd}
-                      placeholder='Paste a link or the full path to your DESIGN.md'
+                      placeholder='粘贴你的 DESIGN.md 的链接或完整路径'
                       onChange={event => setDesignMd(event.target.value)}
                     />
                   </div>
                 </>
               ) : (
                 <p className='text-sm leading-6 text-muted-foreground'>
-                  Your agent will inspect the code and recommend what to import first, what needs adaptation, and what’s
-                  missing.
+                  你的智能体将检查代码，并推荐首先导入哪些内容、哪些需要调整以及缺少哪些内容。
                 </p>
               )}
               <div>
                 <label htmlFor={'curation-materials-' + id} className='mb-2 block text-sm font-medium'>
-                  {id === 'import' ? 'React project or component library' : 'What do you want to build?'}{' '}
+                  {id === 'import' ? 'React 项目或组件库' : '你想构建什么？'}{' '}
                   <span className='font-normal text-muted-foreground'>(optional)</span>
                 </label>
                 <Textarea
@@ -138,15 +135,15 @@ export default function SystemSetup({ system, label }: Props) {
                   rows={3}
                   placeholder={
                     id === 'import'
-                      ? 'Paste a repository URL or the full path to its folder'
+                      ? '粘贴仓库 URL 或其文件夹的完整路径'
                       : 'For example: A dashboard for tracking customer support requests'
                   }
                   onChange={event => setMaterials(previous => ({ ...previous, [id]: event.target.value }))}
                 />
                 <p className='mt-2 text-xs text-muted-foreground'>
                   {id === 'import'
-                    ? 'Leave this blank and your agent will ask for the source in chat.'
-                    : 'Your agent uses this to choose the first components.'}
+                    ? '留空此项，你的智能体将在聊天中询问来源。'
+                    : '你的智能体使用此内容来选择初始组件。'}
                 </p>
               </div>
               {id !== 'import' && (
@@ -159,7 +156,7 @@ export default function SystemSetup({ system, label }: Props) {
                     rows={3}
                     id={'curation-components-' + id}
                     value={components[id]}
-                    placeholder='For example: Buttons, a data table, and a date picker'
+                    placeholder='例如：按钮、数据表和日期选择器'
                     onChange={event => setComponents(previous => ({ ...previous, [id]: event.target.value }))}
                   />
                 </div>
@@ -170,20 +167,20 @@ export default function SystemSetup({ system, label }: Props) {
       </Tabs>
       <section className={block} aria-labelledby='system-prompt'>
         <h2 id='system-prompt' className={heading}>
-          3. Copy and send your prompt
+          3. 复制并发送你的提示
         </h2>
         <p className='mb-4 text-sm leading-6 text-muted-foreground'>
-          Paste this into your agent’s chat and send. Your agent will ask for any files it needs.
+          将此内容粘贴到智能体的聊天框中并发送。智能体会请求所需的任何文件。
         </p>
         <p className='select-text whitespace-pre-wrap rounded-lg border border-border bg-background p-4 text-sm leading-6'>
           {prompt}
         </p>
         <Button className='mt-4' onClick={() => void copy()}>
           <HugeiconsIcon icon={Copy01Icon} className='size-4' aria-hidden />
-          {copied ? 'Prompt copied' : 'Copy prompt'}
+          {copied ? '提示词已复制' : '复制提示词'}
         </Button>
         <p role='status' className='mt-2 text-xs text-muted-foreground'>
-          {error || (copied ? 'Paste into your agent’s chat and send to continue.' : '')}
+          {error || (copied ? '将其粘贴到智能体的聊天框中并发送以继续。' : '')}
         </p>
       </section>
     </div>

@@ -14,13 +14,13 @@ export default function FileError({ error }: FallbackProps) {
   };
   return (
     <div role='alert' className='max-w-2xl space-y-3 p-8'>
-      <p className='text-sm font-medium'>This page couldn't load. Copy the error and give it to your agent.</p>
+      <p className='text-sm font-medium'>此页面无法加载。请复制错误信息并将其告知你的智能体。</p>
       <pre className='overflow-auto rounded-md bg-muted p-3 text-sm whitespace-pre-wrap text-muted-foreground'>
         {message}
       </pre>
       <Button variant='outline' size='sm' onClick={copy}>
         <HugeiconsIcon icon={copied ? Tick02Icon : Copy01Icon} size={14} />
-        {copied ? 'Copied' : 'Copy error'}
+        {copied ? 'Copied' : '复制错误'}
       </Button>
     </div>
   );

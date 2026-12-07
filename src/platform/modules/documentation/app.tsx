@@ -32,7 +32,7 @@ async function manualLoader(slug: string, mode?: 'source') {
       filePath: path.slice(3),
       source: { path },
       title: page?.title ?? slug,
-      pageTitle: [page?.title ?? slug, 'Source', APP_NAME].join(' — '),
+      pageTitle: [page?.title ?? slug, '源码', APP_NAME].join(' — '),
     };
   }
   if (!page) throw notFound();
@@ -46,7 +46,7 @@ async function manualLoader(slug: string, mode?: 'source') {
     title,
     description,
     toc,
-    pageTitle: [title, 'Manual', APP_NAME].filter(Boolean).join(' — '),
+    pageTitle: [title, '手册', APP_NAME].filter(Boolean).join(' — '),
   };
 }
 
@@ -59,7 +59,7 @@ function ManualPalette({ manifest, go }: PaletteContext) {
   return (
     <>
       <CommandSeparator />
-      <CommandGroup heading='Manual'>
+      <CommandGroup heading='手册'>
         {pages.map(page => (
           <CommandItem
             key={'manual:' + page.slug}

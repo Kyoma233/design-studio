@@ -13,7 +13,7 @@ const policy = { ...prototypeFileTreePolicy, artifactActions: contributedArtifac
 
 export default function PrototypeNav({ proto, current }: { proto: Prototype; current: Artifact | undefined }) {
   return (
-    <SectionNav label='Prototype navigation'>
+    <SectionNav label='原型导航'>
       <PrototypeHeader proto={proto} />
       <FileTree policy={policy} proto={proto} current={current} />
     </SectionNav>

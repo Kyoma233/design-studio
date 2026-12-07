@@ -16,7 +16,7 @@ export const Confirm = () => (
     <DialogTrigger render={<Button variant='outline' />}>Discard changes</DialogTrigger>
     <DialogContent showCloseButton={false}>
       <DialogHeader>
-        <DialogTitle>Discard your changes?</DialogTitle>
+        <DialogTitle>要放弃你的更改吗？</DialogTitle>
         <DialogDescription>You have unsaved changes. They'll be lost if you leave.</DialogDescription>
       </DialogHeader>
       <DialogFooter>
@@ -29,16 +29,16 @@ export const Confirm = () => (
 
 export const WithField = () => (
   <Dialog>
-    <DialogTrigger render={<Button variant='outline' />}>Rename</DialogTrigger>
+    <DialogTrigger render={<Button variant='outline' />}>重命名</DialogTrigger>
     <DialogContent>
       <DialogHeader>
-        <DialogTitle>Rename prototype</DialogTitle>
+        <DialogTitle>重命名原型</DialogTitle>
         <DialogDescription>Its link changes with its name.</DialogDescription>
       </DialogHeader>
-      <Input defaultValue='Checkout flow' aria-label='Name' />
+      <Input defaultValue='Checkout flow' aria-label='名称' />
       <DialogFooter>
         <DialogClose render={<Button variant='outline' />}>Cancel</DialogClose>
-        <DialogClose render={<Button />}>Rename</DialogClose>
+        <DialogClose render={<Button />}>重命名</DialogClose>
       </DialogFooter>
     </DialogContent>
   </Dialog>

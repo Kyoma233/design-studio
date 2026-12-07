@@ -75,7 +75,7 @@ export function ArtifactHost({
             result: {
               state: 'unavailable',
               code: 'unavailable',
-              message: error instanceof Error ? error.message : 'This inventory could not load.',
+              message: error instanceof Error ? error.message : '无法加载内容清单。',
             },
           });
       },
@@ -95,7 +95,7 @@ export function ArtifactHost({
     <Pending loadingStartedAt={started} />
   ) : (
     <p role='status' className='p-4 text-sm text-muted-foreground'>
-      Loading preview…
+      正在加载预览…
     </p>
   );
   const preview =
@@ -135,7 +135,7 @@ export function ArtifactHost({
             resetKeys={[request.reference, Embed, revision]}
             fallback={
               <p role='alert' className='p-4 text-sm'>
-                This preview could not render. Open the file to inspect it.
+                此预览无法渲染。请打开文件以进行检查。
               </p>
             }
           >

@@ -25,9 +25,9 @@ type Kind = keyof SystemComponentDoc['files'];
 
 // What each tab holds, in order, and how the editor opens its file (Markdown as a document; the rest as text).
 const TABS: { kind: Kind; label: string; missing: string }[] = [
-  { kind: 'doc', label: 'Page', missing: 'This component has no page yet.' },
-  { kind: 'examples', label: 'Examples', missing: 'This component has no examples yet.' },
-  { kind: 'source', label: 'Component', missing: 'This component has no file yet.' },
+  { kind: 'doc', label: '页面', missing: 'This component has no page yet.' },
+  { kind: 'examples', label: '示例', missing: 'This component has no examples yet.' },
+  { kind: 'source', label: '组件', missing: 'This component has no file yet.' },
 ];
 
 const headerClass = 'flex h-[57px] shrink-0 items-center gap-3 border-b border-border px-4 text-[12px]';
@@ -81,7 +81,7 @@ export function ComponentEditor({
   );
   const done = (
     <Button size='sm' variant='outline' onClick={onDone} title={`Return to rendered view (${shortcutLabel('source')})`}>
-      Done
+      完成
     </Button>
   );
 
@@ -118,11 +118,9 @@ export function ComponentEditor({
           <div className='grid flex-1 place-items-center p-8'>
             <div className='max-w-sm text-center'>
               <p className='text-sm font-medium text-foreground'>{tab.missing}</p>
-              <p className='mt-1 mb-4 text-sm text-muted-foreground'>
-                Create the files this component is missing, from a template.
-              </p>
+              <p className='mt-1 mb-4 text-sm text-muted-foreground'>根据模板创建该组件缺失的文件。</p>
               <Button onClick={addFiles} disabled={adding || !editable}>
-                {adding ? 'Creating' : 'Create files'}
+                {adding ? 'Creating' : '创建文件'}
               </Button>
             </div>
           </div>
@@ -137,12 +135,12 @@ export function ComponentEditor({
       >
         <DialogContent showCloseButton={false}>
           <DialogHeader>
-            <DialogTitle>Discard your changes?</DialogTitle>
+            <DialogTitle>要放弃你的更改吗？</DialogTitle>
             <DialogDescription>You have unsaved changes to {path}. They'll be lost if you leave.</DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant='outline' onClick={() => setPending(null)}>
-              Keep editing
+              继续编辑
             </Button>
             <Button
               variant='destructive'
@@ -153,7 +151,7 @@ export function ComponentEditor({
                 action?.();
               }}
             >
-              Discard
+              放弃
             </Button>
           </DialogFooter>
         </DialogContent>

@@ -16,7 +16,7 @@ type DocLayoutProps = {
 };
 
 // A Markdown document: title and description from its frontmatter, the content,
-// and an "On this page" list when the frontmatter says `toc: true`.
+// and an "本页内容" list when the frontmatter says `toc: true`.
 export function DocLayout({ Component, title, description, toc, scrollKey, footer, actions }: DocLayoutProps) {
   const contentRef = useRef<HTMLDivElement>(null);
 

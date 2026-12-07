@@ -33,19 +33,14 @@ export function requestMutation<T extends { manifest: Manifest }>(
         Array.isArray(manifest.sections) ||
         !Object.values(manifest.sections).every(Array.isArray)
       )
-        throw new ClientError('invalid_response', 'Studio mutation reply is missing a valid content inventory.');
+        throw new ClientError('invalid_response', '工作室变更回复缺少有效的内容清单。');
       let result: T;
       try {
         result = validate(reply);
       } catch (cause) {
         throw cause instanceof ClientError
           ? cause
-          : new ClientError(
-              'invalid_response',
-              'Studio mutation reply contains invalid resource metadata.',
-              undefined,
-              cause,
-            );
+          : new ClientError('invalid_response', '工作室变更回复包含无效的资源元数据。', undefined, cause);
       }
       setManifest(result.manifest);
       listeners.forEach(refresh => refresh());

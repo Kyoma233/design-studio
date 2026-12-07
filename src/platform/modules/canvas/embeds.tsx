@@ -196,7 +196,7 @@ function CanvasItemInner({
           <div className='canvas-overview'>
             <span>
               {resolution.state === 'resolved' ? artifactLabel(resolution.target.item.path) : 'File'}
-              {waiting && !mounted && <small>Tap to load</small>}
+              {waiting && !mounted && <small>轻点加载</small>}
             </span>
           </div>
         )}

@@ -53,7 +53,7 @@ function LoadError({ error, reset }: { error: unknown; reset: () => void }) {
   const router = useRouter();
   return (
     <div role='alert' className='space-y-3 p-8'>
-      <p className='text-sm font-medium'>This page couldn't load.</p>
+      <p className='text-sm font-medium'>此页面无法加载。</p>
       <p className='text-sm text-muted-foreground'>{error instanceof Error ? error.message : String(error)}</p>
       <Button
         variant='outline'
@@ -61,7 +61,7 @@ function LoadError({ error, reset }: { error: unknown; reset: () => void }) {
           void router.invalidate().then(reset);
         }}
       >
-        Try again
+        重试
       </Button>
     </div>
   );
@@ -98,7 +98,7 @@ const settingsRoute = createRoute({
     if (!import.meta.env.DEV) throw notFound();
   },
   loader: () => Settings?.preload?.(),
-  head: () => ({ meta: [{ title: 'Studio settings — ' + APP_NAME }] }),
+  head: () => ({ meta: [{ title: '工作室设置 — ' + APP_NAME }] }),
   component: () =>
     Settings && (
       <Suspense fallback={null}>
@@ -162,7 +162,7 @@ async function ownerDocument(ownerId: string, file: string, mode?: 'source') {
   }
   if (import.meta.env.DEV && mode === 'source') {
     await DocumentationEditor?.preload?.();
-    return { editing: true as const, path: source, filePath: source, title: 'Source' };
+    return { editing: true as const, path: source, filePath: source, title: '源码' };
   }
   const mod = await loadReference(source);
   if (!mod) throw notFound();
@@ -248,7 +248,7 @@ const contextItemRoute = createRoute({
   ),
 });
 
-// ?mode=source shows an item's text instead of the item (dev only): "Edit source" in its file menu.
+// ?mode=source shows an item's text instead of the item (dev only): "编辑源码" in its file menu.
 type ItemSearch = { mode?: 'source' };
 
 // Loads an item before the route renders, so the current one stays on screen until the next
@@ -377,7 +377,7 @@ function ItemPage({ data }: { data: ItemData | undefined }) {
   if (!data) return null;
   const done = (
     <Button size='sm' variant='outline' onClick={toggle} title={`Return to rendered view (${shortcutLabel('source')})`}>
-      Done
+      完成
     </Button>
   );
   const Page = preview && fileTypeModules[preview.fileType].Page;
@@ -396,7 +396,7 @@ function ItemPage({ data }: { data: ItemData | undefined }) {
             <p>{preview.unavailable}</p>
             {import.meta.env.DEV && (
               <Button className='mt-4' variant='outline' onClick={toggle}>
-                Open source
+                打开源码
               </Button>
             )}
           </div>

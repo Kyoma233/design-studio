@@ -2,13 +2,13 @@ import type { SystemSpec } from '../../modules/systems/spec.ts';
 
 // Studio's supplied toolkit and operating guidance. Prototype systems remain independent.
 export default {
-  label: 'Studio',
+  label: '工作室',
   status: 'active',
   role: 'platform',
   themeClass: 'studio-theme',
   styling: 'tailwind',
   colorModes: ['light', 'dark'],
-  screens: [{ name: 'Desktop', width: 1440 }],
+  screens: [{ name: '桌面', width: 1440 }],
   docs: 'off',
   libraries: [],
   origin: 'shadcn',

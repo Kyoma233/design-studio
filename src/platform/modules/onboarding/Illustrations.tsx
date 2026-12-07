@@ -14,7 +14,7 @@ export function AgentSketch() {
       viewBox='0 0 440 210'
       className='h-44 w-full text-foreground'
       role='img'
-      aria-label='Describe your idea to your coding agent, then try and refine the result in Design Studio.'
+      aria-label='向你的编码智能体描述你的想法，然后在 Design Studio 中尝试优化结果。'
     >
       <defs>
         <pattern id={id} width='16' height='16' patternUnits='userSpaceOnUse'>
@@ -26,10 +26,10 @@ export function AgentSketch() {
         <rect x='32' y='32' width='200' height='134' rx='5' fill={paper} stroke={border} />
         <path d='M32 58H232' stroke={border} />
         <text x='47' y='49' fontSize='12' fill={muted}>
-          Your coding agent
+          你的编码智能体
         </text>
         <text x='47' y='86' fontSize='12' fill={ink}>
-          Let’s explore an idea.
+          一起探索一个想法。
         </text>
         <path d='M47 104H177M47 115H206M47 126H164' stroke='currentColor' opacity='.2' />
         <rect x='47' y='138' width='56' height='14' rx='3' fill='currentColor' opacity='.08' />
@@ -60,12 +60,12 @@ export function ArtifactSketch({ kind }: { kind: string }) {
       role='img'
       aria-label={
         kind === 'view'
-          ? 'An inbox screen with messages to explore.'
+          ? '一个包含待查看消息的收件箱界面。'
           : kind === 'document'
-            ? 'A brief explaining the problem and audience.'
+            ? '用于说明问题与目标用户的简报。'
             : kind === 'diagrams'
               ? 'A flow from receiving a message to reviewing and resolving it.'
-              : 'Screens, a brief, and a flow arranged together on a canvas.'
+              : '屏幕、需求说明和流程在画布上共同排列。'
       }
     >
       {kind === 'view' && (
@@ -73,7 +73,7 @@ export function ArtifactSketch({ kind }: { kind: string }) {
           <rect x='63' y='9' width='314' height='132' rx='4' fill={paper} stroke={border} />
           <path d='M63 35H377M126 35V141' stroke={border} />
           <text x='77' y='27' fontSize='11' fill={muted}>
-            Feedback inbox
+            反馈收件箱
           </text>
           <path d='M76 51H111M76 63H101M76 75H105' stroke='currentColor' opacity='.25' />
           <rect x='140' y='47' width='61' height='16' rx='3' fill='currentColor' opacity='.08' />
@@ -88,14 +88,14 @@ export function ArtifactSketch({ kind }: { kind: string }) {
         <>
           <rect x='102' y='8' width='236' height='135' rx='4' fill={paper} stroke={border} />
           <text x='121' y='33' fontSize='13' fill={ink}>
-            The idea we’re exploring
+            我们正在探索的想法
           </text>
           <text x='121' y='58' fontSize='10' fill={muted}>
-            The problem
+            问题
           </text>
           <path d='M121 69H317M121 78H299M121 87H307' stroke='currentColor' opacity='.25' />
           <text x='121' y='109' fontSize='10' fill={muted}>
-            Who it’s for
+            适用人群
           </text>
           <path d='M121 120H311M121 129H279' stroke='currentColor' opacity='.25' />
         </>
@@ -110,13 +110,13 @@ export function ArtifactSketch({ kind }: { kind: string }) {
           <path d='M122 75H178M262 75H317' stroke='currentColor' opacity='.4' />
           <g fontSize='12' fill={ink} textAnchor='middle'>
             <text x='72' y='80'>
-              Receive
+              接收
             </text>
             <text x='220' y='80'>
-              Review
+              评审
             </text>
             <text x='367' y='80'>
-              Resolve
+              解决
             </text>
           </g>
         </>
@@ -131,13 +131,13 @@ export function ArtifactSketch({ kind }: { kind: string }) {
           </g>
           <g fontSize='11' fill={muted}>
             <text x='48' y='39'>
-              A screen
+              屏幕
             </text>
             <text x='199' y='28'>
-              The brief
+              简报
             </text>
             <text x='329' y='50'>
-              A note
+              便签
             </text>
           </g>
           <path
@@ -157,17 +157,17 @@ export function ArtifactSketch({ kind }: { kind: string }) {
 }
 
 const storyLabels: Record<string, string> = {
-  toolkit: 'Components and a theme become a screen that fits your product.',
-  context: 'Product knowledge guides a design decision for your audience.',
-  skills: 'A design critique skill is invoked with a slash command in the agent chat.',
-  brief: 'A Markdown brief stays inside the prototype as lasting context.',
-  'brief-chat': 'Discuss the problem, audience, and learning goal with your agent.',
-  lofi: 'A simple wireframe shows layout and navigation without visual detail.',
-  publish: 'A local prototype becomes a viewing site with a web address.',
-  share: 'A shared site link opens a read-only viewer of prototypes and artifacts.',
+  toolkit: '组件和主题共同构成一个契合你产品的屏幕。',
+  context: '产品知识可为你的目标受众提供设计决策指导。',
+  skills: '在智能体聊天中，通过斜杠命令调用设计评审技能。',
+  brief: 'Markdown 简报会作为持久上下文保留在原型中。',
+  'brief-chat': '与你的智能体讨论问题、受众和学习目标。',
+  lofi: '简单的线框图仅展示布局和导航，不含视觉细节。',
+  publish: '本地原型会变成一个带有网页地址的查看站点。',
+  share: '共享站点链接会打开一个用于查看原型和制品的只读预览。',
   source: 'Two teammates work from the same repository of code and context.',
-  modules: 'A canvas module adds a capability to the existing studio.',
-  explore: 'Curated prototype examples ready to explore.',
+  modules: '画布模块为现有的工作室增加一项功能。',
+  explore: '精心挑选的原型示例，随时可供探索。',
 };
 function Screen({ x, y, label, width = 150 }: { x: number; y: number; label: string; width?: number }) {
   return (
@@ -198,30 +198,30 @@ export function StorySketch({ kind, exampleIds }: { kind: string; exampleIds?: s
         <>
           <rect x='24' y='24' width='158' height='132' rx='5' fill={paper} stroke={border} />
           <text x='38' y='46' fill={muted} fontSize='12'>
-            Your toolkit
+            你的工具箱
           </text>
           {[0, 1, 2].map(i => (
             <circle key={i} cx={48 + i * 30} cy='69' r='9' fill={ink} opacity={0.15 + i * 0.25} />
           ))}
           <rect x='38' y='92' width='64' height='21' rx='5' fill={ink} />
           <text x='49' y='107' fontSize='10' fill={paper}>
-            Button
+            按钮
           </text>
           <rect x='38' y='124' width='126' height='18' rx='3' fill={paper} stroke={border} />
           <Arrow x={194} y={90} length={38} />
-          <Screen x={249} y={38} label='Your product' width={166} />
+          <Screen x={249} y={38} label='你的产品' width={166} />
         </>
       )}
       {kind === 'context' && (
         <>
           <rect x='25' y='29' width='166' height='122' rx='4' fill={paper} stroke={border} />
           <text x='40' y='53' fontSize='12' fill={ink}>
-            Who we’re designing for
+            我们在为谁设计
           </text>
           <circle cx='53' cy='80' r='11' fill={ink} opacity='.1' />
           <path d='M76 76H173M76 88H147M40 112H174M40 127H156' stroke={ink} opacity='.25' />
           <Arrow x={204} y={89} length={30} />
-          <Screen x={250} y={38} label='A choice that fits' width={165} />
+          <Screen x={250} y={38} label='一个合适的选项' width={165} />
           <circle cx='365' cy='118' r='15' fill={paper} stroke={ink} />
           <path d='M358 118l5 5l9-11' stroke={ink} fill='none' />
         </>
@@ -230,23 +230,23 @@ export function StorySketch({ kind, exampleIds }: { kind: string; exampleIds?: s
         <>
           <rect x='28' y='35' width='166' height='110' rx='5' fill={paper} stroke={border} />
           <text x='43' y='58' fontSize='12' fill={ink}>
-            Design critique skill
+            设计评审技能
           </text>
           <text x='43' y='85' fontSize='11' fill={muted}>
-            Run a design critique
+            执行设计评审
           </text>
           <path d='M43 104H174M43 118H149' stroke={ink} opacity='.25' />
           <Arrow x={207} y={89} length={30} />
           <rect x='250' y='43' width='162' height='94' rx='5' fill={paper} stroke={border} />
           <text x='266' y='65' fontSize='12' fill={ink}>
-            Your agent
+            你的智能体
           </text>
           <rect x='260' y='77' width='142' height='24' rx='4' fill={paper} stroke={border} />
           <text x='266' y='93' fontSize='10' fontFamily='monospace' fill={ink}>
             /design-critique
           </text>
           <text x='266' y='121' fontSize='10' fill={muted}>
-            Running design critique
+            正在执行设计评审
           </text>
         </>
       )}
@@ -254,9 +254,9 @@ export function StorySketch({ kind, exampleIds }: { kind: string; exampleIds?: s
         <>
           <rect x='24' y='15' width='183' height='150' rx='4' fill={paper} stroke={border} />
           <text x='40' y='35' fontSize='12' fill={ink}>
-            {kind === 'brief' ? 'brief.md' : 'Your brief'}
+            {kind === 'brief' ? 'brief.md' : '你的简报'}
           </text>
-          {['The problem', 'Who it’s for', 'What we want to learn'].map((label, i) => (
+          {['问题', '适用人群', '我们希望了解的内容'].map((label, i) => (
             <g key={label}>
               <text x='40' y={61 + i * 34} fontSize='10' fill={muted}>
                 {label}
@@ -265,7 +265,7 @@ export function StorySketch({ kind, exampleIds }: { kind: string; exampleIds?: s
             </g>
           ))}
           <Arrow x={219} y={91} length={23} />
-          <Screen x={257} y={38} label={kind === 'brief' ? 'Your prototype' : 'First concept'} width={157} />
+          <Screen x={257} y={38} label={kind === 'brief' ? '你的原型' : '首个概念'} width={157} />
           {kind === 'brief' && (
             <>
               <rect x='303' y='107' width='98' height='24' rx='3' fill={paper} stroke={border} />
@@ -288,7 +288,7 @@ export function StorySketch({ kind, exampleIds }: { kind: string; exampleIds?: s
       )}
       {kind === 'publish' && (
         <>
-          <Screen x={22} y={39} label='Local prototype' width={151} />
+          <Screen x={22} y={39} label='本地原型' width={151} />
           <Arrow x={187} y={92} length={43} />
           <Screen x={247} y={39} label='prototype.example' width={169} />
           <circle cx='392' cy='24' r='15' fill={paper} stroke={muted} />
@@ -300,14 +300,14 @@ export function StorySketch({ kind, exampleIds }: { kind: string; exampleIds?: s
         <>
           <rect x='22' y='56' width='169' height='66' rx='5' fill={paper} stroke={border} />
           <text x='38' y='79' fontSize='12' fill={ink}>
-            Your published site
+            你发布的站点
           </text>
           <path d='M38 100H171' stroke={ink} opacity='.3' />
           <Arrow x={204} y={88} length={28} />
-          <Screen x={249} y={26} label='Read-only viewer' width={164} />
+          <Screen x={249} y={26} label='只读预览' width={164} />
           <rect x='283' y='139' width='132' height='29' rx='6' fill={paper} stroke={border} />
           <text x='294' y='157' fontSize='11' fill={muted}>
-            “Let’s try this idea.”
+            “试试这个想法。”
           </text>
         </>
       )}
@@ -315,9 +315,9 @@ export function StorySketch({ kind, exampleIds }: { kind: string; exampleIds?: s
         <>
           <rect x='158' y='27' width='124' height='123' rx='5' fill={paper} stroke={border} />
           <text x='174' y='51' fontSize='12' fill={ink}>
-            Shared source
+            共享源码
           </text>
-          {['Code', 'Context', 'Assets'].map((label, i) => (
+          {['Code', '上下文', '资源'].map((label, i) => (
             <text key={label} x='176' y={79 + i * 24} fontSize='11' fill={muted}>
               {label}
             </text>
@@ -333,11 +333,11 @@ export function StorySketch({ kind, exampleIds }: { kind: string; exampleIds?: s
       )}
       {kind === 'modules' && (
         <>
-          <Screen x={24} y={39} label='Your studio' width={168} />
+          <Screen x={24} y={39} label='你的工作室' width={168} />
           <path d='M207 89H239M223 73V105' stroke={muted} />
           <rect x='255' y='27' width='161' height='126' rx='5' fill={paper} stroke={border} />
           <text x='270' y='49' fontSize='12' fill={ink}>
-            Canvas module
+            画布模块
           </text>
           <g fill='none' stroke={muted}>
             <rect x='271' y='65' width='44' height='36' rx='3' />
@@ -353,7 +353,7 @@ export function StorySketch({ kind, exampleIds }: { kind: string; exampleIds?: s
               <rect x='20' y='27' width='195' height='137' rx='5' fill={paper} stroke={border} />
               <path d='M20 53H215M62 53V164' stroke={border} />
               <text x='33' y='44' fontSize='13' fill={muted}>
-                Product example
+                产品示例
               </text>
               <path d='M32 69H50M32 82H45M32 95H49' stroke={ink} opacity='.25' />
               <text x='74' y='72' fontSize='11' fill={ink}>
@@ -386,10 +386,10 @@ export function StorySketch({ kind, exampleIds }: { kind: string; exampleIds?: s
               <rect x='235' y='16' width='185' height='146' rx='5' fill={paper} stroke={border} />
               <path d='M235 42H420' stroke={border} />
               <text x='248' y='33' fontSize='13' fill={muted}>
-                Marketing example
+                营销示例
               </text>
               <text x='249' y='66' fontSize='13' fill={ink}>
-                Hear every
+                倾听每一个
               </text>
               <text x='249' y='83' fontSize='13' fill={ink}>
                 customer.
@@ -397,7 +397,7 @@ export function StorySketch({ kind, exampleIds }: { kind: string; exampleIds?: s
               <path d='M249 96H394M249 104H359' stroke={ink} opacity='.25' />
               <rect x='249' y='118' width='58' height='19' rx='4' fill={ink} />
               <text x='278' y='127.5' textAnchor='middle' dominantBaseline='middle' fontSize='9' fill={paper}>
-                Start free
+                免费开始
               </text>
               <rect x='320' y='116' width='85' height='31' rx='3' fill={paper} stroke={border} />
               <path d='M331 126H393M331 137H370' stroke={ink} opacity='.2' />
@@ -420,22 +420,22 @@ export function ScopeDiagram() {
   return (
     <div
       role='img'
-      aria-label='Nested editing scopes: New contributors start with their own prototypes by default. System maintainers also edit assigned systems. Admins can edit the whole Studio.'
+      aria-label='嵌套编辑范围：新协作者默认从自己的原型开始。设计系统维护者也可以编辑已分配的设计系统。管理员可以编辑整个工作室。'
       className='mx-auto w-full max-w-[26rem] py-2'
     >
       <div className='rounded border border-border bg-background p-3'>
         <div className='flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm leading-5'>
-          <span>Admin</span>
-          <span className='text-muted-foreground'>The whole Studio</span>
+          <span>管理员</span>
+          <span className='text-muted-foreground'>整个工作室</span>
         </div>
         <div className='mt-2 rounded border border-border p-3'>
           <div className='flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm leading-5'>
-            <span>System maintainer</span>
-            <span className='text-muted-foreground'>Assigned systems</span>
+            <span>设计系统维护者</span>
+            <span className='text-muted-foreground'>已分配的设计系统</span>
           </div>
           <div className='mt-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 rounded border border-border px-3 py-2 text-sm leading-5'>
-            <span>Contributor (default)</span>
-            <span className='text-muted-foreground'>Your prototypes</span>
+            <span>协作者（默认）</span>
+            <span className='text-muted-foreground'>你的原型</span>
           </div>
         </div>
       </div>

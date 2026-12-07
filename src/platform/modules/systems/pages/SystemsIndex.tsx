@@ -54,9 +54,7 @@ export default function SystemsIndex() {
         spec,
         description:
           intro?.summary ??
-          (spec.role === 'platform'
-            ? 'The toolkit for Design Studio’s interface.'
-            : 'Components, theme, assets, and guidance for your prototypes.'),
+          (spec.role === 'platform' ? 'Design Studio 界面工具包。' : '用于你原型的组件、主题、资源和指南。'),
       };
     })
     .sort(
@@ -66,7 +64,7 @@ export default function SystemsIndex() {
         a.spec.label.localeCompare(b.spec.label),
     );
   const filtered = items.filter(item =>
-    [item.id, item.spec.label, item.description, item.id === DEFAULT_SYSTEM ? 'Default' : ''].some(value =>
+    [item.id, item.spec.label, item.description, item.id === DEFAULT_SYSTEM ? '默认' : ''].some(value =>
       value.toLowerCase().includes(q.trim().toLowerCase()),
     ),
   );
@@ -74,19 +72,17 @@ export default function SystemsIndex() {
     item.spec.role === 'platform' ? (
       <Tooltip>
         <TooltipTrigger render={<Badge variant='secondary' tabIndex={0} className='cursor-help' />}>
-          Platform
+          平台
         </TooltipTrigger>
-        <TooltipContent>
-          Powers Design Studio’s interface. Required by the platform and unavailable for prototypes.
-        </TooltipContent>
+        <TooltipContent>为 Design Studio 的界面提供动力。平台必需功能，无法用于原型。</TooltipContent>
       </Tooltip>
     ) : item.id === DEFAULT_SYSTEM ? (
-      <Badge variant='secondary'>Default</Badge>
+      <Badge variant='secondary'>默认</Badge>
     ) : undefined;
   const usage = (item: (typeof items)[number]) => {
     if (item.spec.role !== 'prototype') return undefined;
     const count = systemUsage(manifest.prototypes, item.id).count;
-    return `Used by ${count} ${count === 1 ? 'prototype' : 'prototypes'}`;
+    return `被 ${count} 个原型使用`;
   };
   const active = filtered.filter(item => item.spec.status === 'active');
   const archived = filtered.filter(item => item.spec.status === 'archived');
@@ -131,9 +127,9 @@ export default function SystemsIndex() {
     <main className='mx-auto w-full max-w-5xl px-6 pt-12 pb-8'>
       <SystemActionToast />
       <header className='mb-6'>
-        <h1 className='text-2xl font-semibold tracking-tight text-foreground'>Systems</h1>
+        <h1 className='text-2xl font-semibold tracking-tight text-foreground'>设计系统</h1>
         <div className='mt-0.5 flex flex-wrap items-center justify-between gap-4'>
-          <p className='min-w-0 text-sm leading-8 text-muted-foreground'>What your prototypes are built from.</p>
+          <p className='min-w-0 text-sm leading-8 text-muted-foreground'>你的原型由什么构建。</p>
           <div className='flex flex-wrap items-center gap-2 max-sm:w-full max-sm:flex-nowrap'>
             <form
               role='search'
@@ -145,14 +141,14 @@ export default function SystemsIndex() {
                   <HugeiconsIcon icon={Search01Icon} />
                 </InputGroupAddon>
                 <InputGroupInput
-                  aria-label='Search systems'
-                  placeholder='Search'
+                  aria-label='搜索设计系统'
+                  placeholder='搜索'
                   value={q}
                   onChange={event => setSearch(event.target.value)}
                 />
                 {q && (
                   <InputGroupAddon align='inline-end'>
-                    <InputGroupButton size='icon-xs' aria-label='Clear search' onClick={() => setSearch('')}>
+                    <InputGroupButton size='icon-xs' aria-label='清除搜索' onClick={() => setSearch('')}>
                       <HugeiconsIcon icon={Cancel01Icon} />
                     </InputGroupButton>
                   </InputGroupAddon>
@@ -180,11 +176,11 @@ export default function SystemsIndex() {
             <EmptyMedia variant='icon'>
               <HugeiconsIcon icon={Shapes01Icon} />
             </EmptyMedia>
-            <EmptyTitle>No matching systems</EmptyTitle>
-            <EmptyDescription>Try a different search.</EmptyDescription>
+            <EmptyTitle>无匹配的设计系统</EmptyTitle>
+            <EmptyDescription>请尝试其他搜索。</EmptyDescription>
           </EmptyHeader>
           <Link to={'/systems' as never} search={{} as never} className='text-sm hover:underline'>
-            View all systems
+            查看所有设计系统
           </Link>
         </Empty>
       )}

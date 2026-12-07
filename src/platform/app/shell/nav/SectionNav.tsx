@@ -54,7 +54,7 @@ export function SectionNav({ label, children }: { label: string; children: React
         aria-valuenow={width}
         aria-valuemin={NAV_WIDTH.min}
         aria-valuemax={NAV_WIDTH.max}
-        title='Drag to resize. Double-click to reset.'
+        title='拖动以调整大小。双击以重置。'
         tabIndex={0}
         {...handleProps}
         className={cn(

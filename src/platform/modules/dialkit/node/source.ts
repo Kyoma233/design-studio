@@ -21,7 +21,7 @@ function apply(source: string, edits: Edit[]) {
 
 function syntaxCheck(file: ts.SourceFile) {
   const diagnostics = (file as ts.SourceFile & { parseDiagnostics: readonly ts.Diagnostic[] }).parseDiagnostics;
-  if (diagnostics.length) throw new Error('Fix the syntax errors in this view first.');
+  if (diagnostics.length) throw new Error('请先修复此视图中的语法错误。');
 }
 
 // The library's import and the local names `useDialKit` is bound to in this file.
@@ -42,7 +42,7 @@ function libraryImports(file: ts.SourceFile) {
 
 export const hasDials = (source: string) => libraryImports(parse(source)).imports.length > 0;
 
-// Every `useDialKit('Name', config, options?)` call, with its config's object literal.
+// Every `useDialKit('名称', config, options?)` call, with its config's object literal.
 function dialCalls(file: ts.SourceFile, hooks: Set<string>) {
   const constants = new Map<string, ts.VariableDeclaration>();
   const calls: {
@@ -101,7 +101,7 @@ const typeOf = (node: ts.ObjectLiteralExpression) => {
 // Literal source for a value, in the file's quote style.
 function literal(value: unknown, quote: string, indent = ''): string {
   if (typeof value === 'number') {
-    if (!Number.isFinite(value)) throw new Error('A dial has a value that is not a finite number.');
+    if (!Number.isFinite(value)) throw new Error('旋钮的数值不是一个有限数字。');
     return String(Number(value.toPrecision(12)));
   }
   if (typeof value === 'boolean') return String(value);
@@ -117,7 +117,7 @@ function literal(value: unknown, quote: string, indent = ''): string {
     const inner = indent + '  ';
     return `{\n${entries.map(([k, v]) => `${inner}${key(k)}: ${literal(v, quote, inner)},`).join('\n')}\n${indent}}`;
   }
-  throw new Error('A dial has a value that cannot be written to code.');
+  throw new Error('旋钮的数值无法写入代码。');
 }
 
 const quoteOf = (file: ts.SourceFile) => {
@@ -286,9 +286,7 @@ export function applyDials(source: string, panels: PanelValues[]) {
     applied.push(panel.name);
   }
   if (panels.length && !applied.length)
-    throw new Error(
-      'These dials are not in this view’s file. Reload the view, or save them to code where they are written.',
-    );
+    throw new Error('这些旋钮不在当前视图的文件中。请重新加载视图，或将它们保存到已编写的代码中。');
   return { source: apply(source, edits), applied };
 }
 
@@ -296,9 +294,9 @@ export function applyDials(source: string, panels: PanelValues[]) {
 export function addDials(source: string, group: string) {
   const file = parse(source);
   syntaxCheck(file);
-  if (libraryImports(file).imports.length) throw new Error('This view already has DialKit.');
+  if (libraryImports(file).imports.length) throw new Error('此视图已启用 DialKit。');
   const body = componentBody(file);
-  if (!body) throw new Error('Couldn’t find this view’s component. Ask your agent to add DialKit dials instead.');
+  if (!body) throw new Error('找不到此视图的组件。请让你的智能体改用 DialKit 旋钮。');
   const quote = quoteOf(file);
   const imports = file.statements.filter(ts.isImportDeclaration);
   const importText = `import { ${HOOK} } from ${quote}${LIBRARY}${quote};`;
@@ -360,7 +358,7 @@ export function removeDials(source: string, panels: PanelValues[] = []) {
   const file = parse(source);
   syntaxCheck(file);
   const { imports, hooks } = libraryImports(file);
-  if (!imports.length) throw new Error('This view doesn’t use DialKit.');
+  if (!imports.length) throw new Error('此视图未使用 DialKit。');
   const calls = dialCalls(file, hooks);
   // The hook must only be called, so removing its import can't leave a dangling reference.
   const references = (name: string) => {

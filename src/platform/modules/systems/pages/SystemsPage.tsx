@@ -118,14 +118,14 @@ function sourcePath(system: string, page: string | undefined, components: System
 
 // The theme pages: page id and name, for each kind of token a theme can define.
 const TOKEN_PAGES: { id: string; label: string; group: TokenGroup }[] = [
-  { id: 'colors', label: 'Colors', group: 'colors' },
-  { id: 'typography', label: 'Typography', group: 'typography' },
-  { id: 'radius', label: 'Radius', group: 'radius' },
-  { id: 'shadows', label: 'Shadows', group: 'shadows' },
-  { id: 'spacing', label: 'Spacing', group: 'spacing' },
-  { id: 'motion', label: 'Motion', group: 'motion' },
-  { id: 'effects', label: 'Effects', group: 'effects' },
-  { id: 'tokens', label: 'Other tokens', group: 'other' },
+  { id: 'colors', label: '颜色', group: 'colors' },
+  { id: 'typography', label: '字体排印', group: 'typography' },
+  { id: 'radius', label: '圆角', group: 'radius' },
+  { id: 'shadows', label: '阴影', group: 'shadows' },
+  { id: 'spacing', label: '间距', group: 'spacing' },
+  { id: 'motion', label: '运动', group: 'motion' },
+  { id: 'effects', label: '效果', group: 'effects' },
+  { id: 'tokens', label: '其他令牌', group: 'other' },
 ];
 
 // Stable semantic icons distinguish system guidance and theme pages from source files.
@@ -281,29 +281,29 @@ function SystemNav({
     const proto = manifest.systemContent.find(p => p.id === contentId(system, id));
     return proto ? [{ id, section, proto }] : [];
   });
-  const matchingFoundations = foundations.filter(p => matches('Theme') || matches(p.label));
+  const matchingFoundations = foundations.filter(p => matches('主题') || matches(p.label));
   const matchingComponents = components.filter(
     c =>
-      matches('Components') ||
+      matches('组件') ||
       matches(c.title) ||
       Object.values(c.files).some(file => file && matches(`${source.components}/${file}`)),
   );
   const librariesMatch =
-    matches('Libraries') ||
+    matches('库') ||
     (manifest.systems[system]?.libraries ?? []).some(library => matches(library.label) || matches(library.description));
   const assetPages = [
-    { id: 'fonts', label: 'Fonts', icon: TextFontIcon },
-    { id: 'icons', label: 'Icons', icon: SmileIcon },
-    { id: 'images', label: 'Images', icon: Image01Icon },
+    { id: 'fonts', label: '字体', icon: TextFontIcon },
+    { id: 'icons', label: '图标', icon: SmileIcon },
+    { id: 'images', label: '图片', icon: Image01Icon },
   ].filter(
     item =>
-      matches('Assets') ||
+      matches('资源') ||
       matches(item.label) ||
       systemAssets(system).some(asset => asset.kind === item.label && matches(asset.path)),
   );
   const anyMatch =
     librariesMatch ||
-    matches('Overview') ||
+    matches('概览') ||
     assetPages.length > 0 ||
     matchingFoundations.length > 0 ||
     matchingComponents.length > 0 ||
@@ -328,18 +328,18 @@ function SystemNav({
     );
   };
   return (
-    <SectionNav label='Systems'>
+    <SectionNav label='设计系统'>
       <NavHeader>
         <SystemActionToast />
         <NavTitle actions={<SystemMenu key={system} system={system} />}>{SYSTEMS[system].label}</NavTitle>
-        {system === DEFAULT_SYSTEM && <p className='px-3 pt-0.5 text-xs text-muted-foreground'>Default system</p>}
+        {system === DEFAULT_SYSTEM && <p className='px-3 pt-0.5 text-xs text-muted-foreground'>默认设计系统</p>}
       </NavHeader>
       <div className='shrink-0 px-3 pt-3'>
         <div className='flex h-7 items-center justify-between pl-2'>
-          <p className='text-[12px] font-semibold'>Resources</p>
+          <p className='text-[12px] font-semibold'>资源</p>
           <div className='flex items-center gap-0.5'>
             <TreeAction
-              label='Search'
+              label='搜索'
               onClick={() => {
                 setSearchOpen(open => !open);
                 setQuery('');
@@ -347,7 +347,7 @@ function SystemNav({
             >
               {navIcon(Search01Icon)}
             </TreeAction>
-            <TreeAction label={allExpanded ? 'Collapse all' : 'Expand all'} onClick={toggleAll} disabled={Boolean(q)}>
+            <TreeAction label={allExpanded ? '全部折叠' : '全部展开'} onClick={toggleAll} disabled={Boolean(q)}>
               {navIcon(allExpanded ? ArrowShrink01Icon : ArrowExpand01Icon)}
             </TreeAction>
           </div>
@@ -356,8 +356,8 @@ function SystemNav({
           <div className='relative mt-1'>
             <Input
               ref={searchRef}
-              aria-label='Search system'
-              placeholder='Search system'
+              aria-label='搜索设计系统'
+              placeholder='搜索设计系统'
               value={query}
               onChange={event => setQuery(event.target.value)}
               onKeyDown={event => {
@@ -372,7 +372,7 @@ function SystemNav({
             {query && (
               <button
                 type='button'
-                aria-label='Clear search'
+                aria-label='清除搜索'
                 onClick={() => {
                   setQuery('');
                   searchRef.current?.focus();
@@ -386,7 +386,7 @@ function SystemNav({
         )}
       </div>
       <NavList>
-        {matches('Overview') && file(undefined, 'Overview')}
+        {matches('概览') && file(undefined, '概览')}
         {librariesMatch && (
           <Link
             to={`${systemPath(system)}/libraries` as never}
@@ -417,27 +417,27 @@ function SystemNav({
             }}
           />
         ))}
-        {(matchingFoundations.length > 0 || matches('Theme')) && (
+        {(matchingFoundations.length > 0 || matches('主题')) && (
           <SystemBranch
-            label='Theme'
+            label='主题'
             path={source.theme}
             open={groupOpen('theme')}
             onOpenChange={open => changeGroup('theme', open)}
           >
             {matchingFoundations.map(p => file(p.id, p.label))}
-            {!foundations.length && !q && <p className='px-3 py-1 text-[12px] text-muted-foreground'>No tokens yet</p>}
+            {!foundations.length && !q && <p className='px-3 py-1 text-[12px] text-muted-foreground'>暂无令牌</p>}
           </SystemBranch>
         )}
         {assetPages.length > 0 && (
           <SystemBranch
-            label='Assets'
+            label='资源'
             path={source.dir + 'assets/'}
             open={groupOpen('assets')}
             onOpenChange={open => changeGroup('assets', open)}
           >
             {assetPages.map(item =>
               item.id === 'icons' && SYSTEMS[system].icons ? (
-                file('icons', 'Icons')
+                file('icons', '图标')
               ) : (
                 <Link
                   key={item.id}
@@ -453,20 +453,20 @@ function SystemNav({
             )}
           </SystemBranch>
         )}
-        {(matchingComponents.length > 0 || matches('Components')) && (
+        {(matchingComponents.length > 0 || matches('组件')) && (
           <SystemBranch
-            label='Components'
+            label='组件'
             path={source.components}
             open={groupOpen('components')}
             onOpenChange={open => changeGroup('components', open)}
           >
             {matchingComponents.map(c => file(c.slug, c.title, true))}
-            {!components.length && <p className='px-3 py-1 text-[12px] text-muted-foreground'>Empty folder</p>}
+            {!components.length && <p className='px-3 py-1 text-[12px] text-muted-foreground'>空文件夹</p>}
           </SystemBranch>
         )}
         {q && !anyMatch && (
           <p role='status' className='px-3 py-1 text-[12px] text-muted-foreground'>
-            No matching items.
+            无匹配项。
           </p>
         )}
       </NavList>
@@ -510,7 +510,7 @@ function SystemPage({
       return has('colors') ? (
         <>
           <PageHeader
-            title='Colors'
+            title='颜色'
             description="Every color token in the theme. Values reflect this system's active mode."
           />
           <ColorTokens tokens={tokens} />
@@ -519,52 +519,49 @@ function SystemPage({
     case 'typography':
       return (
         <>
-          <PageHeader title='Typography' description='The fonts, sizes, and weights.' />
+          <PageHeader title='字体排印' description='字体、字号和字重。' />
           <TypographyTokens tokens={tokens} />
         </>
       );
     case 'radius':
       return has('radius') ? (
         <>
-          <PageHeader title='Radius' description='How rounded the corners are.' />
+          <PageHeader title='圆角' description='圆角的圆润程度。' />
           <RadiusTokens tokens={tokens} />
         </>
       ) : null;
     case 'shadows':
       return has('shadows') ? (
         <>
-          <PageHeader title='Shadows' description='The shadows the theme defines.' />
+          <PageHeader title='阴影' description='主题定义的阴影。' />
           <ShadowTokens tokens={tokens} />
         </>
       ) : null;
     case 'motion':
       return has('motion') ? (
         <>
-          <PageHeader title='Motion' description='Animation, easing, and transition values declared by this system.' />
+          <PageHeader title='运动' description='由本系统声明的动画、缓动和过渡值。' />
           <OtherTokens tokens={tokens} group='motion' />
         </>
       ) : null;
     case 'effects':
       return has('effects') ? (
         <>
-          <PageHeader
-            title='Effects'
-            description='Blur, perspective, and aspect ratio values declared by this system.'
-          />
+          <PageHeader title='效果' description='本系统声明的模糊度、透视和宽高比值。' />
           <OtherTokens tokens={tokens} group='effects' />
         </>
       ) : null;
     case 'spacing':
       return has('spacing') ? (
         <>
-          <PageHeader title='Spacing' description='The spacing values the theme defines.' />
+          <PageHeader title='间距' description='主题定义的间距值。' />
           <SpacingTokens tokens={tokens} />
         </>
       ) : null;
     case 'tokens':
       return has('other') ? (
         <>
-          <PageHeader title='Other tokens' description='Everything else the theme defines.' />
+          <PageHeader title='其他令牌' description='主题定义的所有其他内容。' />
           <OtherTokens tokens={tokens} />
         </>
       ) : null;
@@ -655,7 +652,7 @@ export default function SystemsPage() {
         <main className='flex min-h-0 min-w-0 flex-1 flex-col'>{content}</main>
       ) : editing && path ? (
         <main className='flex min-h-0 min-w-0 flex-1 flex-col'>
-          <Suspense fallback={<p className='p-4 text-sm'>Loading editor…</p>}>
+          <Suspense fallback={<p className='p-4 text-sm'>正在加载编辑器…</p>}>
             {editable && ComponentEditor ? (
               <ComponentEditor
                 key={system + '/' + editable.slug}

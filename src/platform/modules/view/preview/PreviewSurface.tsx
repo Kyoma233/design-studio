@@ -52,7 +52,7 @@ export default function PreviewSurface({
           <ViewError {...props} />
         ) : (
           <p role='alert' className='p-4 text-sm'>
-            This view has an error. Open it to see what is wrong.
+            此视图存在错误。请打开它以查看问题所在。
           </p>
         )
       }

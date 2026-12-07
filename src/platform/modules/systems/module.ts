@@ -10,9 +10,9 @@ export default {
     { path: 'skills/document-component/', when: 'asks to import or document a system component' },
   ],
   id: 'systems',
-  label: 'Systems',
+  label: '设计系统',
   version: '0.1.0',
   requires: '0.1.0',
-  description: 'Theme, components, assets, context, and skills for prototypes.',
+  description: '用于原型的主题、组件、资源、上下文和技能。',
   section: { key: 'systems', folder: 'src/systems', policy: 'open' },
 } satisfies ModuleSpec;

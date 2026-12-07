@@ -2,7 +2,7 @@
 import { useContext, useLayoutEffect, useRef, useState } from 'react';
 import { DocArtifact } from '../docs/DocBase';
 import { ArtifactHost } from './ArtifactHost';
-export default function ArtifactEmbed({ source, label = 'Artifact' }: { source: string; label?: string }) {
+export default function ArtifactEmbed({ source, label = '制品' }: { source: string; label?: string }) {
   const origin = useContext(DocArtifact);
   const [width, setWidth] = useState(640);
   const container = useRef<HTMLDivElement>(null);
@@ -24,7 +24,7 @@ export default function ArtifactEmbed({ source, label = 'Artifact' }: { source: 
         />
       ) : (
         <p role='status' className='p-4 text-sm text-muted-foreground'>
-          Choose a file inside this prototype.
+          在此原型内选择一个文件。
         </p>
       )}
     </figure>

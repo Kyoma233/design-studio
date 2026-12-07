@@ -16,9 +16,7 @@ export function curationPrompt({
   components?: string;
 }): string {
   const skill = `Use the setup-design-system skill for system “${system}”.`;
-  const context = materials.trim()
-    ? `\n\n${path === 'import' ? 'Source' : 'I want to build'}:\n${materials.trim()}`
-    : '';
+  const context = materials.trim() ? `\n\n${path === 'import' ? '源码' : '我想构建'}:\n${materials.trim()}` : '';
   if (path === 'import')
     return `Assess my existing React system for “${label}” and suggest what to bring into Studio first.${context}\n\n${skill} Show me the plan before importing.`;
   const choice = preset.trim() ? `\n\nPreset: ${preset.trim()}` : designMd.trim() ? '' : '\n\nHelp me choose a preset.';

@@ -8,7 +8,7 @@ export default {
   label: '__LABEL__',
   version: '0.1.0',
   requires: '__REQUIRES__',
-  description: 'Say what __LABEL__ adds, in one sentence.',
+  description: '用一句话说明 __LABEL__ 的作用。',
   optional: true,
   section: { key: '__ID__' },
   instructions: [{ path: 'skills/use-__ID__/', when: 'asks about __LABEL__' }],

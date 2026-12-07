@@ -31,14 +31,12 @@ export default function Contributors() {
     save,
     load,
     discard,
-  } = useStudioSettings(fields, 'Permissions saved');
+  } = useStudioSettings(fields, '权限已保存');
   return (
     <main className='mx-auto w-full max-w-3xl shrink-0 space-y-6 px-4 py-8 sm:px-8 sm:py-10'>
       <header className='space-y-2'>
-        <h1 className='text-2xl font-semibold tracking-tight'>Contributors</h1>
-        <p className='text-sm text-muted-foreground'>
-          See who contributes and assign permission to manage the studio or specific systems.
-        </p>
+        <h1 className='text-2xl font-semibold tracking-tight'>协作者</h1>
+        <p className='text-sm text-muted-foreground'>查看贡献者，并分配管理工作室或特定系统的权限。</p>
       </header>
       {error && (
         <Alert variant='destructive' className='space-y-3 p-4'>
@@ -46,17 +44,17 @@ export default function Contributors() {
           <Button
             variant='outline'
             onClick={() => {
-              if (!dirty || window.confirm('Discard unsaved permissions and reload?')) void load();
+              if (!dirty || window.confirm('要放弃未保存的权限并重新加载吗？')) void load();
             }}
           >
-            Reload permissions
+            重新加载权限
           </Button>
         </Alert>
       )}
       {!snapshot || !draft ? (
         !error && (
           <p role='status' className='text-sm text-muted-foreground'>
-            Loading settings
+            正在加载设置
           </p>
         )
       ) : (
@@ -64,15 +62,13 @@ export default function Contributors() {
           {!editable && (
             <Alert role='note' className='p-4'>
               {snapshot.role
-                ? 'You can view permissions. An Admin can change them.'
-                : 'Ask your agent to register your contributor identity before editing permissions.'}
+                ? '你可以查看权限。管理员可以更改这些权限。'
+                : '在编辑权限前，请让你的智能体注册你的协作者身份。'}
             </Alert>
           )}
           <Alert role='note' className='p-4'>
-            <AlertTitle>Permissions are shared through Git</AlertTitle>
-            <AlertDescription>
-              Changes save to your local repository. Share them through your team’s Git workflow.
-            </AlertDescription>
+            <AlertTitle>权限通过 Git 共享</AlertTitle>
+            <AlertDescription>更改会保存到你的本地仓库。通过团队的 Git 工作流程共享这些更改。</AlertDescription>
           </Alert>
           <form
             className='space-y-6'
@@ -81,7 +77,7 @@ export default function Contributors() {
               void save();
             }}
           >
-            <section aria-label='Contributor assignments'>
+            <section aria-label='协作者分配'>
               <ul className='divide-y divide-border'>
                 {snapshot.contributors.map(person => {
                   const admin = draft.admins?.includes(person.key) ?? false;
@@ -99,7 +95,7 @@ export default function Contributors() {
                           {person.name}
                         </Link>
                         {person.key === snapshot.actor && (
-                          <span className='ml-2 text-xs text-muted-foreground'>You</span>
+                          <span className='ml-2 text-xs text-muted-foreground'>你</span>
                         )}
                         <p className='mt-1 text-xs text-muted-foreground'>
                           {person.key}
@@ -120,11 +116,11 @@ export default function Contributors() {
                                 })
                               }
                             />
-                            Admin
+                            管理员
                           </label>
                         }
                         {admin ? (
-                          <span className='text-sm text-muted-foreground'>Full studio access</span>
+                          <span className='text-sm text-muted-foreground'>完整工作室访问权限</span>
                         ) : (
                           snapshot.systems
                             .filter(
@@ -156,31 +152,24 @@ export default function Contributors() {
                 })}
               </ul>
               <div className='mt-6 border-t border-border pt-5'>
-                <h2 className='text-sm font-medium'>Access levels</h2>
+                <h2 className='text-sm font-medium'>访问级别</h2>
                 <dl className='mt-3 space-y-3 text-sm'>
                   <div>
-                    <dt className='font-medium'>Contributor</dt>
+                    <dt className='font-medium'>协作者</dt>
+                    <dd className='mt-1 text-muted-foreground'>管理自己的原型。可以使用任何活动原型系统。</dd>
+                  </div>
+                  <div>
+                    <dt className='font-medium'>设计系统维护者</dt>
                     <dd className='mt-1 text-muted-foreground'>
-                      Manages their own prototypes. Can use any active prototype system.
+                      协作者访问权限，以及编辑每个已分配活动系统中的组件、样式、资源、上下文和技能。
                     </dd>
                   </div>
                   <div>
-                    <dt className='font-medium'>System maintainer</dt>
-                    <dd className='mt-1 text-muted-foreground'>
-                      Contributor access, plus editing the components, styles, assets, context, and skills in each
-                      assigned active system.
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className='font-medium'>Admin</dt>
-                    <dd className='mt-1 text-muted-foreground'>
-                      Manages the whole studio, all systems and prototypes, and contributor permissions.
-                    </dd>
+                    <dt className='font-medium'>管理员</dt>
+                    <dd className='mt-1 text-muted-foreground'>管理整个工作室、所有系统和原型，以及协作者权限。</dd>
                   </div>
                 </dl>
-                <p className='mt-4 text-sm text-muted-foreground'>
-                  Repository access is managed separately through your Git provider.
-                </p>
+                <p className='mt-4 text-sm text-muted-foreground'>仓库访问权限需通过你的 Git 提供商单独管理。</p>
               </div>
             </section>
 
@@ -191,16 +180,12 @@ export default function Contributors() {
                   snapshot.contributors.map(person => person.key),
                 ).length > 0 && (
                   <p role='alert' className='text-sm text-destructive'>
-                    Team use requires at least one registered Admin.
+                    团队使用至少需要一名已注册的管理员。
                   </p>
                 )}
                 <div className='flex flex-wrap items-center justify-between gap-3'>
                   <p role='status' className='text-sm text-muted-foreground'>
-                    {restarting
-                      ? 'Restarting the studio'
-                      : dirty
-                        ? 'Unsaved changes. Saving restarts the studio.'
-                        : 'Permissions are up to date.'}
+                    {restarting ? '正在重启工作室' : dirty ? '未保存的更改。保存后将重启工作室。' : '权限已是最新。'}
                   </p>
                   <div className='flex gap-2'>
                     <Button
@@ -211,7 +196,7 @@ export default function Contributors() {
                         discard();
                       }}
                     >
-                      Discard
+                      放弃
                     </Button>
                     <Button
                       type='submit'
@@ -226,7 +211,7 @@ export default function Contributors() {
                         ).length > 0
                       }
                     >
-                      {saving ? 'Saving' : 'Save changes'}
+                      {saving ? 'Saving' : '保存更改'}
                     </Button>
                   </div>
                 </div>
@@ -243,14 +228,14 @@ export default function Contributors() {
       >
         <DialogContent showCloseButton={false}>
           <DialogHeader>
-            <DialogTitle>Discard your changes?</DialogTitle>
-            <DialogDescription>You have unsaved permissions. They’ll be lost if you leave.</DialogDescription>
+            <DialogTitle>要放弃你的更改吗？</DialogTitle>
+            <DialogDescription>你有未保存的权限设置。离开后这些设置将会丢失。</DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant='outline' onClick={() => blocker.reset?.()}>
-              Keep editing
+              继续编辑
             </Button>
-            <Button onClick={() => blocker.proceed?.()}>Discard and leave</Button>
+            <Button onClick={() => blocker.proceed?.()}>放弃并退出</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

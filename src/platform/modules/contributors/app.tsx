@@ -8,14 +8,14 @@ import Contributors from './Contributors';
 function Places({ go }: PaletteContext) {
   return (
     <CommandItem value='contributors permissions team access' onSelect={() => go({ to: '/contributors' } as never)}>
-      Contributors
+      协作者
     </CommandItem>
   );
 }
 
 export default {
   icon: UserGroupIcon,
-  navLabel: 'Contributors',
+  navLabel: '协作者',
   rail: CONFIG.usage === 'team' ? 'bottom' : 'none',
   order: 40,
   localOnly: true,

@@ -66,7 +66,7 @@ export function CanvasOpeningSurface({ visible }: { visible: boolean }) {
       role='status'
       className='canvas-opening-surface absolute inset-0 flex items-center justify-center text-sm text-muted-foreground'
     >
-      <span className={visible ? 'canvas-opening-shimmer' : 'sr-only'}>Opening canvas</span>
+      <span className={visible ? 'canvas-opening-shimmer' : 'sr-only'}>正在打开画布</span>
     </div>
   );
 }
